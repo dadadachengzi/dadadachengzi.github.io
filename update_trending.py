@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Daily GitHub trending updater for CYLater.
+
+Fetches GitHub Search API (unauthenticated first, token surrogate fallback),
+writes trending.json, rebuilds the site, pushes via push_blog.py.
+Run standalone: python3 ~/workspace/blog/update_trending.py
+On API failure: keeps old data, exits nonzero, does not push.
+"""
+import json, os, subprocess, sys, urllib.parse, urllib.request, urllib.error
+from datetime import datetime, timedelta, timezone
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(BASE, "trending.json")
+CST = timezone(timedelta(hours=8))
+PUSH = os.path.expanduser("~/workspace/custom-connectors/custom.github-blog/bin/push_blog.py")
+
+
+def fetch(query, per_page):
+    url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode(
+        {"q": query, "sort": "stars", "order": "desc", "per_page": per_page})
+    headers = {"Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "cylater-blog"}
+    for use_token in (False, True):
+        req = urllib.request.Request(url, headers=headers)
+        if use_token:
+            sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+            from dynamic_credentials import add_surrogate_to_request
+            add_surrogate_to_request(req, "custom.github-blog",
+                                     allowed_hosts=["api.github.com"])
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode())["items"]
+        except urllib.error.HTTPError as e:
+            print(f"fetch {'token' if use_token else 'unauth'} HTTP {e.code} q={query}",
+                  file=sys.stderr)
+            if e.code not in (403, 429):
+                raise
+    raise RuntimeError(f"GitHub API failed for query: {query}")
+
+
+def slim(item, prev_stars):
+    stars = item["stargazers_count"]
+    gain = stars - prev_stars[item["full_name"]] if item["full_name"] in prev_stars else None
+    return {
+        "full_name": item["full_name"],
+        "url": item["html_url"],
+        "description": (item.get("description") or "").strip(),
+        "language": item.get("language") or "",
+        "stars": stars,
+        "forks": item["forks_count"],
+        "gain": gain,
+        "created_at": item["created_at"][:10],
+        "pushed_at": item["pushed_at"][:10],
+        "topics": (item.get("topics") or [])[:4],
+    }
+
+
+def main():
+    prev = {}
+    if os.path.exists(DATA):
+        try:
+            old = json.load(open(DATA, encoding="utf-8"))
+            for section in ("weekly", "top"):
+                for r in old.get(section, []):
+                    prev[r["full_name"]] = r["stars"]
+        except Exception as e:
+            print("old data unreadable, ignoring:", e, file=sys.stderr)
+
+    now = datetime.now(CST)
+    week_ago = (now - timedelta(days=7)).strftime("%Y-%m-%d")
+    try:
+        weekly = fetch(f"created:>{week_ago} stars:>50", 20)
+        top = fetch("stars:>1000", 50)
+    except Exception as e:
+        print("ERROR: fetch failed, keeping old data:", e, file=sys.stderr)
+        sys.exit(1)
+    if len(weekly) < 5 or len(top) < 20:
+        print("ERROR: suspiciously few results, keeping old data", file=sys.stderr)
+        sys.exit(1)
+
+    data = {
+        "updated_at": now.strftime("%Y-%m-%d %H:%M"),
+        "weekly": [slim(i, prev) for i in weekly],
+        "top": [slim(i, prev) for i in top],
+    }
+    with open(DATA, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    print(f"wrote {DATA}: weekly={len(data['weekly'])} top={len(data['top'])} at {data['updated_at']}")
+
+    subprocess.run([sys.executable, os.path.join(BASE, "build.py")], check=True)
+    subprocess.run([sys.executable, PUSH,
+                    f"Update GitHub trending {data['updated_at']}"], check=True)
+    print("published")
+
+
+if __name__ == "__main__":
+    main()

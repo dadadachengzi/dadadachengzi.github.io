@@ -74,7 +74,7 @@ main{padding:30px 0 60px}
 .tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
 article.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm);padding:36px 42px 34px}
 @media(max-width:640px){article.card{padding:22px 18px}.container{padding:0 14px}header.site .container{gap:8px}.brand{font-size:17px;gap:7px;flex:none}.brand .mark{width:25px;height:25px;font-size:13px;border-radius:7px}nav{flex:1;min-width:0;flex-wrap:nowrap;gap:0;justify-content:flex-end}nav a{white-space:nowrap;padding:6px 7px;font-size:13px;flex:none}#theme-toggle{flex:none;margin-left:0;width:33px;height:33px}.post-card{grid-template-columns:1fr;gap:12px;padding:12px}.post-card .cover{aspect-ratio:auto;height:150px}.post-card h2{font-size:17px;margin:6px 0}.post-card .foot{padding-top:10px}.read-more{white-space:nowrap;flex:none}.hero h1{font-size:24px}main{padding:22px 0 44px}}
-@media(max-width:430px){.container{padding:0 10px}header.site .container{gap:5px}.brand{font-size:15.5px}.brand .mark{display:none}nav a{padding:5px 5px;font-size:12.5px}#theme-toggle{width:30px;height:30px;border-radius:8px;font-size:13px}}
+@media(max-width:430px){.container{padding:0 10px}header.site .container{gap:4px}.brand{font-size:15px}.brand .mark{display:none}nav a{padding:5px 4px;font-size:12px}#theme-toggle{width:30px;height:30px;border-radius:8px;font-size:13px}}
 article .cat-chip{display:inline-flex;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600;margin-bottom:14px}
 article h1{font-size:clamp(25px,3vw,32px);font-weight:780;letter-spacing:-.025em;line-height:1.35;margin:0}
 article .meta{margin-top:14px;padding-bottom:20px;border-bottom:1px solid var(--border);font-size:13px;gap:8px 18px}
@@ -125,7 +125,26 @@ article h1,.article-body h2,.article-body h3{overflow-wrap:break-word}
 .post-card .foot{flex-wrap:wrap;gap:8px}
 footer.site{overflow-wrap:anywhere}
 footer.site{border-top:1px solid var(--border);background:var(--surface);padding:22px 0;color:var(--text-2);font-size:13px;text-align:center;line-height:1.9}
-footer.site .sep{margin:0 8px;opacity:.55}</style>
+footer.site .sep{margin:0 8px;opacity:.55}
+
+.rank-meta{color:var(--text-2);font-size:13.5px;margin:0 0 18px}
+.rank-meta strong{color:var(--accent-strong)}
+.rank-list{display:flex;flex-direction:column;gap:10px;margin:0 0 34px}
+.rank-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px 16px}
+.rank-num{font-size:20px;font-weight:800;color:var(--text-3);text-align:center;line-height:1.3}
+.rank-row.top3 .rank-num{color:var(--accent)}
+.rank-main{min-width:0}
+.rank-name{font-size:15.5px;font-weight:700;overflow-wrap:anywhere}
+.rank-name a{color:var(--accent-strong)}
+.rank-desc{margin:3px 0 7px;color:var(--text-2);font-size:13.5px;line-height:1.65;overflow-wrap:break-word}
+.rank-tags{display:flex;flex-wrap:wrap;gap:6px}
+.rank-tags span{background:var(--bg-soft);color:var(--text-2);border-radius:99px;padding:1px 9px;font-size:11.5px}
+.rank-stats{text-align:right;white-space:nowrap;font-size:13px;color:var(--text-2);line-height:1.8}
+.rank-stats .stars{font-size:15px;font-weight:800;color:var(--text)}
+.rank-stats .gain{color:#0a9d58;font-weight:700}
+.rank-h2{font-size:21px;font-weight:750;margin:34px 0 6px}
+.rank-sub{color:var(--text-3);font-size:13px;margin:0 0 16px}
+@media(max-width:640px){.rank-row{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px}.rank-stats{grid-column:2;text-align:left;display:flex;gap:14px;flex-wrap:wrap;line-height:1.5}.rank-num{font-size:17px}}</style>
 <script>
 (function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
 function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
@@ -135,7 +154,7 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 <body>
 <header class="site"><div class="container">
 <a class="brand" href="/"><span class="mark">C</span>CYLater</a>
-<nav><a href="/">首页</a><a href="/posts/free-vps-2026/">免费 VPS</a><a href="/posts/tailscale-guide/">组网</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+<nav><a href="/">首页</a><a href="/posts/free-vps-2026/">VPS</a><a href="/posts/tailscale-guide/">组网</a><a href="/github-trending/">热榜</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
 <button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button>
 </div></header>
 <main><div class="container">

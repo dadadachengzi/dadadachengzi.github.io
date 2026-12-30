@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 热门项目排行榜：本周新星 + 总榜 Top 50，每日更新 | CYLater</title>
+<meta name="description" content="GitHub 热门项目排行榜，每天自动更新：近 7 天新建项目 star 排行与全站总榜 Top 50，含项目简介、语言、star 与 fork 数。">
+<link rel="canonical" href="https://blog.cylater.cn/github-trending/">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS" href="https://blog.cylater.cn/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GitHub 热门项目排行榜：本周新星 + 总榜 Top 50，每日更新 | CYLater">
+<meta property="og:description" content="GitHub 热门项目排行榜，每天自动更新：近 7 天新建项目 star 排行与全站总榜 Top 50，含项目简介、语言、star 与 fork 数。">
+<meta property="og:url" content="https://blog.cylater.cn/github-trending/">
+<meta property="og:site_name" content="CYLater">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#f3f6fa;--bg-soft:#edf2f7;--surface:#fff;--surface-2:#f8fafc;--border:#e4eaf1;--border-strong:#d3dde8;--text:#101a2c;--text-2:#47586c;--text-3:#8fa1b5;--accent:#0d9bd8;--accent-strong:#0277b6;--accent-soft:#e1f3fc;--code-bg:#1d2a3d;--shadow-sm:0 1px 2px rgba(15,35,60,.05),0 2px 8px rgba(15,35,60,.04);--shadow:0 10px 30px rgba(15,35,60,.10);--radius:14px}
+html[data-theme=dark]{--bg:#0a1220;--bg-soft:#0f1a2c;--surface:#111e33;--surface-2:#16263e;--border:#1e3049;--border-strong:#2a405e;--text:#e8eff8;--text-2:#a9bace;--text-3:#6e8299;--accent:#3cbdf5;--accent-strong:#82d4fb;--accent-soft:rgba(60,189,245,.14);--code-bg:#0c1728;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow:0 12px 34px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+img{max-width:100%}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+header.site{position:sticky;top:0;z-index:100;height:64px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--border)}
+header.site .container{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--accent),#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;box-shadow:0 4px 12px rgba(13,155,216,.35)}
+.brand:hover{color:var(--accent)}
+nav{display:flex;align-items:center;gap:2px;flex:1}
+nav a{color:var(--text-2);font-size:14px;font-weight:500;padding:7px 13px;border-radius:9px}
+nav a:hover,nav a.active{color:var(--accent);background:var(--accent-soft)}
+#theme-toggle{margin-left:auto;width:36px;height:36px;border:1px solid var(--border);background:var(--surface);border-radius:10px;cursor:pointer;color:var(--text-2);font-size:15px;display:flex;align-items:center;justify-content:center}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+main{padding:30px 0 60px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.layout.narrow{grid-template-columns:minmax(0,1fr) 280px}
+@media(max-width:960px){.layout,.layout.narrow{grid-template-columns:1fr}.sidebar{position:static!important}}
+.hero{margin:4px 0 22px}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;line-height:1.25}
+.hero p{margin:0;color:var(--text-2);font-size:14.5px}
+.post-list{display:flex;flex-direction:column;gap:16px}
+.post-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.post-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong)}
+.post-card .cover{display:block;aspect-ratio:16/10;align-self:start;border-radius:10px;overflow:hidden;background:var(--bg-soft);position:relative}
+.post-card .cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s}
+.post-card .cover img[src*="free-vps-cover2"]{object-position:center 8%}
+.post-card:hover .cover img{transform:scale(1.04)}
+.cover .cat-badge{position:absolute;top:10px;left:10px;background:rgba(2,10,24,.58);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
+.post-card .body{display:flex;flex-direction:column;min-width:0}
+.meta{color:var(--text-3);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.meta .cat{color:var(--accent-strong);font-weight:600}
+.post-card h2{margin:8px 0;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.post-card h2 a{color:var(--text)}
+.post-card h2 a:hover{color:var(--accent)}
+.post-card .summary{margin:0;color:var(--text-2);font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-card .foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.read-more{color:var(--accent);font-size:13px;font-weight:600}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:2px 11px;font-size:12px;font-weight:600}
+.sidebar{display:flex;flex-direction:column;gap:18px;position:sticky;top:88px}
+.widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px}
+.widget h3{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.widget h3::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--accent)}
+.widget p{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.75}
+.cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cat-list a{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:8px;color:var(--text-2);font-size:13.5px}
+.cat-list a:hover{background:var(--accent-soft);color:var(--accent)}
+.cat-list em{background:var(--bg-soft);color:var(--text-3);border-radius:99px;min-width:24px;text-align:center;padding:1px 7px;font-size:11.5px;font-style:normal}
+.recent-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.recent-list a{font-size:13.5px;font-weight:600;line-height:1.55;display:block}
+.recent-list time{color:var(--text-3);font-size:12px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+article.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm);padding:36px 42px 34px}
+@media(max-width:640px){article.card{padding:22px 18px}.container{padding:0 14px}header.site .container{gap:8px}.brand{font-size:17px;gap:7px;flex:none}.brand .mark{width:25px;height:25px;font-size:13px;border-radius:7px}nav{flex:1;min-width:0;flex-wrap:nowrap;gap:0;justify-content:flex-end}nav a{white-space:nowrap;padding:6px 7px;font-size:13px;flex:none}#theme-toggle{flex:none;margin-left:0;width:33px;height:33px}.post-card{grid-template-columns:1fr;gap:12px;padding:12px}.post-card .cover{aspect-ratio:auto;height:150px}.post-card h2{font-size:17px;margin:6px 0}.post-card .foot{padding-top:10px}.read-more{white-space:nowrap;flex:none}.hero h1{font-size:24px}main{padding:22px 0 44px}}
+@media(max-width:430px){.container{padding:0 10px}header.site .container{gap:4px}.brand{font-size:15px}.brand .mark{display:none}nav a{padding:5px 4px;font-size:12px}#theme-toggle{width:30px;height:30px;border-radius:8px;font-size:13px}}
+article .cat-chip{display:inline-flex;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600;margin-bottom:14px}
+article h1{font-size:clamp(25px,3vw,32px);font-weight:780;letter-spacing:-.025em;line-height:1.35;margin:0}
+article .meta{margin-top:14px;padding-bottom:20px;border-bottom:1px solid var(--border);font-size:13px;gap:8px 18px}
+.article-body{font-size:16px;line-height:1.9;color:var(--text)}
+.article-body h2{font-size:21px;font-weight:750;margin:40px 0 12px;line-height:1.45;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.article-body h3{font-size:17.5px;margin:28px 0 8px}
+.article-body p{margin:15px 0}
+.article-body a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:12px;display:block}
+figcaption{color:var(--text-3);font-size:13px;text-align:center;margin-top:9px}
+.cover-hero{margin:0 0 24px}
+.cover-hero img{aspect-ratio:21/9;object-fit:cover;object-position:center}
+.cover-hero img[src*="free-vps-cover2"]{object-position:center 8%}
+code{background:var(--bg-soft);padding:2px 6px;border-radius:5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);color:#e6eef8;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.65;font-size:13.5px}
+pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;white-space:nowrap}
+th{background:var(--surface-2);font-weight:650}
+blockquote{border-left:4px solid var(--accent);margin:20px 0;padding:4px 18px;color:var(--text-2);background:var(--accent-soft);border-radius:0 10px 10px 0}
+.article-body ul,.article-body ol{padding-left:26px}
+.article-body li{margin:6px 0}
+a.tag{transition:background .15s,color .15s}
+a.tag:hover{background:var(--accent);color:#fff}
+.tag.active{background:var(--accent);color:#fff}
+.cat-list a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.page-head{margin:4px 0 22px}
+.page-head h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.page-head p{margin:0;color:var(--text-2);font-size:14.5px}
+.tag-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tag-index a{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px;font-weight:650;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tag-index a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong);color:var(--accent)}
+.tag-index em{background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;min-width:26px;text-align:center;padding:2px 8px;font-size:12px;font-style:normal;font-weight:700}
+/* mobile overflow guards */
+html,body{max-width:100%;overflow-x:clip}
+.layout>*,.post-list,.post-card,.sidebar,.widget{min-width:0;max-width:100%}
+article.card{min-width:0;max-width:100%}
+.article-body{min-width:0;overflow-wrap:break-word}
+.article-body a,.article-body code{overflow-wrap:anywhere;word-break:break-word}
+img,video,iframe{max-width:100%;height:auto}
+figure{max-width:100%}
+figure img{height:auto}
+pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre code{overflow-wrap:normal;word-break:normal}
+table{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+article h1,.article-body h2,.article-body h3{overflow-wrap:break-word}
+.post-card .foot{flex-wrap:wrap;gap:8px}
+footer.site{overflow-wrap:anywhere}
+footer.site{border-top:1px solid var(--border);background:var(--surface);padding:22px 0;color:var(--text-2);font-size:13px;text-align:center;line-height:1.9}
+footer.site .sep{margin:0 8px;opacity:.55}
+
+.rank-meta{color:var(--text-2);font-size:13.5px;margin:0 0 18px}
+.rank-meta strong{color:var(--accent-strong)}
+.rank-list{display:flex;flex-direction:column;gap:10px;margin:0 0 34px}
+.rank-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px 16px}
+.rank-num{font-size:20px;font-weight:800;color:var(--text-3);text-align:center;line-height:1.3}
+.rank-row.top3 .rank-num{color:var(--accent)}
+.rank-main{min-width:0}
+.rank-name{font-size:15.5px;font-weight:700;overflow-wrap:anywhere}
+.rank-name a{color:var(--accent-strong)}
+.rank-desc{margin:3px 0 7px;color:var(--text-2);font-size:13.5px;line-height:1.65;overflow-wrap:break-word}
+.rank-tags{display:flex;flex-wrap:wrap;gap:6px}
+.rank-tags span{background:var(--bg-soft);color:var(--text-2);border-radius:99px;padding:1px 9px;font-size:11.5px}
+.rank-stats{text-align:right;white-space:nowrap;font-size:13px;color:var(--text-2);line-height:1.8}
+.rank-stats .stars{font-size:15px;font-weight:800;color:var(--text)}
+.rank-stats .gain{color:#0a9d58;font-weight:700}
+.rank-h2{font-size:21px;font-weight:750;margin:34px 0 6px}
+.rank-sub{color:var(--text-3);font-size:13px;margin:0 0 16px}
+@media(max-width:640px){.rank-row{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px}.rank-stats{grid-column:2;text-align:left;display:flex;gap:14px;flex-wrap:wrap;line-height:1.5}.rank-num{font-size:17px}}</style>
+<script>
+(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
+</script>
+</head>
+<body>
+<header class="site"><div class="container">
+<a class="brand" href="/"><span class="mark">C</span>CYLater</a>
+<nav><a href="/">首页</a><a href="/posts/free-vps-2026/">VPS</a><a href="/posts/tailscale-guide/">组网</a><a href="/github-trending/">热榜</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+<button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button>
+</div></header>
+<main><div class="container">
+<div class="page-head"><h1>GitHub 热门项目排行榜</h1>
+<p>每天自动更新：本周新项目里谁涨得最猛，史上 star 最多的项目又是哪些。</p></div>
+<p class="rank-meta">数据刷新时间：<strong>2026-12-30 12:46（北京时间）</strong> · 数据来源：GitHub Search API · 每天更新一次</p>
+<h2 class="rank-h2">本周新星 Top 20</h2>
+<p class="rank-sub">近 7 天新建、star 数最高的项目，新项目冒头最快的地方。</p>
+<div class="rank-list"><div class="rank-row top3">
+<div class="rank-num">1</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/fursonek/smooth" target="_blank" rel="noopener">fursonek/smooth</a></div>
+<p class="rank-desc">A bar, home panel, Start and window switcher for Windows 11, written in Rust</p>
+<div class="rank-tags"><span>Rust</span></div></div>
+<div class="rank-stats"><div class="stars">★ 12.3k</div><div>Fork 1,355</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row top3">
+<div class="rank-num">2</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/yetone/alma" target="_blank" rel="noopener">yetone/alma</a></div>
+<p class="rank-desc">AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android</p>
+<div class="rank-tags"><span>Go</span></div></div>
+<div class="rank-stats"><div class="stars">★ 8,101</div><div>Fork 1,288</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row top3">
+<div class="rank-num">3</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/anomalyco/bloodshot" target="_blank" rel="noopener">anomalyco/bloodshot</a></div>
+<p class="rank-desc">A code-first film studio written in Blood</p>
+<div class="rank-tags"><span>C</span></div></div>
+<div class="rank-stats"><div class="stars">★ 7,015</div><div>Fork 400</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">4</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/context-dot-dev/blood-browser" target="_blank" rel="noopener">context-dot-dev/blood-browser</a></div>
+<p class="rank-desc">A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file</p>
+<div class="rank-tags"><span>JavaScript</span><span>automation</span><span>blood</span><span>browser</span><span>cdp</span></div></div>
+<div class="rank-stats"><div class="stars">★ 5,043</div><div>Fork 377</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">5</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/zhinea/tinydroid" target="_blank" rel="noopener">zhinea/tinydroid</a></div>
+<p class="rank-desc">An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.</p>
+<div class="rank-tags"><span>C</span><span>adb</span><span>android</span><span>android-emulator</span><span>arm64</span></div></div>
+<div class="rank-stats"><div class="stars">★ 2,596</div><div>Fork 313</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">6</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/everettjf/PocketNT" target="_blank" rel="noopener">everettjf/PocketNT</a></div>
+<p class="rank-desc">Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows&#x27; own translator. A user-mode NT kernel.</p>
+<div class="rank-tags"><span>C++</span><span>android</span><span>arm64</span><span>compatibility-layer</span><span>direct3d</span></div></div>
+<div class="rank-stats"><div class="stars">★ 2,581</div><div>Fork 169</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">7</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/rysana-os/ftlc" target="_blank" rel="noopener">rysana-os/ftlc</a></div>
+<p class="rank-desc">FTLC is a C and C++ compiler</p>
+<div class="rank-tags"><span>C++</span></div></div>
+<div class="rank-stats"><div class="stars">★ 2,074</div><div>Fork 131</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">8</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/andrew-babo/gflow4ai" target="_blank" rel="noopener">andrew-babo/gflow4ai</a></div>
+<p class="rank-desc">GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.</p>
+<div class="rank-tags"><span>TypeScript</span><span>ai-agents</span><span>chatgpt</span><span>claude</span><span>cursor</span></div></div>
+<div class="rank-stats"><div class="stars">★ 2,072</div><div>Fork 48</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">9</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/canaone-ca/canada-one" target="_blank" rel="noopener">canaone-ca/canada-one</a></div>
+<p class="rank-desc">Explore nine mini apps for life in Canada, with English and Russian guides to transit, weather and local services.</p>
+<div class="rank-tags"><span>JavaScript</span><span>accessibility</span><span>canada</span><span>city-guide</span><span>classifieds</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,954</div><div>Fork 6</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">10</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/NarYuki/Droidmony" target="_blank" rel="noopener">NarYuki/Droidmony</a></div>
+<p class="rank-desc">HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root</p>
+<div class="rank-tags"><span>Kotlin</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,769</div><div>Fork 158</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">11</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/brocketdesign/cat-cursor" target="_blank" rel="noopener">brocketdesign/cat-cursor</a></div>
+<p class="rank-desc">Your Mac&#x27;s pointer, replaced by an animated cat (or fox, or bunny). Make your own style.</p>
+<div class="rank-tags"><span>Swift</span><span>cat</span><span>cursor</span><span>macos</span><span>menubar-app</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,667</div><div>Fork 303</div><div>更新 2026-12-26</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">12</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/constantterm/gln" target="_blank" rel="noopener">constantterm/gln</a></div>
+<p class="rank-desc">（暂无简介）</p>
+<div class="rank-tags"><span>Lean</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,645</div><div>Fork 285</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">13</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/adaptyteam/paywall-expert" target="_blank" rel="noopener">adaptyteam/paywall-expert</a></div>
+<p class="rank-desc">Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.</p>
+<div class="rank-tags"><span>Python</span><span>claude-code</span><span>claude-skills</span><span>paywall</span><span>pricing</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,272</div><div>Fork 77</div><div>更新 2026-12-24</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">14</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/AgentlyLabs/OpenFactory" target="_blank" rel="noopener">AgentlyLabs/OpenFactory</a></div>
+<p class="rank-desc">The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.</p>
+<div class="rank-tags"><span>JavaScript</span><span>agents-md</span><span>claude-code</span><span>codex</span><span>coding-agents</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,209</div><div>Fork 155</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">15</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/andrewtdiz/anime-pilot" target="_blank" rel="noopener">andrewtdiz/anime-pilot</a></div>
+<p class="rank-desc">An anime character built from code in Clay Engine</p>
+<div class="rank-tags"><span>TypeScript</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,136</div><div>Fork 123</div><div>更新 2026-12-26</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">16</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/Symbolia-Assurance/hybrid-cls-v2" target="_blank" rel="noopener">Symbolia-Assurance/hybrid-cls-v2</a></div>
+<p class="rank-desc">Efficient KV-Cache &amp; Fast-Weight Prefill for coding and language</p>
+<div class="rank-tags"><span>Python</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,135</div><div>Fork 108</div><div>更新 2026-12-28</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">17</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/Revealer-team/Terminus" target="_blank" rel="noopener">Revealer-team/Terminus</a></div>
+<p class="rank-desc">（暂无简介）</p>
+<div class="rank-tags"><span>Objective-C</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,131</div><div>Fork 388</div><div>更新 2026-12-28</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">18</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/FogTsuchikage/Lossless-Scaling-Desktop" target="_blank" rel="noopener">FogTsuchikage/Lossless-Scaling-Desktop</a></div>
+<p class="rank-desc">Lossless Scaling is a versatile application for resizing images and videos without quality loss, supporting multiple formats and algorithms while ensuring clarity at any resolution across platforms</p>
+<div class="rank-tags"><span>HTML</span><span>lossless-scal-download</span><span>lossless-scaling-3-dlss4-unl-2026</span><span>lossless-scaling-git-version</span><span>lossless-scaling-patched</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,108</div><div>Fork 0</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">19</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/AliSharjeell/BUADive" target="_blank" rel="noopener">AliSharjeell/BUADive</a></div>
+<p class="rank-desc">Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task</p>
+<div class="rank-tags"><span>Rust</span><span>ai-agent</span><span>computer-use</span><span>computer-vision</span><span>desktop-automation</span></div></div>
+<div class="rank-stats"><div class="stars">★ 1,051</div><div>Fork 165</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">20</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/EddizEge/nobody" target="_blank" rel="noopener">EddizEge/nobody</a></div>
+<p class="rank-desc">A man who does not exist, drawn live in your browser. Pull his cheek, splash him, make it snow, or drag him from 8 to 90. TypeScript, WebGPU and Web Audio: no image files, no 3D scans.</p>
+<div class="rank-tags"><span>TypeScript</span><span>claude</span><span>creative-coding</span><span>digital-human</span><span>hair-rendering</span></div></div>
+<div class="rank-stats"><div class="stars">★ 999</div><div>Fork 166</div><div>更新 2026-12-28</div></div>
+</div></div>
+<h2 class="rank-h2">总榜 Top 50</h2>
+<p class="rank-sub">全 GitHub star 数最高的项目，经典中的经典。</p>
+<div class="rank-list"><div class="rank-row top3">
+<div class="rank-num">1</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/codecrafters-io/build-your-own-x" target="_blank" rel="noopener">codecrafters-io/build-your-own-x</a></div>
+<p class="rank-desc">Master programming by recreating your favorite technologies from scratch.</p>
+<div class="rank-tags"><span>Markdown</span><span>awesome-list</span><span>free</span><span>programming</span><span>tutorial-code</span></div></div>
+<div class="rank-stats"><div class="stars">★ 572.1k</div><div>Fork 53.3k</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row top3">
+<div class="rank-num">2</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/sindresorhus/awesome" target="_blank" rel="noopener">sindresorhus/awesome</a></div>
+<p class="rank-desc">😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]</p>
+<div class="rank-tags"><span>awesome</span><span>awesome-list</span><span>lists</span><span>resources</span></div></div>
+<div class="rank-stats"><div class="stars">★ 560.9k</div><div>Fork 39.4k</div><div>更新 2026-09-02</div></div>
+</div>
+<div class="rank-row top3">
+<div class="rank-num">3</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/morluto/rea" target="_blank" rel="noopener">morluto/rea</a></div>
+<p class="rank-desc">Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools</p>
+<div class="rank-tags"><span>TypeScript</span><span>agent-skills</span><span>ai</span><span>android</span><span>blood</span></div></div>
+<div class="rank-stats"><div class="stars">★ 515.9k</div><div>Fork 122.1k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">4</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">public-apis/public-apis</a></div>
+<p class="rank-desc">A collective list of free APIs</p>
+<div class="rank-tags"><span>Python</span><span>api</span><span>apis</span><span>dataset</span><span>development</span></div></div>
+<div class="rank-stats"><div class="stars">★ 507.2k</div><div>Fork 58.0k</div><div>更新 2026-12-27</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">5</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/freeCodeCamp/freeCodeCamp" target="_blank" rel="noopener">freeCodeCamp/freeCodeCamp</a></div>
+<p class="rank-desc">freeCodeCamp.org&#x27;s open-source codebase and curriculum. Learn math, programming, and computer science for free.</p>
+<div class="rank-tags"><span>TypeScript</span><span>careers</span><span>certification</span><span>community</span><span>curriculum</span></div></div>
+<div class="rank-stats"><div class="stars">★ 460.7k</div><div>Fork 46.9k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">6</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/EbookFoundation/free-programming-books" target="_blank" rel="noopener">EbookFoundation/free-programming-books</a></div>
+<p class="rank-desc">:books: Freely available programming books</p>
+<div class="rank-tags"><span>Python</span><span>books</span><span>education</span><span>hacktoberfest</span><span>list</span></div></div>
+<div class="rank-stats"><div class="stars">★ 404.6k</div><div>Fork 67.5k</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">7</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">openclaw/openclaw</a></div>
+<p class="rank-desc">The AI that really does things. Any OS. Any Platform. The lobster way. 🦞</p>
+<div class="rank-tags"><span>TypeScript</span><span>ai</span><span>assistant</span><span>crustacean</span><span>molty</span></div></div>
+<div class="rank-stats"><div class="stars">★ 397.1k</div><div>Fork 83.3k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">8</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">donnemartin/system-design-primer</a></div>
+<p class="rank-desc">Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.</p>
+<div class="rank-tags"><span>Python</span><span>design</span><span>design-patterns</span><span>design-system</span><span>development</span></div></div>
+<div class="rank-stats"><div class="stars">★ 382.1k</div><div>Fork 59.7k</div><div>更新 2026-09-15</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">9</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/nilbuild/developer-roadmap" target="_blank" rel="noopener">nilbuild/developer-roadmap</a></div>
+<p class="rank-desc">Interactive roadmaps, guides and other educational content to help developers grow in their careers.</p>
+<div class="rank-tags"><span>TypeScript</span><span>angular-roadmap</span><span>backend-roadmap</span><span>blockchain-roadmap</span><span>computer-science</span></div></div>
+<div class="rank-stats"><div class="stars">★ 374.8k</div><div>Fork 45.6k</div><div>更新 2026-12-28</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">10</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/jwasham/coding-interview-university" target="_blank" rel="noopener">jwasham/coding-interview-university</a></div>
+<p class="rank-desc">A complete computer science study plan to become a software engineer.</p>
+<div class="rank-tags"><span>algorithm</span><span>algorithms</span><span>coding-interview</span><span>coding-interviews</span></div></div>
+<div class="rank-stats"><div class="stars">★ 366.3k</div><div>Fork 85.2k</div><div>更新 2026-11-07</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">11</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></div>
+<p class="rank-desc">Skills for Real Engineers. Straight from my .agents directory.</p>
+<div class="rank-tags"><span>Shell</span></div></div>
+<div class="rank-stats"><div class="stars">★ 361.1k</div><div>Fork 30.6k</div><div>更新 2026-12-28</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">12</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/awesome-selfhosted/awesome-selfhosted" target="_blank" rel="noopener">awesome-selfhosted/awesome-selfhosted</a></div>
+<p class="rank-desc">A list of Free Software network services and web applications which can be hosted on your own servers</p>
+<div class="rank-tags"><span>awesome</span><span>awesome-list</span><span>cloud</span><span>free-software</span></div></div>
+<div class="rank-stats"><div class="stars">★ 351.4k</div><div>Fork 16.3k</div><div>更新 2026-12-28</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">13</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a></div>
+<p class="rank-desc">An agentic skills framework &amp; software development methodology that works.</p>
+<div class="rank-tags"><span>Shell</span><span>ai</span><span>brainstorming</span><span>coding</span><span>obra</span></div></div>
+<div class="rank-stats"><div class="stars">★ 345.7k</div><div>Fork 30.6k</div><div>更新 2026-12-25</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">14</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/vinta/awesome-python" target="_blank" rel="noopener">vinta/awesome-python</a></div>
+<p class="rank-desc">The definitive list that answers &quot;I want to do X in Python, which tool should I use?&quot;</p>
+<div class="rank-tags"><span>Python</span><span>awesome</span><span>awesome-list</span><span>python</span><span>python-frameworks</span></div></div>
+<div class="rank-stats"><div class="stars">★ 343.5k</div><div>Fork 29.3k</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">15</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">affaan-m/ECC</a></div>
+<p class="rank-desc">The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.</p>
+<div class="rank-tags"><span>JavaScript</span><span>ai-agents</span><span>anthropic</span><span>claude</span><span>claude-code</span></div></div>
+<div class="rank-stats"><div class="stars">★ 331.8k</div><div>Fork 48.3k</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">16</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">deepseek-ai/deepseek-harness</a></div>
+<p class="rank-desc">DeepSeek Harness: Everything is a Plugin.</p>
+<div class="rank-tags"><span>TypeScript</span><span>ai-agents</span><span>cordis</span><span>dsh</span><span>dsh-plugin</span></div></div>
+<div class="rank-stats"><div class="stars">★ 302.5k</div><div>Fork 38.1k</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">17</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/practical-tutorials/project-based-learning" target="_blank" rel="noopener">practical-tutorials/project-based-learning</a></div>
+<p class="rank-desc">Curated list of project-based tutorials</p>
+<div class="rank-tags"><span>Python</span><span>beginner-project</span><span>cpp</span><span>golang</span><span>javascript</span></div></div>
+<div class="rank-stats"><div class="stars">★ 292.6k</div><div>Fork 37.0k</div><div>更新 2026-12-28</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">18</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">NousResearch/hermes-agent</a></div>
+<p class="rank-desc">The agent that grows with you</p>
+<div class="rank-tags"><span>Python</span><span>ai</span><span>ai-agent</span><span>ai-agents</span><span>anthropic</span></div></div>
+<div class="rank-stats"><div class="stars">★ 277.6k</div><div>Fork 63.9k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">19</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/996icu/996.ICU" target="_blank" rel="noopener">996icu/996.ICU</a></div>
+<p class="rank-desc">Repo for counting stars and contributing. Press F to pay respect to glorious developers.</p>
+<div class="rank-tags"></div></div>
+<div class="rank-stats"><div class="stars">★ 277.2k</div><div>Fork 20.5k</div><div>更新 2025-08-22</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">20</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/trimstray/the-book-of-secret-knowledge" target="_blank" rel="noopener">trimstray/the-book-of-secret-knowledge</a></div>
+<p class="rank-desc">A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools and more.</p>
+<div class="rank-tags"><span>awesome</span><span>awesome-list</span><span>bsd</span><span>cheatsheets</span></div></div>
+<div class="rank-stats"><div class="stars">★ 270.1k</div><div>Fork 15.2k</div><div>更新 2024-11-19</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">21</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/torvalds/linux" target="_blank" rel="noopener">torvalds/linux</a></div>
+<p class="rank-desc">Linux kernel source tree</p>
+<div class="rank-tags"><span>C</span></div></div>
+<div class="rank-stats"><div class="stars">★ 258.4k</div><div>Fork 67.0k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">22</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/react/react" target="_blank" rel="noopener">react/react</a></div>
+<p class="rank-desc">The library for web and native user interfaces.</p>
+<div class="rank-tags"><span>JavaScript</span><span>declarative</span><span>frontend</span><span>javascript</span><span>library</span></div></div>
+<div class="rank-stats"><div class="stars">★ 251.7k</div><div>Fork 51.9k</div><div>更新 2026-12-28</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">23</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener">multica-ai/andrej-karpathy-skills</a></div>
+<p class="rank-desc">A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy&#x27;s observations on LLM coding pitfalls.</p>
+<div class="rank-tags"></div></div>
+<div class="rank-stats"><div class="stars">★ 244.0k</div><div>Fork 24.3k</div><div>更新 2026-04-20</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">24</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener">anomalyco/opencode</a></div>
+<p class="rank-desc">The open source coding agent.</p>
+<div class="rank-tags"><span>Rust</span></div></div>
+<div class="rank-stats"><div class="stars">★ 237.7k</div><div>Fork 33.0k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">25</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/TheAlgorithms/Python" target="_blank" rel="noopener">TheAlgorithms/Python</a></div>
+<p class="rank-desc">All Algorithms implemented in Python</p>
+<div class="rank-tags"><span>Python</span><span>algorithm</span><span>algorithm-competitions</span><span>algorithms-implemented</span><span>algos</span></div></div>
+<div class="rank-stats"><div class="stars">★ 227.0k</div><div>Fork 51.4k</div><div>更新 2026-12-22</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">26</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">firecrawl/firecrawl</a></div>
+<p class="rank-desc">Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.</p>
+<div class="rank-tags"><span>TypeScript</span><span>ai</span><span>ai-agents</span><span>ai-crawler</span><span>ai-scraping</span></div></div>
+<div class="rank-stats"><div class="stars">★ 225.6k</div><div>Fork 11.8k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">27</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a></div>
+<p class="rank-desc">Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.</p>
+<div class="rank-tags"><span>TypeScript</span><span>ade</span><span>agent-ide</span><span>ai-agents</span><span>automation</span></div></div>
+<div class="rank-stats"><div class="stars">★ 223.7k</div><div>Fork 14.6k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">28</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">DietrichGebert/ponytail</a></div>
+<p class="rank-desc">Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.</p>
+<div class="rank-tags"><span>JavaScript</span><span>agent-skills</span><span>ai-agents</span><span>claude</span><span>claude-code</span></div></div>
+<div class="rank-stats"><div class="stars">★ 222.0k</div><div>Fork 13.2k</div><div>更新 2026-12-14</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">29</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">yt-dlp/yt-dlp</a></div>
+<p class="rank-desc">A feature-rich command-line audio/video downloader</p>
+<div class="rank-tags"><span>Python</span><span>cli</span><span>downloader</span><span>python</span><span>sponsorblock</span></div></div>
+<div class="rank-stats"><div class="stars">★ 219.5k</div><div>Fork 19.5k</div><div>更新 2026-12-26</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">30</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">n8n-io/n8n</a></div>
+<p class="rank-desc">Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.</p>
+<div class="rank-tags"><span>TypeScript</span><span>ai</span><span>apis</span><span>automation</span><span>cli</span></div></div>
+<div class="rank-stats"><div class="stars">★ 216.0k</div><div>Fork 62.0k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">31</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/ossu/computer-science" target="_blank" rel="noopener">ossu/computer-science</a></div>
+<p class="rank-desc">🎓 Path to a free self-taught education in Computer Science!</p>
+<div class="rank-tags"><span>HTML</span><span>awesome-list</span><span>computer-science</span><span>courses</span><span>curriculum</span></div></div>
+<div class="rank-stats"><div class="stars">★ 214.1k</div><div>Fork 26.6k</div><div>更新 2026-12-09</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">32</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a></div>
+<p class="rank-desc">Public repository for Agent Skills</p>
+<div class="rank-tags"><span>Python</span><span>agent-skills</span></div></div>
+<div class="rank-stats"><div class="stars">★ 213.6k</div><div>Fork 24.9k</div><div>更新 2026-12-22</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">33</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/DigitalPlatDev/FreeDomain" target="_blank" rel="noopener">DigitalPlatDev/FreeDomain</a></div>
+<p class="rank-desc">Free domain registration and practical DNS learning resources for everyone.</p>
+<div class="rank-tags"><span>Markdown</span><span>digitalplat</span><span>dns</span><span>dns-tutorial</span><span>documentation</span></div></div>
+<div class="rank-stats"><div class="stars">★ 212.9k</div><div>Fork 4,767</div><div>更新 2026-08-12</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">34</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/vuejs/vue" target="_blank" rel="noopener">vuejs/vue</a></div>
+<p class="rank-desc">This is the repo for Vue 2. For Vue 3, go to https://github.com/vuejs/core</p>
+<div class="rank-tags"><span>TypeScript</span><span>framework</span><span>frontend</span><span>javascript</span><span>vue</span></div></div>
+<div class="rank-stats"><div class="stars">★ 210.5k</div><div>Fork 33.5k</div><div>更新 2024-10-10</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">35</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">microsoft/markitdown</a></div>
+<p class="rank-desc">Python tool for converting files and office documents to Markdown.</p>
+<div class="rank-tags"><span>Python</span><span>autogen</span><span>autogen-extension</span><span>langchain</span><span>markdown</span></div></div>
+<div class="rank-stats"><div class="stars">★ 205.4k</div><div>Fork 15.8k</div><div>更新 2026-12-14</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">36</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/massgravel/Microsoft-Activation-Scripts" target="_blank" rel="noopener">massgravel/Microsoft-Activation-Scripts</a></div>
+<p class="rank-desc">Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting.</p>
+<div class="rank-tags"><span>Batchfile</span><span>activator</span><span>hwid</span><span>kms</span><span>kms38</span></div></div>
+<div class="rank-stats"><div class="stars">★ 205.0k</div><div>Fork 19.1k</div><div>更新 2026-11-11</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">37</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/avelino/awesome-go" target="_blank" rel="noopener">avelino/awesome-go</a></div>
+<p class="rank-desc">A curated list of awesome Go frameworks, libraries and software</p>
+<div class="rank-tags"><span>Go</span><span>awesome</span><span>awesome-list</span><span>go</span><span>golang</span></div></div>
+<div class="rank-stats"><div class="stars">★ 202.8k</div><div>Fork 13.9k</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">38</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/tensorflow/tensorflow" target="_blank" rel="noopener">tensorflow/tensorflow</a></div>
+<p class="rank-desc">An Open Source Machine Learning Framework for Everyone</p>
+<div class="rank-tags"><span>C++</span><span>deep-learning</span><span>deep-neural-networks</span><span>distributed</span><span>machine-learning</span></div></div>
+<div class="rank-stats"><div class="stars">★ 200.4k</div><div>Fork 76.8k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">39</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/521xueweihan/HelloGitHub" target="_blank" rel="noopener">521xueweihan/HelloGitHub</a></div>
+<p class="rank-desc">:octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.</p>
+<div class="rank-tags"><span>Python</span><span>awesome</span><span>github</span><span>hellogithub</span><span>python</span></div></div>
+<div class="rank-stats"><div class="stars">★ 199.4k</div><div>Fork 13.6k</div><div>更新 2026-12-28</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">40</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/trekhleb/javascript-algorithms" target="_blank" rel="noopener">trekhleb/javascript-algorithms</a></div>
+<p class="rank-desc">📝 Algorithms and data structures implemented in JavaScript with explanations and links to further readings</p>
+<div class="rank-tags"><span>JavaScript</span><span>algorithm</span><span>algorithms</span><span>computer-science</span><span>data-structures</span></div></div>
+<div class="rank-stats"><div class="stars">★ 196.8k</div><div>Fork 30.9k</div><div>更新 2026-07-26</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">41</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/microsoft/vscode" target="_blank" rel="noopener">microsoft/vscode</a></div>
+<p class="rank-desc">Visual Studio Code</p>
+<div class="rank-tags"><span>TypeScript</span><span>editor</span><span>electron</span><span>microsoft</span><span>typescript</span></div></div>
+<div class="rank-stats"><div class="stars">★ 194.9k</div><div>Fork 43.5k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">42</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/ultraworkers/claw-code" target="_blank" rel="noopener">ultraworkers/claw-code</a></div>
+<p class="rank-desc">An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.</p>
+<div class="rank-tags"><span>Rust</span></div></div>
+<div class="rank-stats"><div class="stars">★ 194.0k</div><div>Fork 106.3k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">43</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">ollama/ollama</a></div>
+<p class="rank-desc">Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.</p>
+<div class="rank-tags"><span>Go</span><span>deepseek</span><span>gemma</span><span>glm</span><span>go</span></div></div>
+<div class="rank-stats"><div class="stars">★ 191.9k</div><div>Fork 20.0k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">44</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/ohmyzsh/ohmyzsh" target="_blank" rel="noopener">ohmyzsh/ohmyzsh</a></div>
+<p class="rank-desc">🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice </p>
+<div class="rank-tags"><span>Shell</span><span>cli</span><span>cli-app</span><span>oh-my-zsh</span><span>oh-my-zsh-plugin</span></div></div>
+<div class="rank-stats"><div class="stars">★ 191.8k</div><div>Fork 26.5k</div><div>更新 2026-12-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">45</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank" rel="noopener">Significant-Gravitas/AutoGPT</a></div>
+<p class="rank-desc">AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.</p>
+<div class="rank-tags"><span>Python</span><span>agentic-ai</span><span>agentic-workflow</span><span>agents</span><span>ai</span></div></div>
+<div class="rank-stats"><div class="stars">★ 188.8k</div><div>Fork 45.8k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">46</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/jackfrued/Python-100-Days" target="_blank" rel="noopener">jackfrued/Python-100-Days</a></div>
+<p class="rank-desc">Python - 100天从新手到大师</p>
+<div class="rank-tags"><span>Jupyter Notebook</span></div></div>
+<div class="rank-stats"><div class="stars">★ 188.3k</div><div>Fork 55.5k</div><div>更新 2026-07-29</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">47</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/CyC2018/CS-Notes" target="_blank" rel="noopener">CyC2018/CS-Notes</a></div>
+<p class="rank-desc">:books: 技术面试必备基础知识、Leetcode、计算机操作系统、计算机网络、系统设计</p>
+<div class="rank-tags"><span>JavaScript</span><span>algorithm</span><span>computer-science</span><span>cpp</span><span>interview</span></div></div>
+<div class="rank-stats"><div class="stars">★ 186.7k</div><div>Fork 50.5k</div><div>更新 2026-11-27</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">48</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">getify/You-Dont-Know-JS</a></div>
+<p class="rank-desc">A book series (2 published editions) on the JS language.</p>
+<div class="rank-tags"><span>async</span><span>book</span><span>book-series</span><span>closures</span></div></div>
+<div class="rank-stats"><div class="stars">★ 184.8k</div><div>Fork 33.2k</div><div>更新 2026-10-31</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">49</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/flutter/flutter" target="_blank" rel="noopener">flutter/flutter</a></div>
+<p class="rank-desc">Flutter makes it easy and fast to build beautiful apps for mobile and beyond</p>
+<div class="rank-tags"><span>Dart</span><span>android</span><span>app-framework</span><span>cross-platform</span><span>dart</span></div></div>
+<div class="rank-stats"><div class="stars">★ 181.9k</div><div>Fork 31.5k</div><div>更新 2026-12-30</div></div>
+</div>
+<div class="rank-row">
+<div class="rank-num">50</div>
+<div class="rank-main"><div class="rank-name"><a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener">f/prompts.chat</a></div>
+<p class="rank-desc">f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.</p>
+<div class="rank-tags"><span>MDX</span><span>ai</span><span>artificial-intelligence</span><span>awesome-list</span><span>chatgpt</span></div></div>
+<div class="rank-stats"><div class="stars">★ 181.8k</div><div>Fork 23.0k</div><div>更新 2026-12-29</div></div>
+</div></div>
+<p class="rank-sub">说明：本周新星按创建时间在近 7 天内、star 数排序；总榜按 star 总数排序。「较昨日」为与上一次刷新数据的 star 差值。项目简介为仓库原始描述。</p>
+</div></main>
+<footer class="site"><div class="container">
+<div>© 2026 CYLater<span class="sep">·</span><a href="/feed.xml">RSS</a><span class="sep">·</span><span id="run-time">已运行 1 天</span></div>
+<div><span id="visitor-ip">你的 IP：获取中…</span><span class="sep">·</span>总访问量 <span id="busuanzi_value_site_pv">--</span> 次<span class="sep">·</span>访客 <span id="busuanzi_value_site_uv">--</span> 人</div>
+</div></footer>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+  var start=new Date('2026-12-30T00:00:00+08:00').getTime();
+  var el=document.getElementById('run-time');
+  function tick(){var d=Math.max(0,Date.now()-start);var days=Math.floor(d/864e5)+1;
+    var h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;
+    function p(n){return (n<10?'0':'')+n;}
+    el.textContent='已运行 '+days+' 天 '+p(h)+':'+p(m)+':'+p(sec);}
+  tick();setInterval(tick,1000);
+  var ipEl=document.getElementById('visitor-ip');
+  function show(ip,loc){ipEl.textContent='你的 IP：'+ip+(loc?'（'+loc+'）':'');}
+  function get(url){var c=new AbortController();var t=setTimeout(function(){c.abort();},4000);
+    return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
+  function locOf(d){var parts=[d.country_name||d.country,d.region,d.city].filter(Boolean);
+    return parts.filter(function(v,i){return parts.indexOf(v)===i;}).join(' ');}
+  get('https://api.ip.sb/geoip').then(function(d){show(d.ip,locOf(d));})
+  .catch(function(){return get('https://ipapi.co/json/').then(function(d){show(d.ip,locOf(d));});})
+  .catch(function(){return get('https://api.ipify.org?format=json').then(function(d){show(d.ip,'');});})
+  .catch(function(){ipEl.style.display='none';});
+})();
+</script>
+
+</body>
+</html>

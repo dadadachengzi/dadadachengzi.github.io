@@ -234,11 +234,11 @@ article .meta{border-bottom:1px solid var(--gold-soft)}
 .mobile-tabbar a.active{color:var(--accent-strong)}
 ::selection{background:color-mix(in srgb,var(--gold) 45%,transparent)}
 /* 懒羊羊水印: 经典形象抱青草蛋糕睡觉, 右下角融入背景 */
-.sheep-watermark{position:fixed;z-index:50;pointer-events:none;user-select:none;width:320px;height:auto;right:-8px;bottom:-6px;opacity:.38;transform-origin:50% 100%;animation:sheep-breathe 3.5s ease-in-out infinite;will-change:transform;-webkit-mask-image:radial-gradient(ellipse 92% 92% at 68% 72%,#000 62%,transparent 96%);mask-image:radial-gradient(ellipse 92% 92% at 68% 72%,#000 62%,transparent 96%)}
+.sheep-watermark{position:fixed;z-index:50;pointer-events:none;user-select:none;width:320px;height:auto;right:-8px;bottom:-6px;opacity:.22;transform-origin:50% 100%;animation:sheep-breathe 3.5s ease-in-out infinite;will-change:transform}
 @keyframes sheep-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.015)}}
 @media(prefers-reduced-motion:reduce){.sheep-watermark{animation:none}}
-html[data-theme=dark] .sheep-watermark{opacity:.27;filter:saturate(.85) brightness(.92)}
-@media(max-width:720px){.sheep-watermark{width:200px;right:-14px;bottom:60px;opacity:.32}html[data-theme=dark] .sheep-watermark{opacity:.24}}</style>
+html[data-theme=dark] .sheep-watermark{opacity:.16;filter:saturate(.85) brightness(.92)}
+@media(max-width:720px){.sheep-watermark{width:200px;right:-14px;bottom:60px;opacity:.20}html[data-theme=dark] .sheep-watermark{opacity:.15}}</style>
 <script>
 (function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
 function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}

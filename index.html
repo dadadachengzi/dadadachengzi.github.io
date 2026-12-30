@@ -234,14 +234,13 @@ article .meta{border-bottom:1px solid var(--gold-soft)}
 .lang-switch button.active{background:linear-gradient(135deg,#c62828,#991b1b);color:#f7d774}
 .mobile-tabbar a.active{color:var(--accent-strong)}
 ::selection{background:color-mix(in srgb,var(--gold) 45%,transparent)}
-/* 羊元素水印: 线条羊首(卷角/耳朵/胡须)+祥云, 低透明融入背景 */
-.goat-watermark{position:fixed;z-index:0;pointer-events:none;color:var(--gold);opacity:.08}
-.goat-watermark.gw-main{width:440px;height:440px;right:-90px;top:70px}
-.goat-watermark.gw-sub{width:280px;height:280px;left:-80px;bottom:-40px;color:var(--accent);opacity:.05;transform:scaleX(-1)}
-html[data-theme=dark] .goat-watermark{opacity:.10}
-html[data-theme=dark] .goat-watermark.gw-sub{opacity:.07}
-main,footer.site{position:relative;z-index:1}
-@media(max-width:720px){.goat-watermark.gw-main{width:270px;height:270px;right:-100px;top:56px;opacity:.07}.goat-watermark.gw-sub{width:190px;height:190px;left:-70px}}</style>
+/* 懒羊羊水印: 原创卡通懒羊(蓬松毛/卷角/睡眼/叼草/Zzz), 融入背景 */
+.sheep-watermark{position:fixed;z-index:50;pointer-events:none;opacity:.16}
+.sheep-watermark.sw-main{width:370px;height:370px;right:6px;bottom:2px}
+.sheep-watermark.sw-sub{width:210px;height:210px;left:-40px;top:84px;opacity:.07;transform:scaleX(-1)}
+html[data-theme=dark] .sheep-watermark{opacity:.20}
+html[data-theme=dark] .sheep-watermark.sw-sub{opacity:.10}
+@media(max-width:720px){.sheep-watermark.sw-main{width:215px;height:215px;right:-12px;bottom:58px;opacity:.16}.sheep-watermark.sw-sub{width:130px;height:130px;left:-38px;top:70px;opacity:.06}}</style>
 <script>
 (function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
 function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
@@ -250,7 +249,55 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fb0fc59c-bad9-45f8-9807-0996ac0b1da1" data-domains="blog.cylater.cn"></script>
 </head>
 <body>
-<svg class="goat-watermark gw-main" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M70 62C42 62 22 44 26 25 29 10 45 3 55 12c8 7 6 19-2 21-6 1.6-11-3.6-7-9"/><path d="M130 62c28 0 48-18 44-37-3-15-19-22-29-13-8 7-6 19 2 21 6 1.6 11-3.6 7-9"/><path d="M64 80C46 72 30 76 23 89c12 9 29 9 42 2"/><path d="M136 80c18-8 34-4 41 9-12 9-29 9-42 2"/><path d="M68 58c14-10 50-10 64 0 3 34-3 64-16 84-8 11-24 11-32 0C71 122 65 92 68 58Z"/><circle cx="83" cy="97" r="2.6" fill="currentColor" stroke="none"/><circle cx="117" cy="97" r="2.6" fill="currentColor" stroke="none"/><path d="M91 131c5-4 13-4 18 0M100 131v9"/><path d="M87 147c4 14 8 23 13 32 5-9 9-18 13-32"/><path d="M28 168c8-8 20-6 24 2 3 7-3 13-10 11-5-1.4-6-8-1-10"/><path d="M172 168c-8-8-20-6-24 2-3 7 3 13 10 11 5-1.4 6-8 1-10"/></svg><svg class="goat-watermark gw-sub" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M70 62C42 62 22 44 26 25 29 10 45 3 55 12c8 7 6 19-2 21-6 1.6-11-3.6-7-9"/><path d="M130 62c28 0 48-18 44-37-3-15-19-22-29-13-8 7-6 19 2 21 6 1.6 11-3.6 7-9"/><path d="M64 80C46 72 30 76 23 89c12 9 29 9 42 2"/><path d="M136 80c18-8 34-4 41 9-12 9-29 9-42 2"/><path d="M68 58c14-10 50-10 64 0 3 34-3 64-16 84-8 11-24 11-32 0C71 122 65 92 68 58Z"/><circle cx="83" cy="97" r="2.6" fill="currentColor" stroke="none"/><circle cx="117" cy="97" r="2.6" fill="currentColor" stroke="none"/><path d="M91 131c5-4 13-4 18 0M100 131v9"/><path d="M87 147c4 14 8 23 13 32 5-9 9-18 13-32"/><path d="M28 168c8-8 20-6 24 2 3 7-3 13-10 11-5-1.4-6-8-1-10"/><path d="M172 168c-8-8-20-6-24 2-3 7 3 13 10 11 5-1.4 6-8 1-10"/></svg>
+<svg class="sheep-watermark sw-main" viewBox="0 0 240 240" aria-hidden="true">
+<text x="178" y="52" font-size="30" font-weight="800" fill="#b91c1c" font-family="sans-serif" transform="rotate(12 190 45)">Z</text>
+<text x="200" y="34" font-size="20" font-weight="800" fill="#c9a227" font-family="sans-serif" transform="rotate(12 208 30)">z</text>
+<path d="M74 84c-20-4-34-18-30-34 3-13 18-19 27-11 8 7 6 19-3 21-7 2-12-5-8-11" fill="none" stroke="#c98a3d" stroke-width="8" stroke-linecap="round"/>
+<path d="M166 84c20-4 34-18 30-34-3-13-18-19-27-11-8 7-6 19 3 21 7 2 12-5 8-11" fill="none" stroke="#c98a3d" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="66" cy="104" rx="20" ry="11" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5" transform="rotate(-28 66 104)"/>
+<ellipse cx="174" cy="104" rx="20" ry="11" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5" transform="rotate(28 174 104)"/>
+<ellipse cx="120" cy="152" rx="76" ry="60" fill="#fff6e3"/>
+<circle cx="52" cy="150" r="26" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="66" cy="118" r="28" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="92" cy="98" r="30" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="122" cy="92" r="31" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="152" cy="98" r="30" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="176" cy="120" r="28" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="188" cy="152" r="26" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="178" cy="182" r="25" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="150" cy="200" r="26" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="118" cy="206" r="27" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="86" cy="200" r="26" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="60" cy="182" r="25" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/>
+<ellipse cx="120" cy="168" rx="40" ry="34" fill="#fdf0d2"/>
+<ellipse cx="82" cy="214" rx="17" ry="9" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5"/>
+<ellipse cx="158" cy="214" rx="17" ry="9" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5"/>
+<ellipse cx="62" cy="160" rx="12" ry="20" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5" transform="rotate(24 62 160)"/>
+<ellipse cx="178" cy="160" rx="12" ry="20" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5" transform="rotate(-24 178 160)"/>
+<ellipse cx="120" cy="102" rx="44" ry="40" fill="#f6d3a7" stroke="#d9a566" stroke-width="2.5"/>
+<circle cx="88" cy="66" r="17" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="108" cy="56" r="19" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="130" cy="56" r="19" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="150" cy="66" r="17" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="119" cy="64" r="18" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/>
+<path d="M90 106q9 7 18 0" fill="none" stroke="#5b3a1e" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M132 106q9 7 18 0" fill="none" stroke="#5b3a1e" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="88" cy="122" r="8" fill="#f4a6a0" opacity=".65"/>
+<circle cx="152" cy="122" r="8" fill="#f4a6a0" opacity=".65"/>
+<path d="M114 120q6 5 12 0M120 125q0 6-7 7M120 125q0 6 7 7" fill="none" stroke="#5b3a1e" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M126 134q16 8 30 4" fill="none" stroke="#5f9e4d" stroke-width="4" stroke-linecap="round"/>
+<path d="M150 136q4-12 16-14-1 12-12 16Z" fill="#7cb85c"/>
+<path d="M142 140q10-6 20-2-6 9-17 7Z" fill="#95cc77"/>
+</svg><svg class="sheep-watermark sw-sub" viewBox="0 0 240 240" aria-hidden="true">
+<text x="178" y="52" font-size="30" font-weight="800" fill="#b91c1c" font-family="sans-serif" transform="rotate(12 190 45)">Z</text>
+<text x="200" y="34" font-size="20" font-weight="800" fill="#c9a227" font-family="sans-serif" transform="rotate(12 208 30)">z</text>
+<path d="M74 84c-20-4-34-18-30-34 3-13 18-19 27-11 8 7 6 19-3 21-7 2-12-5-8-11" fill="none" stroke="#c98a3d" stroke-width="8" stroke-linecap="round"/>
+<path d="M166 84c20-4 34-18 30-34-3-13-18-19-27-11-8 7-6 19 3 21 7 2 12-5 8-11" fill="none" stroke="#c98a3d" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="66" cy="104" rx="20" ry="11" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5" transform="rotate(-28 66 104)"/>
+<ellipse cx="174" cy="104" rx="20" ry="11" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5" transform="rotate(28 174 104)"/>
+<ellipse cx="120" cy="152" rx="76" ry="60" fill="#fff6e3"/>
+<circle cx="52" cy="150" r="26" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="66" cy="118" r="28" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="92" cy="98" r="30" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="122" cy="92" r="31" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="152" cy="98" r="30" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="176" cy="120" r="28" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="188" cy="152" r="26" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="178" cy="182" r="25" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="150" cy="200" r="26" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="118" cy="206" r="27" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="86" cy="200" r="26" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="60" cy="182" r="25" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/>
+<ellipse cx="120" cy="168" rx="40" ry="34" fill="#fdf0d2"/>
+<ellipse cx="82" cy="214" rx="17" ry="9" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5"/>
+<ellipse cx="158" cy="214" rx="17" ry="9" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5"/>
+<ellipse cx="62" cy="160" rx="12" ry="20" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5" transform="rotate(24 62 160)"/>
+<ellipse cx="178" cy="160" rx="12" ry="20" fill="#f2c99a" stroke="#d9a566" stroke-width="2.5" transform="rotate(-24 178 160)"/>
+<ellipse cx="120" cy="102" rx="44" ry="40" fill="#f6d3a7" stroke="#d9a566" stroke-width="2.5"/>
+<circle cx="88" cy="66" r="17" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="108" cy="56" r="19" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="130" cy="56" r="19" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="150" cy="66" r="17" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/><circle cx="119" cy="64" r="18" fill="#fff6e3" stroke="#e6cd96" stroke-width="2.5"/>
+<path d="M90 106q9 7 18 0" fill="none" stroke="#5b3a1e" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M132 106q9 7 18 0" fill="none" stroke="#5b3a1e" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="88" cy="122" r="8" fill="#f4a6a0" opacity=".65"/>
+<circle cx="152" cy="122" r="8" fill="#f4a6a0" opacity=".65"/>
+<path d="M114 120q6 5 12 0M120 125q0 6-7 7M120 125q0 6 7 7" fill="none" stroke="#5b3a1e" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M126 134q16 8 30 4" fill="none" stroke="#5f9e4d" stroke-width="4" stroke-linecap="round"/>
+<path d="M150 136q4-12 16-14-1 12-12 16Z" fill="#7cb85c"/>
+<path d="M142 140q10-6 20-2-6 9-17 7Z" fill="#95cc77"/>
+</svg>
 <header class="site"><div class="container">
 <a class="brand" href="/"><span class="mark">C</span>CYLater</a>
 <nav><a href="/" data-i18n="home">首页</a><a href="/posts/acck-los-angeles-review/">VPS</a><a href="/github-trending/" data-i18n="trending">GitHub 热榜</a><a href="/tags/" data-i18n="tags">专题</a><a href="/archive/" data-i18n="archive">归档</a><a href="/about/" data-i18n="about">关于</a></nav>

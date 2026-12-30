@@ -239,7 +239,7 @@ article .meta{border-bottom:1px solid var(--gold-soft)}
 @keyframes sheep-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.015)}}
 @media(prefers-reduced-motion:reduce){.sheep-watermark{animation:none}}
 html[data-theme=dark] .sheep-watermark{opacity:.16;filter:saturate(.85) brightness(.92)}
-@media(max-width:720px){.sheep-watermark{width:200px;right:-14px;bottom:60px;opacity:.20}html[data-theme=dark] .sheep-watermark{opacity:.15}}</style>
+@media(max-width:720px){.sheep-watermark{width:100px;right:-7px;bottom:60px;opacity:.20}html[data-theme=dark] .sheep-watermark{opacity:.15}}</style>
 <script>
 (function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
 function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}

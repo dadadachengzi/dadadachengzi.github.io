@@ -1,22 +1,28 @@
 {
  "categories": {
-  "networking": {
-   "en": "Networking",
-   "ja": "ネットワーク",
-   "ko": "네트워크",
-   "ru": "Сети"
-  },
-  "self-hosting": {
-   "en": "Self-Hosting",
-   "ja": "セルフホスティング",
-   "ko": "셀프 호스팅",
-   "ru": "Свой хостинг"
-  },
   "servers-vps": {
    "en": "Servers & VPS",
-   "ja": "サーバーとVPS",
    "ko": "서버와 VPS",
+   "ja": "サーバーとVPS",
    "ru": "Серверы и VPS"
+  },
+  "monitoring-ops": {
+   "en": "Monitoring & Ops",
+   "ko": "모니터링·운영",
+   "ja": "監視と運用",
+   "ru": "Мониторинг и эксплуатация"
+  },
+  "security": {
+   "en": "Security",
+   "ko": "보안",
+   "ja": "セキュリティ",
+   "ru": "Безопасность"
+  },
+  "network-dns": {
+   "en": "Network & DNS",
+   "ko": "네트워크·DNS",
+   "ja": "ネットワークとDNS",
+   "ru": "Сети и DNS"
   }
  },
  "posts": {
@@ -287,6 +293,102 @@
    "ko": "NeoHeberg",
    "ja": "NeoHeberg",
    "ru": "NeoHeberg"
+  },
+  "ipv6": {
+   "en": "IPv6",
+   "ko": "IPv6",
+   "ja": "IPv6",
+   "ru": "IPv6"
+  },
+  "paris": {
+   "en": "Paris",
+   "ko": "파리",
+   "ja": "パリ",
+   "ru": "Париж"
+  },
+  "honeypot": {
+   "en": "Honeypot",
+   "ko": "허니팟",
+   "ja": "ハニーポット",
+   "ru": "Ханипот"
+  },
+  "ssh": {
+   "en": "SSH",
+   "ko": "SSH",
+   "ja": "SSH",
+   "ru": "SSH"
+  },
+  "tutorial": {
+   "en": "Tutorial",
+   "ko": "튜토리얼",
+   "ja": "チュートリアル",
+   "ru": "Гайд"
+  },
+  "ddns": {
+   "en": "DDNS",
+   "ko": "DDNS",
+   "ja": "DDNS",
+   "ru": "DDNS"
+  },
+  "status-page": {
+   "en": "Status Page",
+   "ko": "상태 페이지",
+   "ja": "ステータスページ",
+   "ru": "Статус-страница"
+  },
+  "bitwarden": {
+   "en": "Bitwarden",
+   "ko": "Bitwarden",
+   "ja": "Bitwarden",
+   "ru": "Bitwarden"
+  },
+  "2fa": {
+   "en": "2FA",
+   "ko": "2FA",
+   "ja": "2FA",
+   "ru": "2FA"
+  },
+  "no-credit-card": {
+   "en": "No Credit Card",
+   "ko": "카드 불필요",
+   "ja": "カード不要",
+   "ru": "Без карты"
+  },
+  "linux": {
+   "en": "Linux",
+   "ko": "Linux",
+   "ja": "Linux",
+   "ru": "Linux"
+  },
+  "alipay": {
+   "en": "Alipay",
+   "ko": "알리페이",
+   "ja": "Alipay",
+   "ru": "Alipay"
+  },
+  "cn2": {
+   "en": "CN2",
+   "ko": "CN2",
+   "ja": "CN2",
+   "ru": "CN2"
+  },
+  "debian": {
+   "en": "Debian",
+   "ko": "Debian",
+   "ja": "Debian",
+   "ru": "Debian"
+  },
+  "wireguard": {
+   "en": "WireGuard",
+   "ko": "WireGuard",
+   "ja": "WireGuard",
+   "ru": "WireGuard"
+  },
+  "mesh-vpn": {
+   "en": "Mesh VPN",
+   "ko": "메시 VPN",
+   "ja": "メッシュVPN",
+   "ru": "Mesh VPN"
   }
  }
 }

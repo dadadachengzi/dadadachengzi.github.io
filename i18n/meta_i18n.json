@@ -234,12 +234,6 @@
    "ko": "무료 VPS",
    "ru": "Бесплатные VPS"
   },
-  "los-angeles": {
-   "en": "Los Angeles",
-   "ja": "ロサンゼルス",
-   "ko": "로스앤젤레스",
-   "ru": "Лос-Анджелес"
-  },
   "monitoring": {
    "en": "Monitoring",
    "ja": "監視",
@@ -257,12 +251,6 @@
    "ja": "セキュリティ",
    "ko": "보안",
    "ru": "Безопасность"
-  },
-  "self-hosted": {
-   "en": "Self-Hosting",
-   "ja": "セルフホスティング",
-   "ko": "셀프 호스팅",
-   "ru": "Свой хостинг"
   },
   "tailscale": {
    "en": "Tailscale",
@@ -300,12 +288,6 @@
    "ja": "IPv6",
    "ru": "IPv6"
   },
-  "paris": {
-   "en": "Paris",
-   "ko": "파리",
-   "ja": "パリ",
-   "ru": "Париж"
-  },
   "honeypot": {
    "en": "Honeypot",
    "ko": "허니팟",
@@ -317,12 +299,6 @@
    "ko": "SSH",
    "ja": "SSH",
    "ru": "SSH"
-  },
-  "tutorial": {
-   "en": "Tutorial",
-   "ko": "튜토리얼",
-   "ja": "チュートリアル",
-   "ru": "Гайд"
   },
   "ddns": {
    "en": "DDNS",

@@ -134,6 +134,9 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 
 <p>服务挂了最怕的不是挂，是挂了半天没人知道。网站打不开、证书过期、容器半夜退出了，等用户来问你才发现，那就晚了。Uptime Kuma 就是干这个的：自建一个监控面板，定时去戳你的网站和服务，戳不通立刻发通知到你手机上。</p>
 <p>它是开源项目（MIT 协议），截至 2026 年 12 月底 GitHub 上约 9.6 万 star，自建圈子里算是人手一个的标配。官方定位很直白：一个好用的自建监控工具，类似 UptimeRobot，但数据和控制权都在自己手里，监控数量没有免费版那种条条框框。</p>
+<p>下面几张图是我为写这篇临时部署的演示实例截图，监控的是本站、GitHub 和 ACCK 控制台，拍完就删了，不是长期运行的面板。</p>
+<figure><img src="/assets/img/kuma-dashboard.jpg" alt="Uptime Kuma 仪表盘截图，三个监控项均为正常" loading="lazy"><figcaption>临时部署的 Uptime Kuma 仪表盘：三个 HTTP 监控项状态速览</figcaption></figure>
+
 
 <h2>它能监控什么</h2>
 <p>按官方 README 列的功能，监控类型包括：</p>
@@ -147,6 +150,8 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 </ul>
 <p>检查间隔最短 20 秒。HTTPS 监控会显示证书信息，能提前提醒证书到期——证书过期导致网站打不开这种低级事故，提前几天收到通知就完全可以避免。</p>
 <p>通知渠道官方说支持 90 多种，Telegram、Discord、Slack、Gotify、Pushover、邮件（SMTP）都在列，国内常用的企业微信、钉钉、飞书这类也在社区支持列表里。面板本身支持多语言、双因素认证（2FA），还能生成多个公开状态页，可以绑定自己的域名——比如给你的服务挂个 status 子域名，谁都能看当前状态。</p>
+<figure><img src="/assets/img/kuma-status.jpg" alt="Uptime Kuma 公开状态页截图，显示所有服务运行正常" loading="lazy"><figcaption>生成的公开状态页：所有服务运行正常</figcaption></figure>
+
 
 <h2>Docker Compose 部署</h2>
 <p>前提就一个：机器装好 Docker 和 Compose 插件。官方仓库自带的 compose.yaml 长这样，我照着官方的写：</p>
@@ -168,6 +173,8 @@ docker compose up -d</code></pre>
 <li><strong>镜像标签</strong>用官方的 <code>:2</code>，跟随 2.x 稳定线；升级前先备份 data 目录，再 <code>docker compose pull &amp;&amp; docker compose up -d</code>。</li>
 <li>资源占用很轻，单容器跑在一台 1 核 1G 的小 VPS 上没什么压力，跟其他小服务共存也行。</li>
 </ul>
+
+<figure><img src="/assets/img/kuma-monitor.jpg" alt="Uptime Kuma 单个监控项详情截图，含响应时间和证书有效期" loading="lazy"><figcaption>单个监控项详情：响应时间、在线率和证书有效期一目了然</figcaption></figure>
 
 <h2>别把 3001 端口裸奔到公网</h2>
 <p>上面这样写，3001 是对所有网卡开放的。临时试一下可以，长期用建议二选一：</p>

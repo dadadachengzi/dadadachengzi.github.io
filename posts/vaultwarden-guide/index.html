@@ -138,6 +138,9 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 <h2>功能够不够用</h2>
 <p>按官方 README，个人密码库、附件、Bitwarden Send（安全分享文本/文件）、组织与共享文件夹、双因素认证（验证器 App、邮件、FIDO2 WebAuthn、YubiKey、Duo）、紧急访问、个人 API Key 这些都有，网页版保险库直接打包在容器镜像里。定位是个人、家庭和小组织；大企业的 SSO、目录同步这类功能不是它的优先级，这点 wiki 里写得很坦白。</p>
 <p>资源方面，Rust 单二进制加 SQLite 默认数据库，官方的说法是适合"不想跑官方那套吃资源的服务"的自建场景。放在一台 1 核 1G 的小 VPS 上跟其他轻量服务共存，一般没什么问题。</p>
+<p>下面几张图是我为写这篇临时部署的演示实例截图，账号和条目都是假数据，拍完就删了。</p>
+<figure><img src="/assets/img/vaultwarden-login.jpg" alt="Vaultwarden 网页版保险库登录页截图" loading="lazy"><figcaption>部署后打开的网页版保险库登录页</figcaption></figure>
+
 
 <h2>动手之前，先准备域名和 HTTPS</h2>
 <blockquote><strong>这是最容易踩的坑，先说在前面：网页版保险库必须走 HTTPS。</strong>官方 README 明确写了，Web Vault 依赖浏览器的 Web Crypto API 做加解密，而浏览器只在安全上下文（HTTPS 或 localhost）下才开放这个 API。用 http://IP:端口 打开，页面能加载，但注册/登录就是用不了，没有开关能绕过。</blockquote>
@@ -178,6 +181,8 @@ vault.example.com {
 <pre><code>docker compose up -d</code></pre>
 <p>不关的后果很直接：任何人摸到你的域名都能在你的服务器上注册账号。自己用、给家人用，都不需要开放注册；以后要加人，临时打开、注册完再关，或者用邀请功能。</p>
 <p>主密码是整个保险库的钥匙：设一个长而好记的短语，别跟其他任何密码重复。忘了主密码基本等于保险库作废，所以建议把主密码写下来放在物理上安全的地方，或者提前设置好紧急访问联系人。账号注册完，顺手把双因素认证打开。</p>
+<figure><img src="/assets/img/vaultwarden-vault.jpg" alt="Vaultwarden 密码库列表截图，含一条示例登录" loading="lazy"><figcaption>网页版密码库：左侧按类型筛选，右侧是条目列表</figcaption></figure>
+
 
 <h2>管理后台 ADMIN_TOKEN</h2>
 <p>Vaultwarden 有个 /admin 管理页，能看用户、发邀请、改配置。它靠环境变量 <code>ADMIN_TOKEN</code> 开启：不设这个变量，管理页就是禁用状态——用不上就别开，少一个入口少一分风险。</p>
@@ -192,6 +197,8 @@ vault.example.com {
 
 <h2>客户端怎么连</h2>
 <p>浏览器扩展、手机 App、桌面端都用 Bitwarden 官方客户端。登录界面选择自托管（self-hosted）选项，把服务器地址填成你的域名 https://vault.example.com，再用刚注册的账号登录即可。之后自动填充、密码生成、跨设备同步都跟用官方云服务一样，数据存在你自己的服务器上。</p>
+<figure><img src="/assets/img/vaultwarden-item.jpg" alt="Vaultwarden 查看登录条目截图，密码以圆点隐藏" loading="lazy"><figcaption>查看一条登录条目：用户名、密码和网站地址</figcaption></figure>
+
 
 <h2>备份：这步偷懒，前功尽弃</h2>
 <p>官方在 README 里把话说得很重：项目不为数据丢失负责，强烈建议定期备份文件和数据库。密码库这种东西，丢了就是全丢。</p>

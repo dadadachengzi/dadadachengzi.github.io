@@ -161,6 +161,7 @@ nav a{white-space:nowrap}
 function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
 document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
 </script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="fb0fc59c-bad9-45f8-9807-0996ac0b1da1" data-domains="blog.cylater.cn"></script>
 </head>
 <body>
 <header class="site"><div class="container">
@@ -287,7 +288,8 @@ function apply(lang){
     b.classList.toggle('active',b.getAttribute('data-lang')===lang);});
   document.dispatchEvent(new CustomEvent('langchange',{detail:{lang:lang}}));
 }
-window.__setLang=function(lang){try{localStorage.setItem('cylater-lang',lang);}catch(e){}apply(lang);};
+window.__setLang=function(lang){try{localStorage.setItem('cylater-lang',lang);}catch(e){}apply(lang);
+  try{if(window.umami&&umami.track)umami.track('language-switch',{lang:lang});}catch(e){}};
 var manual=null;try{manual=localStorage.getItem('cylater-lang');}catch(e){}
 if(manual&&LANGS.indexOf(manual)>=0){apply(manual);return;}
 apply(winner()||'zh');
@@ -337,5 +339,54 @@ try{var cached=sessionStorage.getItem('cylater-cc');
 })();
 </script>
 
+<script>
+(function(){
+  var m=location.pathname.match(/^\/posts\/([^\/]+)\/?$/);
+  if(!m)return;
+  var slug=decodeURIComponent(m[1]);
+  var engagedMs=0, visibleSince=document.visibilityState==='visible'?Date.now():null;
+  var maxScroll=0, sentFinal=false, sent60=false;
+  function engagedSeconds(){
+    var ms=engagedMs+(visibleSince?Date.now()-visibleSince:0);
+    return Math.round(ms/1000);
+  }
+  function scrollDepth(){
+    var doc=document.documentElement;
+    var h=Math.max(doc.scrollHeight,document.body?document.body.scrollHeight:0);
+    if(!h)return 100;
+    var pct=Math.round((window.scrollY+window.innerHeight)/h*100);
+    return Math.max(0,Math.min(100,pct));
+  }
+  function noteScroll(){var p=scrollDepth();if(p>maxScroll)maxScroll=p;}
+  noteScroll();
+  window.addEventListener('scroll',noteScroll,{passive:true});
+  window.addEventListener('resize',noteScroll,{passive:true});
+  function track(name,extra){
+    try{
+      if(!window.umami||!umami.track)return false;
+      var data={slug:slug,seconds:engagedSeconds(),
+                scroll_depth_percent:maxScroll,lang:window.__lang||'zh'};
+      if(extra)for(var k in extra)data[k]=extra[k];
+      umami.track(name,data);
+      return true;
+    }catch(e){return false;}
+  }
+  var timer=setInterval(function(){
+    if(!sent60&&engagedSeconds()>=60){sent60=true;track('article-read-60s');}
+  },5000);
+  function sendFinal(reason){
+    if(sentFinal)return;
+    if(engagedSeconds()<3)return; /* ignore accidental opens */
+    if(track('article-read',{reason:reason})){sentFinal=true;clearInterval(timer);}
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden'){
+      if(visibleSince){engagedMs+=Date.now()-visibleSince;visibleSince=null;}
+      noteScroll();sendFinal('hidden');
+    }else if(!visibleSince){visibleSince=Date.now();}
+  });
+  window.addEventListener('pagehide',function(){noteScroll();sendFinal('pagehide');});
+})();
+</script>
 </body>
 </html>

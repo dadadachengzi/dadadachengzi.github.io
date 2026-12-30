@@ -1,0 +1,492 @@
+{
+ "521xueweihan/HelloGitHub": {
+  "en": "A Chinese monthly magazine sharing interesting, beginner-friendly open-source projects on GitHub.",
+  "ja": "GitHubの面白くて入門しやすいオープンソースを紹介する中国語月刊誌です。",
+  "ko": "GitHub의 재미있고 입문하기 좋은 오픈소스 프로젝트를 소개하는 중국어 월간지입니다.",
+  "ru": "Китайский ежемесячник об интересных и доступных новичкам проектах на GitHub.",
+  "zh": "分享 GitHub 上有趣、入门级开源项目的中文月刊。"
+ },
+ "996icu/996.ICU": {
+  "en": "The landmark repo protesting the 996 work schedule, where developers star to show their stance.",
+  "ja": "996勤務に抗議する象徴的リポジトリ。開発者がstarで意思表示します。",
+  "ko": "996 근무제에 반대하는 상징적 저장소로, 개발자들이 star로 뜻을 표현합니다.",
+  "ru": "Знаменитый репозиторий против графика 996: разработчики выражают позицию звёздами.",
+  "zh": "反对 996 工作制的标志性仓库，程序员用 star 表达态度。"
+ },
+ "AgentlyLabs/OpenFactory": {
+  "en": "Connects Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, you decide.",
+  "ja": "Claude Code、Codex、Grokなどを1つのターミナルに接続。1つが作り、1つがレビューし、判断は人間がします。",
+  "ko": "Claude Code, Codex, Grok 등을 한 터미널에 연결해 하나는 만들고 하나는 검토하고 결정은 사람이 합니다.",
+  "ru": "Claude Code, Codex, Grok и другие в одном терминале: один пишет, другой проверяет, решаете вы.",
+  "zh": "把 Claude Code、Codex、Grok 等多个 AI 编程工具接进同一个终端，一个写、一个审，你来拍板。"
+ },
+ "AliSharjeell/BUADive": {
+  "en": "A fast computer-use agent in Rust you can talk to while it works and redirect mid-task.",
+  "ja": "Rust製の高速PC操作エージェント。作業中に音声で指示でき、途中で方針変更も可能です。",
+  "ko": "Rust로 만든 컴퓨터 조작 에이전트로, 작업 중 음성으로 지시하고 중간에 방향도 바꿀 수 있습니다.",
+  "ru": "Быстрый агент управления компьютером на Rust: можно говорить с ним на ходу и менять задачу.",
+  "zh": "用 Rust 写的电脑操作 Agent，干活时能语音指挥，中途改主意也行。"
+ },
+ "CyC2018/CS-Notes": {
+  "en": "Essential CS notes for tech interviews: OS, networking, system design and more.",
+  "ja": "OS・ネットワーク・システム設計など技術面接必須のCS基礎ノートです。",
+  "ko": "운영체제, 네트워크, 시스템 설계 등 기술 면접 필수 컴퓨터 기초 노트입니다.",
+  "ru": "Базовые заметки по CS для собеседований: ОС, сети, проектирование систем и другое.",
+  "zh": "技术面试必备的计算机基础笔记，操作系统、网络、系统设计全覆盖。"
+ },
+ "DietrichGebert/ponytail": {
+  "en": "Makes your AI agent think like the laziest senior dev: the best code is the code you never wrote.",
+  "ja": "AIエージェントに一番怠惰なシニア開発者のように考えさせます。最高のコードは書かないコードです。",
+  "ko": "AI 에이전트가 가장 게으른 시니어 개발자처럼 생각하게 합니다. 최고의 코드는 안 쓴 코드입니다.",
+  "ru": "Заставляет ИИ-агента думать как самый ленивый сеньор: лучший код — тот, что не написан.",
+  "zh": "让 AI Agent 像最懒的资深开发一样思考：最好的代码是不用写的代码。"
+ },
+ "DigitalPlatDev/FreeDomain": {
+  "en": "Free domain registration and DNS learning resources.",
+  "ja": "無料ドメイン登録とDNS学習リソースです。",
+  "ko": "무료 도메인 등록과 DNS 학습 자료입니다.",
+  "ru": "Бесплатная регистрация доменов и материалы по изучению DNS.",
+  "zh": "免费域名注册加 DNS 学习资源。"
+ },
+ "EbookFoundation/free-programming-books": {
+  "en": "A collection of free programming books across every topic.",
+  "ja": "あらゆる分野の無料プログラミング書籍コレクションです。",
+  "ko": "모든 분야의 무료 프로그래밍 전자책 모음입니다.",
+  "ru": "Коллекция бесплатных книг по программированию на все темы.",
+  "zh": "免费编程电子书合集，各个方向都有。"
+ },
+ "EddizEge/nobody": {
+  "en": "A man who does not exist, drawn live in your browser — pinch his cheek, splash him, age him from 8 to 90, all in code.",
+  "ja": "ブラウザでリアルタイム描画される存在しない男。頬をつまみ、水をかけ、8歳から90歳まで老けさせられます。素材なしの純コードです。",
+  "ko": "브라우저에서 실시간으로 그려지는 존재하지 않는 사람으로, 볼을 꼬집고 물을 뿌리고 8세에서 90세까지 늙게 할 수 있는 순수 코드 작품입니다.",
+  "ru": "Несуществующий человек, рисуемый прямо в браузере: щипать за щёку, обливать водой, старить с 8 до 90 лет — чистый код, без картинок.",
+  "zh": "浏览器里实时绘制的一个不存在的人，能捏脸、泼水、看他从 8 岁变到 90 岁，纯代码无图片素材。"
+ },
+ "FogTsuchikage/Lossless-Scaling-Desktop": {
+  "en": "Losslessly resizes images and videos with multiple formats and algorithms — upscale without blur.",
+  "ja": "複数形式とアルゴリズム対応の画像・動画ロスレス拡大ツール。大きくしてもぼやけません。",
+  "ko": "여러 형식과 알고리즘을 지원하는 이미지·영상 무손실 확대 도구로, 키워도 흐려지지 않습니다.",
+  "ru": "Масштабирование картинок и видео без потери качества: много форматов и алгоритмов, без мыла.",
+  "zh": "图片和视频无损缩放工具，支持多种格式和算法，放大不糊。"
+ },
+ "NarYuki/Droidmony": {
+  "en": "HarmonyOS as an ordinary app on Android phones — no VM, no root.",
+  "ja": "VMもrootも不要で、HarmonyOSをAndroidスマホに普通のアプリとして入れられます。",
+  "ko": "가상머신도 루팅도 없이 HarmonyOS를 안드로이드 폰에 일반 앱처럼 설치합니다.",
+  "ru": "HarmonyOS как обычное приложение на Android: без виртуальной машины и рута.",
+  "zh": "把 HarmonyOS 做成普通应用装在安卓手机上，不用虚拟机也不用 Root。"
+ },
+ "NousResearch/hermes-agent": {
+  "en": "Nous Research's AI agent, built to grow with you.",
+  "ja": "一緒に成長するが売りのNous Research製AIエージェントです。",
+  "ko": "함께 성장하는 것을 내세운 Nous Research의 AI 에이전트입니다.",
+  "ru": "ИИ-агент Nous Research, который растёт вместе с вами.",
+  "zh": "Nous Research 的 AI Agent，主打能陪你一起成长。"
+ },
+ "Revealer-team/Terminus": {
+  "en": "Research using an Apple Neural Engine flaw to gain iOS kernel access, with a SpringBoard interaction demo.",
+  "ja": "Apple Neural Engineの脆弱性でiOSカーネルアクセスを得る研究。SpringBoard連携デモ付きです。",
+  "ko": "애플 뉴럴 엔진 취약점으로 iOS 커널 접근을 얻는 연구 프로젝트로 SpringBoard 연동 데모가 포함됩니다.",
+  "ru": "Исследование: доступ к ядру iOS через уязвимость Apple Neural Engine, с демо взаимодействия со SpringBoard.",
+  "zh": "利用苹果神经引擎漏洞获取 iOS 内核访问的研究项目，附带与 SpringBoard 交互的演示。"
+ },
+ "Significant-Gravitas/AutoGPT": {
+  "en": "An AI agent platform: a team for research, coding and operations, self-hostable.",
+  "ja": "研究・コーディング・運用を担うAIチームが得られるエージェント基盤。セルフホスト可です。",
+  "ko": "연구, 코딩, 운영을 맡는 AI 팀을 주는 에이전트 플랫폼으로 셀프호스팅도 됩니다.",
+  "ru": "Платформа ИИ-агентов: команда для исследований, кода и операций, можно хостить самому.",
+  "zh": "AI Agent 平台，给你一支能做研究、写代码、搞运营的 AI 团队，可自建。"
+ },
+ "Symbolia-Assurance/hybrid-cls-v2": {
+  "en": "Research on efficient KV-cache and fast-weight prefill for coding and language models.",
+  "ja": "コーディングと言語モデル向けにKVキャッシュとプリフィルの効率を上げる研究プロジェクトです。",
+  "ko": "코딩과 언어 모델을 위한 KV 캐시와 프리필 효율 최적화 연구 프로젝트입니다.",
+  "ru": "Исследование эффективного KV-кэша и префилла для кодовых и языковых моделей.",
+  "zh": "优化大模型 KV Cache 和预填充效率的研究项目，面向编程和语言任务。"
+ },
+ "TheAlgorithms/Python": {
+  "en": "All kinds of algorithms implemented in Python — read the source to learn.",
+  "ja": "Pythonで実装した各種アルゴリズム集。ソースを読んで学べます。",
+  "ko": "Python으로 구현한 각종 알고리즘 모음으로, 소스를 보며 배울 수 있습니다.",
+  "ru": "Всевозможные алгоритмы на Python: учитесь по исходникам.",
+  "zh": "用 Python 实现的各种算法合集，学算法看源码。"
+ },
+ "adaptyteam/paywall-expert": {
+  "en": "A Claude Code skill for paywall pricing decisions: ship, hold or roll back, with the math behind it.",
+  "ja": "ペイウォール価格決定のためのClaude Codeスキル。出す・待つ・戻すを数字で判断します。",
+  "ko": "페이월 가격 결정을 돕는 Claude Code 스킬로, 출시·보류·롤백을 숫자로 판단합니다.",
+  "ru": "Скилл Claude Code для решений по пейволу и ценам: выпускать, ждать или откатывать — с расчётами.",
+  "zh": "给 Claude Code 的付费墙定价技能，帮你算清楚定价该上线、暂缓还是回滚。"
+ },
+ "affaan-m/ECC": {
+  "en": "A performance optimization system for AI coding tools like Claude Code and Codex, with skills, memory and security.",
+  "ja": "Claude CodeやCodexなどAIコーディングツール向け性能最適化システム。スキル・メモリ・セキュリティ入りです。",
+  "ko": "Claude Code, Codex 등 AI 코딩 도구를 위한 성능 최적화 시스템으로 스킬, 메모리, 보안 모듈을 포함합니다.",
+  "ru": "Система оптимизации для ИИ-инструментов вроде Claude Code и Codex: скиллы, память и безопасность.",
+  "zh": "给 Claude Code、Codex 等 AI 编程工具的性能优化系统，含技能、记忆和安全模块。"
+ },
+ "andrew-babo/gflow4ai": {
+  "en": "A free Windows tool that lets AI agents like Claude and ChatGPT generate images and video with your own Google Flow account.",
+  "ja": "ClaudeやChatGPTなどのAIエージェントが自分のGoogle Flowアカウントで画像・動画を生成できる無料Windowsツールです。",
+  "ko": "Claude, ChatGPT 같은 AI 에이전트가 본인 Google Flow 계정으로 이미지와 영상을 만들게 하는 무료 윈도우 도구입니다.",
+  "ru": "Бесплатный инструмент для Windows: ИИ-агенты вроде Claude и ChatGPT генерируют картинки и видео через ваш аккаунт Google Flow.",
+  "zh": "免费的 Windows 工具，让 Claude、ChatGPT 等 AI Agent 用你自己的 Google Flow 账号生成图片和视频。"
+ },
+ "andrewtdiz/anime-pilot": {
+  "en": "An anime character generated from code in Clay Engine.",
+  "ja": "Clay Engineのコードで生成したアニメキャラのデモです。",
+  "ko": "Clay Engine 코드로 생성한 애니메이션 캐릭터 데모입니다.",
+  "ru": "Аниме-персонаж, сгенерированный кодом в Clay Engine.",
+  "zh": "用 Clay Engine 代码生成的动漫角色演示。"
+ },
+ "anomalyco/bloodshot": {
+  "en": "A code-first film studio written in Blood — make films by writing code.",
+  "ja": "Blood言語製のコードファーストな映像制作ツール。コードを書いて映像を作ります。",
+  "ko": "Blood 언어로 만든 코드 중심 영상 제작 도구로, 코드를 써서 영상을 만듭니다.",
+  "ru": "Киностудия в коде на языке Blood: фильмы создаются написанием кода.",
+  "zh": "用 Blood 语言写的「代码优先」影视制作工具，用写代码的方式做片子。"
+ },
+ "anomalyco/opencode": {
+  "en": "An open-source AI coding agent that runs in your terminal.",
+  "ja": "ターミナルでそのまま使えるオープンソースAIコーディングエージェントです。",
+  "ko": "터미널에서 바로 쓰는 오픈소스 AI 코딩 에이전트입니다.",
+  "ru": "Открытый ИИ-агент для программирования прямо в терминале.",
+  "zh": "开源的 AI 编程 Agent，终端里直接用。"
+ },
+ "anthropics/skills": {
+  "en": "Anthropic's official Agent Skills repository: spec and examples.",
+  "ja": "スキル仕様とサンプルがあるAnthropic公式Agent Skillsリポジトリです。",
+  "ko": "스킬 규격과 예제가 있는 Anthropic 공식 Agent Skills 저장소입니다.",
+  "ru": "Официальный репозиторий Agent Skills от Anthropic: спецификация и примеры.",
+  "zh": "Anthropic 官方的 Agent Skills 仓库，技能规范和示例都在这。"
+ },
+ "avelino/awesome-go": {
+  "en": "A curated list of Go frameworks, libraries and tools.",
+  "ja": "Goのフレームワーク・ライブラリ・ツール厳選リストです。",
+  "ko": "Go 프레임워크, 라이브러리, 도구 엄선 목록입니다.",
+  "ru": "Подборка фреймворков, библиотек и инструментов Go.",
+  "zh": "Go 语言框架、库和工具的精选清单。"
+ },
+ "awesome-selfhosted/awesome-selfhosted": {
+  "en": "A list of free software you can host on your own servers — essential for self-hosting fans.",
+  "ja": "自分のサーバーに置けるフリーソフトウェアのリスト。セルフホスト派必携です。",
+  "ko": "내 서버에 설치할 수 있는 무료 소프트웨어 목록으로, 셀프호스팅 팬이라면 필수 북마크입니다.",
+  "ru": "Список бесплатного софта для своих серверов — must-have для любителей self-hosted.",
+  "zh": "自建服务清单，能装在自己服务器上的免费软件都在这，玩自托管必收藏。"
+ },
+ "brocketdesign/cat-cursor": {
+  "en": "Replaces your Mac pointer with an animated cat, fox or bunny, with custom styles.",
+  "ja": "Macのポインタを動く猫・狐・うさぎに変えられ、スタイルも自作できます。",
+  "ko": "Mac 마우스 포인터를 움직이는 고양이, 여우, 토끼로 바꾸고 스타일도 직접 만들 수 있습니다.",
+  "ru": "Заменяет курсор Mac анимированным котом, лисой или кроликом, стили можно делать свои.",
+  "zh": "把 Mac 鼠标指针换成会动的猫、狐狸或兔子，还能自己定制样式。"
+ },
+ "canaone-ca/canada-one": {
+  "en": "Nine mini apps for life in Canada, covering transit, weather and local services.",
+  "ja": "交通・天気・地域サービスなど、カナダ生活向けミニアプリ9本の詰め合わせです。",
+  "ko": "교통, 날씨, 지역 서비스를 담은 캐나다 생활용 미니 앱 9개 모음입니다.",
+  "ru": "Девять мини-приложений для жизни в Канаде: транспорт, погода и местные сервисы.",
+  "zh": "面向加拿大生活的九个小应用合集，涵盖交通、天气和本地服务指南。"
+ },
+ "codecrafters-io/build-your-own-x": {
+  "en": "Learn programming by recreating classic technologies like Redis and Git from scratch.",
+  "ja": "RedisやGitなどの定番技術をゼロから再現して学ぶプログラミング教材集です。",
+  "ko": "Redis, Git 같은 고전 기술을 처음부터 다시 만들며 프로그래밍을 배우는 튜토리얼 모음입니다.",
+  "ru": "Учите программирование, воссоздавая классику вроде Redis и Git с нуля: сборник туториалов.",
+  "zh": "通过从零复刻 Redis、Git 等经典技术来学编程的教程合集。"
+ },
+ "constantterm/gln": {
+  "en": "Formalized mathematics in Lean, around number-theory challenges such as the Langlands program.",
+  "ja": "ラングランズ・プログラムなど数論の課題をLeanで形式化した数学リポジトリです。",
+  "ko": "랑글랜즈 프로그램 등 수론 난제를 Lean으로 형식화한 수학 저장소입니다.",
+  "ru": "Формализованная математика на Lean: задачи теории чисел, включая программу Ленглендса.",
+  "zh": "用 Lean 形式化数学的仓库，内容是朗兰兹纲领等数论方向的挑战题。"
+ },
+ "context-dot-dev/blood-browser": {
+  "en": "A headless browser from scratch in one file: scraping, screenshots, Playwright/Puppeteer and MCP support.",
+  "ja": "1ファイルでスクレイピング、スクリーンショット、Playwright/Puppeteer/MCP対応のヘッドレスブラウザです。",
+  "ko": "파일 하나로 웹 수집, 스크린샷, Playwright·Puppeteer·MCP까지 지원하는 헤드리스 브라우저입니다.",
+  "ru": "Headless-браузер с нуля в одном файле: парсинг, скриншоты, Playwright, Puppeteer и MCP.",
+  "zh": "从零写的无头浏览器，一个文件搞定网页抓取、截图，还兼容 Playwright、Puppeteer 和 MCP。"
+ },
+ "deepseek-ai/deepseek-harness": {
+  "en": "DeepSeek's agent framework where everything is a plugin.",
+  "ja": "すべてがプラグインのDeepSeek製エージェントフレームワークです。",
+  "ko": "모든 것이 플러그인인 DeepSeek의 에이전트 프레임워크입니다.",
+  "ru": "Агентный фреймворк DeepSeek, где всё — плагин.",
+  "zh": "DeepSeek 出品的 Agent 框架，主打一切皆插件。"
+ },
+ "donnemartin/system-design-primer": {
+  "en": "The classic system-design primer for architecture interviews, with Anki flashcards.",
+  "ja": "アーキテクチャ面接対策の定番、システム設計入門。Ankiカード付きです。",
+  "ko": "아키텍처 면접 준비의 고전인 시스템 설계 입문서로 Anki 카드까지 포함됩니다.",
+  "ru": "Классический учебник по проектированию систем для собеседований, с карточками Anki.",
+  "zh": "系统设计入门圣经，准备架构面试必看，还带 Anki 记忆卡。"
+ },
+ "everettjf/PocketNT": {
+  "en": "Runs Windows programs directly on Android via a user-mode NT kernel, no virtual machine.",
+  "ja": "ユーザーモードNTカーネルで、VMなしにAndroidでWindowsプログラムを実行します。",
+  "ko": "사용자 모드 NT 커널로 가상머신 없이 안드로이드에서 윈도우 프로그램을 실행합니다.",
+  "ru": "Запуск программ Windows на Android через NT-ядро пользовательского режима, без виртуальной машины.",
+  "zh": "在安卓手机上直接运行 Windows 程序，不用虚拟机，靠用户态 NT 内核做兼容。"
+ },
+ "f/prompts.chat": {
+  "en": "A community prompt library to collect and share good AI prompts, self-hostable.",
+  "ja": "良いAIプロンプトを集めて共有するコミュニティライブラリ。セルフホスト可です。",
+  "ko": "좋은 AI 프롬프트를 모으고 공유하는 커뮤니티 프롬프트 라이브러리로 셀프호스팅도 됩니다.",
+  "ru": "Сообщество-библиотека промптов: собирайте и делитесь хорошими ИИ-промптами, можно хостить самому.",
+  "zh": "社区共创的提示词库，收集和分享好用的 AI 提示词，可自建。"
+ },
+ "firecrawl/firecrawl": {
+  "en": "Web-scraping infrastructure for AI agents, so agents can read the whole internet.",
+  "ja": "AIエージェントがWeb全体を読めるようにするスクレイピング基盤です。",
+  "ko": "AI 에이전트가 인터넷 전체를 읽을 수 있게 하는 웹 수집 인프라입니다.",
+  "ru": "Инфраструктура веб-скрейпинга для ИИ-агентов, чтобы они читали весь интернет.",
+  "zh": "给 AI Agent 用的网页抓取基础设施，让 Agent 能读懂整个互联网。"
+ },
+ "flutter/flutter": {
+  "en": "Google's cross-platform UI framework: one codebase for mobile, desktop and web.",
+  "ja": "1つのコードでモバイル・デスクトップ・Webを作るGoogleのクロスプラットフォームUIフレームワークです。",
+  "ko": "하나의 코드로 모바일, 데스크톱, 웹을 만드는 Google의 크로스플랫폼 UI 프레임워크입니다.",
+  "ru": "Кроссплатформенный UI-фреймворк Google: один код для мобильных, десктопа и веба.",
+  "zh": "Google 的跨平台 UI 框架，一套代码跑手机、桌面和网页。"
+ },
+ "freeCodeCamp/freeCodeCamp": {
+  "en": "Free courses and certifications in math, programming and computer science.",
+  "ja": "数学・プログラミング・CSの講座と修了証が無料の学習プラットフォームです。",
+  "ko": "수학, 프로그래밍, 컴퓨터과학 강의와 자격증을 무료로 제공하는 플랫폼입니다.",
+  "ru": "Бесплатные курсы и сертификаты по математике, программированию и CS.",
+  "zh": "免费学编程的平台，数学、编程、计算机科学课程加证书全免费。"
+ },
+ "fursonek/smooth": {
+  "en": "A Windows 11 desktop enhancer in Rust that replaces the taskbar, Start menu and window switcher.",
+  "ja": "Rust製のWindows 11デスクトップ強化ツール。タスクバー、スタートメニュー、ウィンドウ切替を置き換えます。",
+  "ko": "Rust로 만든 Windows 11 데스크톱 도구로 작업 표시줄, 시작 메뉴, 창 전환을 통째로 바꿉니다.",
+  "ru": "Инструмент для Windows 11 на Rust: заменяет панель задач, меню «Пуск» и переключатель окон.",
+  "zh": "用 Rust 写的 Windows 11 桌面增强工具，把任务栏、开始菜单和窗口切换都换了一套。"
+ },
+ "getify/You-Dont-Know-JS": {
+  "en": "A book series that explains JavaScript's inner mechanics in depth.",
+  "ja": "JavaScript言語の仕組みを深く掘り下げる書籍シリーズです。",
+  "ko": "JavaScript 언어의 내부 동작을 깊이 파헤치는 책 시리즈입니다.",
+  "ru": "Серия книг, глубоко объясняющая внутреннее устройство JavaScript.",
+  "zh": "深入讲透 JavaScript 语言机制的系列书。"
+ },
+ "jackfrued/Python-100-Days": {
+  "en": "A Chinese tutorial: Python from beginner to master in 100 days.",
+  "ja": "100日で初心者から達人になる中国語Pythonチュートリアルです。",
+  "ko": "100일 만에 초보에서 고수까지 가는 중국어 Python 튜토리얼입니다.",
+  "ru": "Китайский учебник: Python от новичка до мастера за 100 дней.",
+  "zh": "Python 100 天从新手到大师的中文教程。"
+ },
+ "jwasham/coding-interview-university": {
+  "en": "A complete self-study plan in computer science to become a software engineer.",
+  "ja": "ソフトウェアエンジニアになるための完全なCS独学プランです。",
+  "ko": "소프트웨어 엔지니어가 되기 위한 완성형 컴퓨터과학 독학 계획입니다.",
+  "ru": "Полный план самостоятельного изучения CS, чтобы стать инженером-программистом.",
+  "zh": "完整的计算机自学计划，照着学就能去面软件工程师。"
+ },
+ "massgravel/Microsoft-Activation-Scripts": {
+  "en": "A collection of open-source Windows and Office activation scripts.",
+  "ja": "オープンソースのWindows・Officeアクティベーションスクリプト集です。",
+  "ko": "오픈소스 Windows와 Office 활성화 스크립트 모음입니다.",
+  "ru": "Сборник открытых скриптов активации Windows и Office.",
+  "zh": "开源的 Windows 和 Office 激活脚本合集。"
+ },
+ "mattpocock/skills": {
+  "en": "The author's own AI agent skills collection, built for real engineers.",
+  "ja": "実務エンジニア向けに作者自身が使うAIエージェントスキル集です。",
+  "ko": "실무 엔지니어를 위해 만든 저자 본인의 AI 에이전트 스킬 모음입니다.",
+  "ru": "Личная коллекция скиллов ИИ-агентов автора, для настоящих инженеров.",
+  "zh": "作者自用的 AI Agent 技能合集，面向正经工程师。"
+ },
+ "microsoft/markitdown": {
+  "en": "A Microsoft tool that converts Office documents, PDFs and more to Markdown.",
+  "ja": "Office文書やPDFなどをMarkdownに変換するMicrosoft製ツールです。",
+  "ko": "Office 문서와 PDF 등을 Markdown으로 변환하는 마이크로소프트 도구입니다.",
+  "ru": "Инструмент Microsoft для конвертации документов Office, PDF и прочего в Markdown.",
+  "zh": "微软出的工具，把 Office 文档、PDF 等文件转成 Markdown。"
+ },
+ "microsoft/vscode": {
+  "en": "The source code of the Visual Studio Code editor.",
+  "ja": "Visual Studio Codeエディタのソースコードです。",
+  "ko": "Visual Studio Code 편집기의 소스 코드입니다.",
+  "ru": "Исходный код редактора Visual Studio Code.",
+  "zh": "Visual Studio Code 编辑器源码。"
+ },
+ "morluto/rea": {
+  "en": "A reverse-engineering tool, from app behavior down to native binaries.",
+  "ja": "アプリの挙動からネイティブバイナリまで掘るリバースエンジニアリングツールです。",
+  "ko": "앱 동작부터 네이티브 바이너리까지 파헤치는 리버스 엔지니어링 도구입니다.",
+  "ru": "Инструмент реверс-инжиниринга: от поведения приложений до нативных бинарников.",
+  "zh": "逆向工程工具，从应用行为一路扒到原生二进制。"
+ },
+ "multica-ai/andrej-karpathy-skills": {
+  "en": "A CLAUDE.md file that fixes Claude Code's coding habits using Karpathy's observations.",
+  "ja": "Karpathyの知見でClaude Codeの書き癖を直すCLAUDE.mdファイルです。",
+  "ko": "Karpathy의 조언으로 Claude Code의 코딩 습관을 교정하는 CLAUDE.md 파일입니다.",
+  "ru": "Файл CLAUDE.md, исправляющий привычки Claude Code по наблюдениям Карпатого.",
+  "zh": "一份 CLAUDE.md 配置文件，按 Karpathy 的经验矫正 Claude Code 的写代码毛病。"
+ },
+ "n8n-io/n8n": {
+  "en": "A workflow automation platform with built-in AI, self-hostable, with 400+ integrations.",
+  "ja": "AI内蔵でセルフホスト可能なワークフロー自動化プラットフォーム。連携400以上です。",
+  "ko": "AI 기능 내장, 셀프호스팅 가능, 400개 이상 연동을 지원하는 워크플로 자동화 플랫폼입니다.",
+  "ru": "Платформа автоматизации рабочих процессов со встроенным ИИ, можно хостить самому, 400+ интеграций.",
+  "zh": "工作流自动化平台，自带 AI 能力，能自建，400 多个服务集成。"
+ },
+ "nilbuild/developer-roadmap": {
+  "en": "Developer learning roadmaps: what to learn for frontend, backend, DevOps and more.",
+  "ja": "フロントエンド、バックエンド、DevOpsなど分野別に学ぶべきことを示す開発者ロードマップです。",
+  "ko": "프론트엔드, 백엔드, DevOps 등 방향별로 뭘 배워야 할지 알려주는 개발자 로드맵입니다.",
+  "ru": "Дорожные карты разработчика: что учить для фронтенда, бэкенда, DevOps и других направлений.",
+  "zh": "开发者学习路线图，前端、后端、DevOps 等方向该学什么一目了然。"
+ },
+ "obra/superpowers": {
+  "en": "An agent skills framework and software development methodology that keeps agents on track.",
+  "ja": "エージェントに筋道立てて働かせるスキルフレームワークと開発手法です。",
+  "ko": "에이전트가 체계적으로 일하게 만드는 AI 에이전트 스킬 프레임워크와 개발 방법론입니다.",
+  "ru": "Фреймворк скиллов агентов и методология разработки, чтобы агенты работали по делу.",
+  "zh": "AI Agent 的技能框架和软件开发方法论，让 Agent 干活更有章法。"
+ },
+ "ohmyzsh/ohmyzsh": {
+  "en": "A zsh configuration framework with tons of plugins and themes — terminal beautification essential.",
+  "ja": "プラグインとテーマ山盛りのzsh設定フレームワーク。ターミナル美化の必需品です。",
+  "ko": "플러그인과 테마가 넘치는 zsh 설정 프레임워크로 터미널 꾸미기의 필수품입니다.",
+  "ru": "Фреймворк конфигурации zsh с кучей плагинов и тем — must-have для красивого терминала.",
+  "zh": "zsh 配置框架，插件和主题海量，终端美化必备。"
+ },
+ "ollama/ollama": {
+  "en": "Run large models on your own computer: DeepSeek, Qwen, Gemma and more, one command to pull and run.",
+  "ja": "自分のPCでDeepSeek、Qwen、Gemmaなどの大規模モデルをワンコマンドで取得・実行できます。",
+  "ko": "내 컴퓨터에서 DeepSeek, Qwen, Gemma 등 대형 모델을 명령 하나로 받아 실행합니다.",
+  "ru": "Запуск больших моделей на своём компьютере: DeepSeek, Qwen, Gemma и другие одной командой.",
+  "zh": "在自己电脑上跑大模型的工具，DeepSeek、Qwen、Gemma 等一键拉取运行。"
+ },
+ "openclaw/openclaw": {
+  "en": "An AI assistant that actually gets things done, across platforms.",
+  "ja": "実際に仕事をこなす、クロスプラットフォームなAIアシスタントです。",
+  "ko": "실제로 일을 해내는 크로스플랫폼 AI 어시스턴트입니다.",
+  "ru": "ИИ-ассистент, который реально делает дела, на всех платформах.",
+  "zh": "能真正替你干活的 AI 助手，跨平台运行。"
+ },
+ "ossu/computer-science": {
+  "en": "A complete free self-taught computer science curriculum — a CS degree that costs nothing.",
+  "ja": "無料で独学できるCSの完全カリキュラム。お金のかからないCS大学です。",
+  "ko": "무료로 독학하는 컴퓨터과학 전체 커리큘럼으로, 돈 안 드는 CS 학위 과정입니다.",
+  "ru": "Полная бесплатная программа самостоятельного изучения CS — как университет, только даром.",
+  "zh": "免费自学计算机科学的完整课程路径，相当于一所不要钱的 CS 大学。"
+ },
+ "practical-tutorials/project-based-learning": {
+  "en": "Project-based programming tutorials: learn by building things.",
+  "ja": "作りながら学ぶプロジェクト型プログラミング教材集です。",
+  "ko": "만들면서 배우는 프로젝트 기반 프로그래밍 튜토리얼 모음입니다.",
+  "ru": "Туториалы по программированию через проекты: учитесь, собирая вещи.",
+  "zh": "按项目学编程的教程合集，边做东西边学。"
+ },
+ "public-apis/public-apis": {
+  "en": "A big list of free public APIs — check here first when your project needs an interface.",
+  "ja": "無料公開APIの大リスト。プロジェクトでAPIが必要ならまずここを見ましょう。",
+  "ko": "무료 공개 API 대목록으로, 프로젝트에 인터페이스가 필요하면 먼저 찾아볼 곳입니다.",
+  "ru": "Большой список бесплатных публичных API: первое место для поиска интерфейса под проект.",
+  "zh": "免费公开 API 的大清单，做项目找接口先翻它。"
+ },
+ "react/react": {
+  "en": "Meta's UI library for web and native app interfaces.",
+  "ja": "WebとネイティブアプリのUIを作るMetaのライブラリです。",
+  "ko": "웹과 네이티브 앱 인터페이스를 만드는 Meta의 UI 라이브러리입니다.",
+  "ru": "UI-библиотека Meta для веба и нативных приложений.",
+  "zh": "Meta 的前端 UI 库，网页和原生应用界面都用它写。"
+ },
+ "rysana-os/ftlc": {
+  "en": "A compiler for C and C++.",
+  "ja": "CとC++のコンパイラです。",
+  "ko": "C와 C++ 컴파일러입니다.",
+  "ru": "Компилятор C и C++.",
+  "zh": "一个 C 和 C++ 编译器。"
+ },
+ "sindresorhus/awesome": {
+  "en": "The index of all Awesome lists — curated resources on every topic.",
+  "ja": "あらゆるテーマの厳選リスト「Awesome」シリーズの総目次です。",
+  "ko": "모든 주제의 엄선 자료 목록인 Awesome 시리즈의 총목차입니다.",
+  "ru": "Главный указатель всех Awesome-списков: подборки ресурсов по любым темам.",
+  "zh": "Awesome 系列清单的总入口，各种主题的精选资源列表都在这。"
+ },
+ "stablyai/orca": {
+  "en": "Run a fleet of bots on your own AI subscriptions, managed from desktop, mobile or remote.",
+  "ja": "自分のAIサブスクでボット群を回し、デスクトップ・モバイル・リモートで管理できます。",
+  "ko": "본인 AI 구독으로 봇 무리를 돌리고 데스크톱, 모바일, 원격에서 관리합니다.",
+  "ru": "Запускайте флот ботов на своих ИИ-подписках, управление с компьютера, телефона и удалённо.",
+  "zh": "用你自己的 AI 订阅同时跑一群机器人，桌面、手机、远程都能管。"
+ },
+ "tensorflow/tensorflow": {
+  "en": "Google's machine learning framework, a veteran of deep learning.",
+  "ja": "ディープラーニングの老舗、Googleの機械学習フレームワークです。",
+  "ko": "딥러닝의 터줏대감인 Google의 머신러닝 프레임워크입니다.",
+  "ru": "Фреймворк машинного обучения от Google, ветеран глубокого обучения.",
+  "zh": "Google 的机器学习框架，深度学习老牌选手。"
+ },
+ "torvalds/linux": {
+  "en": "The Linux kernel source tree — the foundation of the internet.",
+  "ja": "インターネットの土台、Linuxカーネルのソースコードです。",
+  "ko": "인터넷의 토대인 Linux 커널 소스 코드입니다.",
+  "ru": "Исходники ядра Linux — фундамент интернета.",
+  "zh": "Linux 内核源码，整个互联网的地基。"
+ },
+ "trekhleb/javascript-algorithms": {
+  "en": "Algorithms and data structures in JavaScript, with explanations and further reading.",
+  "ja": "解説と参考リンク付きのJavaScriptアルゴリズム・データ構造集です。",
+  "ko": "설명과 참고 링크가 있는 JavaScript 알고리즘과 자료구조 모음입니다.",
+  "ru": "Алгоритмы и структуры данных на JavaScript с объяснениями и ссылками.",
+  "zh": "用 JavaScript 实现的算法和数据结构，带讲解链接。"
+ },
+ "trimstray/the-book-of-secret-knowledge": {
+  "en": "A collection of ops and dev cheat sheets, command-line tricks and tool lists.",
+  "ja": "運用と開発の秘伝集。チートシート、コマンドライン技、ツール一覧が揃います。",
+  "ko": "운영과 개발을 위한 치트시트, 명령줄 팁, 도구 목록 모음입니다.",
+  "ru": "Сборник шпаргалок по эксплуатации и разработке: приёмы командной строки и списки инструментов.",
+  "zh": "运维和开发的秘籍合集，速查表、命令行技巧、工具清单应有尽有。"
+ },
+ "ultraworkers/claw-code": {
+  "en": "A Rust project developed and maintained entirely by AI agents, with no human intervention.",
+  "ja": "人間の介入なしにAIエージェントが全て開発・保守するRustプロジェクトです。",
+  "ko": "사람의 개입 없이 AI 에이전트가 전부 개발하고 유지하는 Rust 프로젝트입니다.",
+  "ru": "Проект на Rust, полностью разработанный и поддерживаемый ИИ-агентами без людей.",
+  "zh": "完全由 AI Agent 开发维护的 Rust 项目，没有人类插手。"
+ },
+ "vinta/awesome-python": {
+  "en": "A curated list of Python tools — check here first for a ready-made library.",
+  "ja": "Pythonツールの厳選リスト。使えるライブラリ探しはまずここから。",
+  "ko": "Python 도구 엄선 목록으로, 필요한 라이브러리가 있으면 먼저 찾아볼 곳입니다.",
+  "ru": "Подборка инструментов Python: сначала ищите готовую библиотеку здесь.",
+  "zh": "Python 工具精选清单，想用 Python 做什么先来这查现成的库。"
+ },
+ "vuejs/vue": {
+  "en": "The Vue 2 repository; Vue 3 has moved to vuejs/core.",
+  "ja": "Vue 2のリポジトリ。Vue 3はvuejs/coreへ移行済みです。",
+  "ko": "Vue 2 저장소로, Vue 3는 vuejs/core로 옮겨갔습니다.",
+  "ru": "Репозиторий Vue 2; Vue 3 переехал в vuejs/core.",
+  "zh": "Vue 2 的仓库，Vue 3 已迁到 vuejs/core。"
+ },
+ "yetone/alma": {
+  "en": "An AI agent harness and GUI client that runs across desktop and mobile.",
+  "ja": "デスクトップとモバイルで動くAIエージェント基盤とGUIクライアントです。",
+  "ko": "데스크톱과 모바일에서 돌아가는 AI 에이전트 실행 프레임워크와 GUI 클라이언트입니다.",
+  "ru": "Среда запуска ИИ-агентов и GUI-клиент для компьютера и телефона.",
+  "zh": "AI Agent 的运行框架加图形界面客户端，支持电脑和手机多端。"
+ },
+ "yt-dlp/yt-dlp": {
+  "en": "A command-line audio/video downloader supporting thousands of sites.",
+  "ja": "数千サイト対応のコマンドライン音声・動画ダウンローダーです。",
+  "ko": "수천 개 사이트를 지원하는 명령줄 오디오·영상 다운로더입니다.",
+  "ru": "Консольный загрузчик аудио и видео с тысяч сайтов.",
+  "zh": "命令行音视频下载神器，支持上千个网站。"
+ },
+ "zhinea/tinydroid": {
+  "en": "An Android emulator using just 50 MB of RAM — no VM needed, runs on PC and in the browser.",
+  "ja": "メモリ50MBのAndroidエミュレータ。VMなしでPCやブラウザでAndroidアプリが動きます。",
+  "ko": "메모리 50MB만 쓰는 안드로이드 에뮬레이터로, 가상머신 없이 PC와 브라우저에서 앱을 실행합니다.",
+  "ru": "Эмулятор Android на 50 МБ памяти: без виртуальной машины, на ПК и в браузере.",
+  "zh": "只占 50MB 内存的安卓模拟器，不用虚拟机就能在电脑和浏览器里跑安卓应用。"
+ }
+}

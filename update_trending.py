@@ -6,20 +6,23 @@ writes trending.json, rebuilds the site, pushes via push_blog.py.
 Run standalone: python3 ~/workspace/blog/update_trending.py
 On API failure: keeps old data, exits nonzero, does not push.
 
-Chinese intros live in trending_zh.json ({full_name: 中文介绍}), maintained
-by hand/agent; this script never overwrites it. build.py shows the Chinese
-intro first and falls back to the original description for repos without one.
+Intros live in trending_i18n.json ({full_name: {zh,en,ko,ja,ru}}) plus
+trending_zh.json ({full_name: 中文介绍}) for Chinese; both maintained by
+hand/agent, this script never overwrites them. build.py falls back to the
+original description for repos/languages without a translation.
 
 Daily cron flow for new entries:
   1. python3 ~/workspace/blog/update_trending.py        (fetch + publish)
   2. python3 ~/workspace/blog/update_trending.py --check-missing
-     Lists repos in trending.json lacking a Chinese intro, with their
-     original description/language/topics for translation.
-  3. If any are listed, write one concise Chinese sentence per repo into
-     trending_zh.json (what it does, plain language, accurate to the
-     original; no hype, no invented features), then rebuild + republish:
+     Lists repos in trending.json lacking an intro in any of the five
+     languages, with original description/language/topics for translation.
+  3. If any are listed, write one concise sentence per repo in ALL five
+     languages (zh/en/ko/ja/ru; what it does, plain language, accurate to
+     the original; no hype, no invented features) into trending_i18n.json,
+     and the Chinese one also into trending_zh.json, then rebuild +
+     republish:
        python3 ~/workspace/blog/build.py
-       python3 ~/workspace/custom-connectors/custom.github-blog/bin/push_blog.py "Add Chinese intros for new trending repos"
+       python3 ~/workspace/custom-connectors/custom.github-blog/bin/push_blog.py "Add trending intros in 5 languages"
 """
 import json, os, subprocess, sys, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
@@ -71,25 +74,39 @@ def slim(item, prev_stars):
 
 
 def check_missing():
-    zh_path = os.path.join(BASE, "trending_zh.json")
     zh = {}
+    zh_path = os.path.join(BASE, "trending_zh.json")
     if os.path.exists(zh_path):
         zh = json.load(open(zh_path, encoding="utf-8"))
+    i18n = {}
+    i18n_path = os.path.join(BASE, "trending_i18n.json")
+    if os.path.exists(i18n_path):
+        i18n = json.load(open(i18n_path, encoding="utf-8"))
     data = json.load(open(DATA, encoding="utf-8"))
     missing = []
+    seen = set()
     for section in ("weekly", "top"):
         for r in data.get(section, []):
-            if not (zh.get(r["full_name"]) or "").strip():
-                missing.append(r)
+            name = r["full_name"]
+            if name in seen:
+                continue
+            seen.add(name)
+            entry = i18n.get(name) or {}
+            lacks = [l for l in ("zh", "en", "ko", "ja", "ru")
+                     if not (entry.get(l) or "").strip()]
+            if "zh" in lacks and (zh.get(name) or "").strip():
+                lacks.remove("zh")
+            if lacks:
+                missing.append((r, lacks))
     if not missing:
-        print("all repos have Chinese intros")
+        print("all repos have intros in zh/en/ko/ja/ru")
         return
-    print(f"{len(missing)} repos missing Chinese intro:")
-    for r in missing:
-        print(f"- {r['full_name']} | {r.get('language') or '-'} | "
+    print(f"{len(missing)} repos missing intros:")
+    for r, lacks in missing:
+        print(f"- {r['full_name']} | missing: {','.join(lacks)} | "
+              f"{r.get('language') or '-'} | "
               f"{r.get('description') or '(no description)'} | "
               f"topics: {','.join(r.get('topics') or [])}")
-
 
 def main():
     if "--check-missing" in sys.argv:

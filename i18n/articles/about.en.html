@@ -1,0 +1,48 @@
+<article class="card">
+<h1>About</h1>
+<div class="article-body">
+
+<h2>About This Site</h2>
+<ul>
+<li>If it can be simple, don't make it complex; if it can be automated, don't do it by hand.</li>
+<li>This is a personal tech blog, mostly notes on hands-on server testing, ops practice, and self-hosted service tinkering, with the occasional rant about being woken up by alerts at 3 a.m.</li>
+<li>The site is fully static: posts are generated into HTML / CSS / JS by a Python script — no database, no backend, no login — hosted on GitHub Pages at blog.cylater.cn, HTTPS everywhere. The upside: cheap, fast, nothing to scan; the downside: fixing a typo means regenerating everything. Fine, accepted.</li>
+<li>The styling is hand-written, no off-the-shelf theme (though I did look at the layouts of a few personal blogs I like). Dark mode, categories, and tags are all hand-rolled; if something feels clunky, it just means I haven't tinkered with that part yet.</li>
+<li>I only write about things I've actually used or verified on official sites. Free services can vanish overnight, so back up your important data — a line I plan to repeat in every post.</li>
+</ul>
+
+<h2>About the Blogger</h2>
+<ul>
+<li>Hi, I'm CYLater. Life is short; servers shouldn't be expensive.</li>
+<li>I currently work in operations / DevOps, dealing daily with Linux, cloud servers, networks, and alerts: inspections, backups, config changes, and getting phoned awake at night to read logs are all routine. I'm not claiming to be brilliant — just patient about figuring out why a machine is acting up again.</li>
+<li>Linux skill tree: Shell scripting is the mainstay, Ansible for batch deployment, cloud servers handled end to end from provisioning and hardening to renewal reminders, and fishing problems out of logs is basic craft.</li>
+<li>Docker / containers skill tree: my personal services basically all run in Docker and Docker Compose, spread across a NAS, a mini PC, and little cloud boxes; image slimming, volume backups, and auto-restarting crashed containers — I've stepped on all those rakes.</li>
+<li>Networking skill tree: a soft router runs the whole home network, Tailscale ties home and cloud servers into one private network, and I use NAT traversal, subnet routing, and exit nodes. One principle: if a port doesn't need to be exposed to the public internet, it isn't.</li>
+<li>Monitoring &amp; automation skill tree: Python and Shell inspection scripts, probes watching several machines for liveness and expiry dates, anomalies pushed as messages. If a script can do the job, I refuse to get up at night to do it.</li>
+<li>Database skill tree: everyday MySQL and Redis operations plus backup and restore — good enough is good enough; my backup policy is always "verify it can be restored first, then talk about backup success."</li>
+<li>CI/CD skill tree: I've used both Jenkins and GitHub Actions; for personal projects I prefer GitHub Actions plus Docker Compose — push code, it deploys itself, no fuss.</li>
+<li>My hobby is hunting cheap and free servers: little boxes for a few dozen yuan a year, no-card free tiers — I try them one by one and write them down. Hunt all I want, but nothing important ever goes on a free machine; I learned that the hard way.</li>
+<li>GitHub: <a href="https://github.com/dadadachengzi" target="_blank" rel="noopener">github.com/dadadachengzi</a>. Reach me via GitHub; I'm not posting my email publicly — the spam is just too much.</li>
+</ul>
+
+<h2>Features</h2>
+<ul>
+<li><strong>Content &amp; reading</strong>: posts, categories, tags, and this about page; the home page is a card list, the sidebar has category counts, recent posts, and a tag cloud, and every tag and category has its own list page, so you won't get lost clicking around.</li>
+<li><strong>Dark mode</strong>: one-click toggle in the top right, remembers your choice; follows your system on the first visit.</li>
+<li><strong>Responsive</strong>: readable on phone, tablet, and desktop; cards narrow automatically on mobile.</li>
+<li><strong>Feeds &amp; indexing</strong>: RSS is at <a href="/feed.xml">/feed.xml</a>, plus sitemap.xml and robots.txt to help search engines index the site.</li>
+<li><strong>Footer widgets</strong>: site uptime in days (with a stopwatch), your IP and its location, total page views and visitor count. Your IP is looked up in your own browser; this site doesn't store it.</li>
+<li>No comments, no search, no sign-up or login. To chat, find me on GitHub — or wait until I get bored enough to add them someday.</li>
+</ul>
+
+<h2>How the Site Runs</h2>
+<ul>
+<li><strong>Generation</strong>: a Python script renders post data into static HTML, with all styles and scripts inlined and no external frameworks or CDNs — fast to load, few dependencies.</li>
+<li><strong>Hosting</strong>: free hosting on GitHub Pages; code and posts live in a GitHub repo, push to publish.</li>
+<li><strong>Domain &amp; DNS</strong>: blog.cylater.cn, DNS on Alibaba Cloud, one CNAME pointing to GitHub Pages.</li>
+<li><strong>HTTPS</strong>: a Let's Encrypt certificate auto-issued by GitHub Pages, with forced HTTPS redirect.</li>
+<li><strong>Analytics</strong>: the footer counter uses Busuanzi, and IP location is queried from a public API in the browser; the site itself collects no visitor data.</li>
+</ul>
+
+</div>
+</article>

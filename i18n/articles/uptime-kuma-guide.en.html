@@ -1,0 +1,85 @@
+<article class="card">
+<span class="cat-chip">Self-Hosting</span>
+<h1>Uptime Kuma Guide: Self-Hosted Service Monitoring with Docker, Notified the Moment Something Goes Down</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">Self-Hosting</span><a class="tag" href="/tags/uptime-kuma/">Uptime Kuma</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/monitoring/">Monitoring</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/uptime-kuma-cover.jpg" alt="A screen showing a monitoring dashboard in a server room"></figure>
+
+<p>The scariest thing about a service going down isn't the downtime itself — it's being down for half a day with nobody knowing. Your site won't load, a certificate expires, a container exits in the middle of the night, and by the time a user comes to ask you about it, it's already too late. That's exactly what Uptime Kuma is for: self-host a monitoring dashboard that periodically pokes your sites and services, and the moment a poke fails, sends a notification straight to your phone.</p>
+<p>It's an open-source project (MIT license) with roughly 96,000 stars on GitHub as of late December 2026, and in self-hosting circles it's practically standard equipment that everyone has. Its official pitch is blunt: a nice self-hosted monitoring tool, similar to UptimeRobot, but with the data and control in your own hands and none of the free-tier limits on how many monitors you can have.</p>
+<p>The screenshots below are from a demo instance I deployed temporarily for this post, monitoring this site, GitHub, and the ACCK console. I deleted it after taking them; it's not a long-running dashboard.</p>
+<figure><img src="/assets/img/kuma-dashboard.jpg" alt="Screenshot of the Uptime Kuma dashboard, all three monitors healthy" loading="lazy"><figcaption>The temporarily deployed Uptime Kuma dashboard: a quick look at three HTTP monitors</figcaption></figure>
+
+
+<h2>What it can monitor</h2>
+<p>Per the features listed in the official README, the monitor types include:</p>
+<ul>
+<li><strong>HTTP(s)</strong>: the most common one — periodically requests your site/API and checks the status code and response time. It can also do keyword matching (the page must contain certain text) and JSON queries (whether a field in the API response is correct), guarding against those "returns 200 but it's actually an error page" cases slipping through</li>
+<li><strong>TCP ports</strong>: for services without a web page, like SSH, databases, and game servers — checks whether the port is reachable</li>
+<li><strong>Ping / DNS records</strong>: whether the machine is alive and whether domain resolution is correct</li>
+<li><strong>Docker containers</strong>: whether a container is running (requires mounting the Docker socket — mind the security implications, see below)</li>
+<li><strong>Push</strong>: the reverse — your script or scheduled job actively "checks in" when it finishes, and if it doesn't check in before the timeout, you get an alert. Backup jobs and cron tasks are perfect for this; it cures the "task quietly failed and nobody knew" problem</li>
+<li>There are also WebSocket, Steam game server, and other types, but for everyday use the ones above are enough</li>
+</ul>
+<p>The shortest check interval is 20 seconds. HTTPS monitors show certificate information and can warn you ahead of certificate expiry — the low-grade accident of a site going down because its certificate expired is entirely avoidable if you get a notification a few days in advance.</p>
+<p>The official docs say notification channels number over 90: Telegram, Discord, Slack, Gotify, Pushover, and email (SMTP) are all listed, and the ones commonly used in China, like WeCom, DingTalk, and Feishu, are in the community-supported list too. The dashboard itself supports multiple languages and two-factor authentication (2FA), and you can generate multiple public status pages and bind them to your own domain — for example, hanging a status subdomain off your service so anyone can see its current state.</p>
+<figure><img src="/assets/img/kuma-status.jpg" alt="Screenshot of a Uptime Kuma public status page showing all services operational" loading="lazy"><figcaption>The generated public status page: all services operational</figcaption></figure>
+
+
+<h2>Deploying with Docker Compose</h2>
+<p>There's just one prerequisite: Docker and the Compose plugin installed on the machine. The compose.yaml in the official repo looks like this, and I follow the official one:</p>
+<pre><code>services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "3001:3001"</code></pre>
+<pre><code>mkdir -p ~/uptime-kuma &amp;&amp; cd ~/uptime-kuma
+# 把上面的内容存成 compose.yaml
+docker compose up -d</code></pre>
+<p>Then open <code>http://你的服务器IP:3001</code> in your browser. On first visit it asks you to create an admin account; after that, adding monitors and configuring notifications is all point-and-click in the web UI, no config files to edit.</p>
+<p>A few details to note:</p>
+<ul>
+<li><strong>The data directory</strong> <code>./data</code> holds its database — monitor configuration and history all live there. The official docs explicitly say <strong>network filesystems like NFS are not supported</strong>; put it on a local disk or a Docker volume.</li>
+<li><strong>Image tag</strong>: use the official <code>:2</code>, which follows the 2.x stable line. Before upgrading, back up the data directory first, then run <code>docker compose pull &amp;&amp; docker compose up -d</code>.</li>
+<li>Resource usage is very light. A single container runs without pressure on a small 1-core, 1 GB VPS and coexists fine with other small services.</li>
+</ul>
+
+<figure><img src="/assets/img/kuma-monitor.jpg" alt="Screenshot of a single Uptime Kuma monitor's details, including response time and certificate validity" loading="lazy"><figcaption>Details for a single monitor: response time, uptime, and certificate validity at a glance</figcaption></figure>
+
+<h2>Don't expose port 3001 naked to the internet</h2>
+<p>Written as above, port 3001 is open on all network interfaces. That's fine for a quick trial, but for long-term use, pick one of these two options:</p>
+<p><strong>Option one: reverse proxy + HTTPS.</strong> Bind the port to the local loopback and put a reverse proxy like Caddy in front with a domain and certificate:</p>
+<pre><code>    ports:
+      - "127.0.0.1:3001:3001"</code></pre>
+<pre><code># Caddyfile
+status.example.com {
+    reverse_proxy 127.0.0.1:3001
+}</code></pre>
+<p>Caddy automatically requests and renews Let's Encrypt certificates. Note that the Uptime Kuma UI uses WebSocket; Caddy's reverse proxy supports it by default with no extra configuration. With Nginx, remember to add the WebSocket Upgrade headers — the official wiki has ready-made examples.</p>
+<p><strong>Option two: private network only.</strong> If the dashboard is only for your own eyes, there's no need to publish it at all: bind it to a Tailscale virtual IP, or simply bind 127.0.0.1 and forward it in through an SSH tunnel. A public status page and the admin dashboard are two different things — the status page can be public, but the fewer people who know about the login entrance, the better. Turn on 2FA as well, and make the admin password long.</p>
+
+<h2>Which machine to put the monitoring on matters</h2>
+<p>If the monitoring and the monitored service live on the same machine, when the machine goes down the monitoring goes down with it and no notification gets out — as good as not installing it. The reliable approach is to <strong>put the monitoring on its own cheap little machine</strong>, separate from your main services: if the main one dies, it can raise the alarm; if it dies itself… well, accept it, it's only the monitoring. If you have an always-on mini PC at home, you can also monitor your cloud from home, or the other way around.</p>
+<p>If you don't have a spare machine on hand, buying a cheap little box just to run monitoring and a status page is worth it too. The server I use myself is covered in <a href="/posts/acck-los-angeles-review/">this post</a>; at around twenty yuan a month, running Uptime Kuma is more than covered. A free machine can run it as well, but free machines can vanish without warning, and using one as your "alarm bell" is itself not very reliable.</p>
+
+<h2>Configuring notifications so nothing slips through</h2>
+<ul>
+<li>Set up at least <strong>two channels</strong>: Telegram + email, say, so when one channel acts up the other can cover</li>
+<li>When creating a new monitor, remember to tick the notification channels. In the dashboard you can set a notification as enabled by default, saving you from adding a monitor later and forgetting to attach notifications</li>
+<li>After configuring, click test-send once and confirm your phone actually receives it before moving on to other things</li>
+<li>Don't crank the interval straight to the densest 20 seconds. For personal services 60 seconds is plenty; too dense means more false alarms and more logs. Give retries 2–3 attempts as well, so a network hiccup doesn't wake you in the middle of the night</li>
+</ul>
+
+<h2>Common questions</h2>
+<p><strong>How does it relate to Prometheus and Zabbix?</strong> They're not the same kind of thing. Those are metrics monitoring, watching CPU, memory, and disk curves; Uptime Kuma is availability monitoring, answering only "is the service alive, and how fast does it respond". For individuals and small teams, getting availability monitoring right first gives the biggest payoff.</p>
+<p><strong>Monitoring Docker containers requires mounting the socket — is that safe?</strong> Mounting <code>/var/run/docker.sock</code> effectively gives the container very high privileges on the host; mounting it read-only is only relatively better. If that makes you uneasy, skip the container monitor type and instead monitor the services containers expose over HTTP/TCP — the effect is much the same.</p>
+<p><strong>How do I back up the data?</strong> Stop the container or just archive the <code>./data</code> directory and copy it elsewhere regularly. Losing the monitor configuration isn't hard to rebuild, but losing the historical uptime curves would be a shame.</p>
+<p><strong>One official warning</strong>: the README specifically says that uptimekuma.co, which ranks near the top of search results, is not the official site. For installation, stick to the GitHub repo louislam/uptime-kuma, and don't download images from unknown sources.</p>
+
+<h2>Summary</h2>
+<p>One container, one port, a few minutes to deploy — in exchange, you know the moment a service goes down. As long as you have two or more machines or a few running services, Uptime Kuma is worth installing. Once it's set up, remember: keep the monitoring separate from your main services, don't expose the dashboard naked, and configure dual notification channels. Do those three things and it's a worry-free night watchman.</p>
+</div>
+</article>

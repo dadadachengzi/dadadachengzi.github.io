@@ -1,0 +1,94 @@
+<article class="card">
+<span class="cat-chip">Self-hosted</span>
+<h1>Vaultwarden Guide: Self-Host a Bitwarden Password Manager with Docker</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">Self-hosted</span><a class="tag" href="/tags/vaultwarden/">Vaultwarden</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/password-manager/">Password Manager</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/vaultwarden-cover.jpg" alt="Illustration of a digital vault and a padlock"></figure>
+
+<p>Using the same password on every website is the most common and most dangerous habit I see. Once some small site gets its database leaked, your email, payments, and social accounts all go down with it. The point of a password manager is simple: a long random password for every site, and you only need to remember one master password.</p>
+<p>Bitwarden is a popular choice among open-source password managers, and it offers an official self-hosted server, but the official server has many components and is heavy on resources — overkill for personal use. That's exactly what Vaultwarden is for: a Bitwarden-compatible server rewritten by the community in Rust (formerly called bitwarden_rs), running as a single lightweight container that the official browser extensions, mobile apps, and desktop clients can connect to directly. As of late December 2026, it has around 73,000 stars on GitHub and is licensed under AGPL-3.0. One disclaimer the project itself emphasizes: it has no affiliation with Bitwarden the company, so if something goes wrong, take it to the project community, not Bitwarden's official support.</p>
+
+<h2>Are the features enough?</h2>
+<p>According to the official README, you get personal vaults, attachments, Bitwarden Send (securely sharing text/files), organizations and shared folders, two-factor authentication (authenticator apps, email, FIDO2 WebAuthn, YubiKey, Duo), emergency access, and personal API keys, with the web vault bundled right into the container image. It's aimed at individuals, families, and small organizations; big-enterprise features like SSO and directory sync are not its priority, and the wiki is quite candid about that.</p>
+<p>On resources, it's a single Rust binary with SQLite as the default database, and in the project's own words it's meant for self-hosting scenarios where you "don't want to run the official resource-heavy service." Put it on a small 1-core, 1 GB VPS alongside other lightweight services and it generally runs fine.</p>
+<p>The screenshots below are from a demo instance I deployed temporarily to write this article; the account and entries are fake data, and I deleted it after taking them.</p>
+<figure><img src="/assets/img/vaultwarden-login.jpg" alt="Screenshot of the Vaultwarden web vault login page" loading="lazy"><figcaption>The web vault login page after deployment</figcaption></figure>
+
+
+<h2>Before you start: get a domain and HTTPS ready</h2>
+<blockquote><strong>This is the easiest trap to fall into, so I'll say it up front: the web vault must be served over HTTPS.</strong>The official README states clearly that the Web Vault relies on the browser's Web Crypto API for encryption and decryption, and browsers only expose that API in secure contexts (HTTPS or localhost). Open it via http://IP:port and the page loads, but registering/logging in simply won't work — there's no switch to bypass it.</blockquote>
+<p>So you'll need: a domain (or subdomain, e.g. vault.example.com, pointing at your server), a machine with Docker installed, and a reverse proxy to handle HTTPS. Caddy is the least hassle, automatically obtaining and renewing certificates; Nginx works too, with certificates managed yourself via certbot or similar.</p>
+
+<h2>Deploying with Docker Compose</h2>
+<p>Here's the Compose template from the official README, with a signups toggle added by me:</p>
+<pre><code>services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://vault.example.com"
+      SIGNUPS_ALLOWED: "true"
+    volumes:
+      - ./vw-data/:/data/
+    ports:
+      - 127.0.0.1:8000:80</code></pre>
+<pre><code>mkdir -p ~/vaultwarden &amp;&amp; cd ~/vaultwarden
+# 把上面的内容存成 compose.yaml，DOMAIN 改成你自己的域名
+docker compose up -d</code></pre>
+<p>A few key points:</p>
+<ul>
+<li>Set <code>DOMAIN</code> to the full HTTPS address you'll actually use, not an IP. It affects invite links, attachment URLs, and WebAuthn; get it wrong and you'll run into all sorts of little glitches later.</li>
+<li>Bind the port only to <code>127.0.0.1:8000</code> so it isn't exposed directly to the public internet, and put HTTPS in front of it with a reverse proxy. With Caddy, one line is enough:</li>
+</ul>
+<pre><code># Caddyfile
+vault.example.com {
+    reverse_proxy 127.0.0.1:8000
+}</code></pre>
+<ul>
+<li>All data lives in <code>./vw-data/</code> (the SQLite database, attachments, etc.). That directory is everything you have — more on that in the backup section.</li>
+</ul>
+
+<h2>Turn off open signups right after registering</h2>
+<p><code>SIGNUPS_ALLOWED: "true"</code> is there so you can create the first account. Once you've opened https://vault.example.com and registered your own account, <strong>immediately change it to "false" and restart the container</strong>:</p>
+<pre><code>docker compose up -d</code></pre>
+<p>The consequence of not doing so is straightforward: anyone who finds your domain can register an account on your server. Whether it's just for you or for your family, you don't need open signups; to add someone later, temporarily turn it on, register them, turn it back off, or use the invite feature.</p>
+<p>Your master password is the key to the whole vault: pick a long, memorable passphrase that you don't reuse anywhere else. Forgetting it basically means the vault is a write-off, so it's a good idea to write it down and keep it somewhere physically safe, or set up an emergency access contact in advance. Once your account is registered, turn on two-factor authentication while you're at it.</p>
+<figure><img src="/assets/img/vaultwarden-vault.jpg" alt="Screenshot of the Vaultwarden vault list, containing one sample login" loading="lazy"><figcaption>The web vault: filter by type on the left, entries on the right</figcaption></figure>
+
+
+<h2>The admin panel and ADMIN_TOKEN</h2>
+<p>Vaultwarden has an /admin page where you can view users, send invites, and change settings. It's enabled via the <code>ADMIN_TOKEN</code> environment variable: without that variable, the admin page is disabled — if you don't need it, don't enable it; one less entry point, one less risk.</p>
+<p>If you do use it, the official recommendation is to store the token as an Argon2 hash rather than in plaintext in your config. Generate the hash with its built-in command:</p>
+<pre><code>docker run --rm -it vaultwarden/server /vaultwarden hash</code></pre>
+<p>Enter the admin password you choose when prompted, and it outputs a hash starting with <code>$argon2id$...</code> to put in the environment variable:</p>
+<pre><code>    environment:
+      DOMAIN: "https://vault.example.com"
+      SIGNUPS_ALLOWED: "false"
+      ADMIN_TOKEN: "$$argon2id$$v=19$$m=65540,t=3,p=4$$......"</code></pre>
+<p>Note that every <code>$</code> in the hash must be escaped as <code>$$</code> in the Compose file, otherwise it will be treated as variable interpolation. If that's too fiddly, put the hash in a .env file in the same directory and reference it — and remember to <code>chmod 600</code> the .env and never commit it to any code repository.</p>
+
+<h2>Connecting clients</h2>
+<p>For the browser extension, mobile app, and desktop app, use the official Bitwarden clients. On the login screen, choose the self-hosted option, set the server address to your domain, https://vault.example.com, and log in with the account you just registered. After that, autofill, password generation, and cross-device sync all work just like the official cloud service, except your data lives on your own server.</p>
+<figure><img src="/assets/img/vaultwarden-item.jpg" alt="Screenshot of viewing a Vaultwarden login item, with the password hidden as dots" loading="lazy"><figcaption>Viewing a login item: username, password, and website address</figcaption></figure>
+
+
+<h2>Backups: skimp here and everything is wasted</h2>
+<p>The official README puts it bluntly: the project is not responsible for data loss, and strongly recommends regularly backing up your files and database. With a password vault, losing it means losing everything.</p>
+<ul>
+<li><strong>Back up the whole directory</strong>: regularly archive <code>vw-data</code> and copy it to another machine or object storage, keeping at least one off-site copy. Copying the SQLite database file while the container is running may capture an inconsistent state, so to be safe, briefly stop the container before archiving, or use sqlite3's .backup command for a consistent backup.</li>
+<li><strong>Keep an export as a fallback</strong>: occasionally export an encrypted JSON backup from the web vault and keep it somewhere safe. If the server really does die, that export lets you restore into a new instance or the official cloud.</li>
+<li><strong>Verify the restore</strong>: after backing up, take a moment to spin up a temporary container locally, mount the backup directory, and confirm you can log in. A backup you've never verified is as good as no backup.</li>
+</ul>
+<p>Same goes for upgrades: back up first, then <code>docker compose pull &amp;&amp; docker compose up -d</code>.</p>
+
+<h2>FAQ</h2>
+<p><strong>The page loads but registering/logging in does nothing?</strong>Nine times out of ten, you're not on HTTPS. Check your DNS, reverse proxy, and certificate, and make sure the address bar shows https://your-domain rather than an IP and port.</p>
+<p><strong>Compared with the official Bitwarden cloud service, which should I choose?</strong>If you don't want to maintain a server and worry your backups won't be up to scratch, the official cloud is the worry-free option; if you want your password data entirely in your own hands and are willing to spend ten minutes on maintenance, self-host Vaultwarden. Both use the same clients, so migrating isn't costly.</p>
+<p><strong>Can I run it on a small home server?</strong>Yes, but the HTTPS requirement doesn't change: you'll need a domain and a certificate (obtaining one via DNS validation works), or access it only over a private network like Tailscale with a certificate set up. For the least hassle, put it on a cloud server — point the domain at it, turn on the reverse proxy, done.</p>
+<p><strong>What else should I do for security?</strong>Turn off open signups, enable two-factor authentication, use a long master password, store ADMIN_TOKEN as a hash or don't enable it at all, allow SSH to the server by key only, and keep the system and images updated regularly. Do those things and you're in solid shape for personal use.</p>
+
+<h2>Summary</h2>
+<p>Vaultwarden is one of those self-hosted services you "install once and use for years": a single container, light on resources, with ready-made clients. There are really only two hurdles — HTTPS and a backup habit. Get those two things right, and all your passwords go from "reused everywhere" to "one master password for everything," with the data in your own hands.</p>
+</div>
+</article>

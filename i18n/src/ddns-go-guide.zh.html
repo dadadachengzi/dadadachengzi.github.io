@@ -1,0 +1,48 @@
+
+<article class="card">
+<span class="cat-chip">自建服务</span>
+<h1>ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">自建服务</span><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/dns/">DNS</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/ddns-go-cover.jpg" alt="动态域名解析概念插图：房子坐在路由器上"></figure>
+
+<p>家里宽带重启一次光猫，公网 IP 就换一个。你给家里 NAS、小主机绑的域名还指着旧地址，外网访问当场断掉。DDNS（动态域名解析）解决的就是这件事：有个程序定时拿到你当前的公网 IP，调域名服务商的接口，把解析记录改成新地址，域名永远指向你家。</p>
+<p>ddns-go 是国内自建圈子用得很多的开源 DDNS 工具，Go 写的单文件程序，截至 2026 年 12 月底 GitHub 上约 1.77 万 star，MIT 协议。配置全在网页里点，不用手写脚本调 API。</p>
+<p>下面几张图是我为写这篇临时部署的演示实例截图，账号和域名都是假的，拍完就删了。</p>
+<figure><img src="/assets/img/ddns-go-login.jpg" alt="ddns-go 首次访问的管理员初始化登录页截图" loading="lazy"><figcaption>首次打开 ddns-go：先创建管理员账号</figcaption></figure>
+
+<h2>支持哪些域名服务商</h2>
+<p>按官方 README 的特性列表，支持的服务商包括：阿里云、阿里云 ESA、腾讯云、Dnspod、Cloudflare、华为云、百度云、Porkbun、GoDaddy、Namecheap、NameSilo、Dynadot、DNSLA、时代互联、Eranet、Tnethk、Gcore、EdgeOne、IBM NS1 Connect、雨云、deSEC 等，还可以通过 Callback 自定义回调接其他服务商。可以同时配置多个服务商、多个域名，也支持多级域名和 TTL 设置。</p>
+<p>获取 IP 的方式有三种：走接口（向第三方查 IP 接口问自己的公网地址）、走网卡（读本机网卡地址，适合公网地址直通的路由器/服务器）、走命令（自己写命令读 IP）。默认每 5 分钟同步一次，网页里能看最近 50 条日志，还支持 Webhook 通知，IP 变了可以推送到 Server酱、Bark、钉钉、飞书等渠道。</p>
+<figure><img src="/assets/img/ddns-go-config.jpg" alt="ddns-go 配置页截图，DNS 服务商列表与 AccessKey 输入框" loading="lazy"><figcaption>配置页：选服务商、填 AccessKey，演示里没有填真实密钥</figcaption></figure>
+
+<h2>Docker 部署</h2>
+<p>官方推荐 host 网络模式，容器能直接看到宿主机网卡，IPv6 也正常：</p>
+<pre><code>docker run -d --name ddns-go --restart=always --net=host   -v /opt/ddns-go:/root jeessy/ddns-go</code></pre>
+<p><code>/opt/ddns-go</code> 换成你主机上任意目录，配置文件是里面的隐藏文件，目录别随容器一起删。镜像在 Docker Hub 叫 jeessy/ddns-go，ghcr.io 上也有一份 ghcr.io/jeessy2/ddns-go。启动参数可以改监听端口和同步间隔，比如镜像名后面加 <code>-l :9877 -f 600</code> 就是换端口、10 分钟同步一次。</p>
+<p>不能用 host 模式的环境（Windows/macOS 的 Docker Desktop 不支持 --net=host，群晖要勾选与 Docker Host 相同的网络），官方也给了端口映射的跑法：</p>
+<pre><code>docker run -d --name ddns-go --restart=always -p 9876:9876   -v /opt/ddns-go:/root jeessy/ddns-go</code></pre>
+<p>起来之后浏览器打开 <code>http://主机IP:9876</code>，第一次访问先创建管理员账号，然后选服务商、填 AccessKey、填要解析的域名，保存即可。</p>
+<figure><img src="/assets/img/ddns-go-domains.jpg" alt="ddns-go IPv4 配置截图，获取 IP 方式与演示域名 home.example.com" loading="lazy"><figcaption>IPv4 段配置：获取 IP 方式选接口，域名一行一个（图中是演示域名）</figcaption></figure>
+
+<h2>配置要点</h2>
+<ul>
+<li><strong>AccessKey 给最小权限</strong>：在云厂商控制台建子账号/子密钥，只给 DNS 解析相关的权限。ddns-go 的配置文件里存着这把钥匙，钥匙权限越小，泄露时损失越小。</li>
+<li><strong>域名一行一个</strong>：子域名直接写全称；遇到不能直接注册的域名，官方说明可以用冒号把子域名和根域名分开写，比如 www:domain.example.com。</li>
+<li><strong>IPv6 要先确认能通</strong>：官方提醒，使用 IPv6 的前提是终端能正常获取并访问 IPv6；虚拟机里可能拿到地址但出不去。Linux 小主机/软路由用 host 模式拿 IPv6 最顺。</li>
+<li><strong>同步间隔别太密</strong>：默认 5 分钟足够。调得太频繁容易被查 IP 接口或服务商限流，官方参数里还有 -cacheTimes 控制隔几次才和服务商比对。</li>
+</ul>
+
+<h2>安全：管理页别裸奔</h2>
+<p>ddns-go 的网页默认勾选了「禁止从公网访问」，这个别手贱关掉。官方 README 也明确建议：如果启用公网访问，用 Nginx 等反向代理启用 HTTPS。管理页里存着你的 DNS 密钥，等于域名控制权，只走内网或 Tailscale 这类组网访问最稳妥；管理员密码设长一点，配置文件目录权限收紧。</p>
+<p>忘了管理员密码也不用慌，官方给了重置参数：容器里执行 <code>docker exec ddns-go ./ddns-go -resetPassword 新密码</code> 再重启容器即可。</p>
+
+<h2>常见问题</h2>
+<p><strong>没有公网 IP 能用吗？</strong>DDNS 只是让域名跟上 IP 变化，前提是你有公网 IPv4 或 IPv6。运营商给的是大内网地址（CGNAT）时，解析改得再勤外网也进不来，那种情况要靠内网穿透或组网工具，比如我写过的 <a href="/posts/tailscale-guide/">Tailscale</a>。</p>
+<p><strong>装在路由器还是小主机上？</strong>能装 Docker 的软路由、NAS、常开小主机都行，关键是它要和你想暴露的服务在同一个出口网络里，拿到的才是那个公网 IP。装在云服务器上解析家里的域名是没意义的，它拿到的是云服务器的 IP。</p>
+<p><strong>和路由器自带 DDNS 比？</strong>路由器自带的通常只支持少数几家服务商，ddns-go 支持的名单长得多，还能多服务商、多域名、Webhook 通知。域名在阿里云/腾讯云/Cloudflare 的，用 ddns-go 基本都覆盖。</p>
+
+<h2>小结</h2>
+<p>ddns-go 是那种装好就不用管的工具：一条 docker run、网页里填三样东西，之后宽带 IP 怎么变，域名都自动跟上。记住三件事：密钥给最小权限、管理页别对公网裸奔、确认自己真有公网 IP。做到这些，回家访问 NAS 再也不用先查 IP 了。</p>
+</div>
+</article>

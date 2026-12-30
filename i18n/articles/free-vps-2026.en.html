@@ -1,0 +1,46 @@
+<article class="card">
+<span class="cat-chip">Servers &amp; VPS</span>
+<h1>Genuinely Free VPS in 2026: Which Ones You Can Actually Use Without a Card</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">Servers &amp; VPS</span><a class="tag" href="/tags/free-vps/">Free VPS</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/free-vps-cover2.jpg" alt="VPS console illustration: server status, CPU and memory usage"></figure>
+
+<p>I've worked in operations for years, and hunting for free servers is an old bad habit of mine. It's not that I'm short twenty yuan — it's just for the fun of it. A machine you got for free running a monitor or a little tool feels great. A couple of days ago I went through the official sites of the no-card free VPS providers that are still alive, one by one, and wrote it down so you don't have to dig through those copy-pasted roundup posts where the specs are already out of date.</p>
+<p>First, some cold water: there's no longer any such thing as "sign up and immediately get a machine you can use for years." Either it's sold out and waiting for a restock, or it needs approval, or it's IPv6 only. For practicing, running probes, or keeping an off-site backup copy, it's fine; if anyone puts a real production workload on one, they're just asking for trouble.</p>
+
+<table>
+<tr><th>Provider</th><th>Specs</th><th>Network</th><th>Region</th><th>When I checked (late December)</th></tr>
+<tr><td>ASCS Cloud</td><td>1 vCPU / 512MB / 16GB SSD</td><td>Public IPv6</td><td>Onoway, Canada</td><td>Sold out</td></tr>
+<tr><td>NeoHeberg</td><td>0.25 vCPU / 512MB / 5GB SSD</td><td>IPv6 only</td><td>Paris, France</td><td>Open for sign-up</td></tr>
+<tr><td>Simafri</td><td>0.5 vCPU / 512MB</td><td>Public IPv6</td><td>—</td><td>Application review</td></tr>
+<tr><td>Vyce.Cloud</td><td>1 vCore / 2GB</td><td>Public IPv6</td><td>Multiple regions</td><td>Official site unreachable</td></tr>
+</table>
+
+<h2>ASCS Cloud: The Most Solid One, Shame It's Out of Stock</h2>
+<p>This is the one I most want to snag. The free tier is spelled out clearly: 1 vCPU, 512MB of memory, 16GB SSD, public IPv6, data center in Canada, $0 for 30 days, and free renewal when it expires. Sign-up is just an email and password — no card, no real-name verification, clean and simple.</p>
+<p>There's just one problem: no stock. I checked twice, a few days apart, and it was sold out both times. There's no fixed restock schedule either, so all you can do is check back now and then. Oh, and its order page has paid add-ons like shared IPv4 and daily backups — when you do grab one, don't let your hand slip; tick those and it's no longer free.</p>
+
+<h2>NeoHeberg: A Free Machine from the French — Small Specs, but They Really Give It to You</h2>
+<p>NeoHeberg is run by a French non-profit association. Its VPS Free costs nothing and needs no card, one per account: 0.25 vCPU, 512MB of memory, 5GB disk, 250GB of traffic per month, Paris data center, IPv6 only with no IPv4. There's a Debian 13 image, which I like.</p>
+<p>What does 0.25 of a core mean? It means even apt update requires some patience. Forget compiling anything; running a small service or testing latency is fine.</p>
+<p>Two pitfalls to flag upfront. First, <strong>you have to renew manually</strong> — after expiry there's a grace period of a few days, then the machine is deleted, so the first thing to do after grabbing one is put the renewal date in your calendar, instead of remembering only after the machine is gone. Second, its login page states in plain text that using AI and automation tools to operate the client area on your behalf is prohibited, and getting caught means a permanent ban — so renew it yourself, honestly, and don't write a script.</p>
+
+<figure><img src="/assets/img/free-vps-cables.jpg" alt="A dense bundle of network cables in a server rack" loading="lazy"><figcaption>A free machine lives in a rack like this too — your slice of it is just a bit smaller</figcaption></figure>
+
+<h2>Simafri: More Like a Lottery</h2>
+<p>Simafri's free machine is 0.5 vCPU, 512MB of memory, can run Docker, public IPv6, and claims no credit card and no expiry date. Sounds lovely, but it's not first come, first served — it's <strong>review-based</strong>: you fill in your project domain and a description, and they give it to you only if they like it. After being selected, you also have to add a TXT record on your domain for verification, activate within 7 days, and within a week of activation your site's homepage has to carry a "Powered by Simafri VPS" link.</p>
+<p>And the form says paid domains are preferred, so a free subdomain may be rejected outright. I submitted an application anyway — treat it like buying a lottery ticket: if I win, great; if not, I've lost nothing. If there's no news for 90 days, the application automatically expires and you can apply again.</p>
+
+<h2>Vyce.Cloud: The Most Tempting Specs, but the Official Site Is Down</h2>
+<p>Public information says its Vps-Mini is 1 core and 2GB — the most memory of the bunch — with GitHub login, an account at least 30 days old, and no card required. But when I opened the official site, I got a Cloudflare 522, several days in a row. I have no idea whether there's any stock; I'll bookmark it and wait for it to come back to life. That 30-day GitHub account requirement is pretty smart, though — it keeps bulk-registered script accounts out at the door.</p>
+
+<p>Names like serv00, Weeny, and GoLXC also come up a lot online. I haven't checked each one's official site yet, so I won't list specs, to avoid misleading anyone. If you see one that interests you, confirm three things yourself: <strong>is the total price strictly $0, is a card required, and how does renewal work</strong>.</p>
+
+<h2>The IPv6-Only Pitfall — Know It in Advance</h2>
+<p>Almost all of the above are IPv6 only, with no public IPv4. That means if your home broadband has no IPv6, you can't even SSH in. I rely on a dual-stack paid machine as a relay to make it workable. And if you put a status page or something public on it, IPv4-only visitors can't open it — you'll need a CDN or reverse proxy in front. None of this is a big deal; just don't discover you can't connect only after you've grabbed the machine. That's the painful part.</p>
+
+<h2>My Own Playbook</h2>
+<p>The order is simple: register with NeoHeberg first to claim a spot, since it's currently the easiest one to actually get a machine from; check ASCS now and then for a restock; if you have a domain, submit an application to Simafri; and wait for Vyce's site to recover.</p>
+<p>One last nagging word: a free machine's life is in someone else's hands — working today doesn't mean it'll still be there next month. For anything running on it, keep a clear account in your head: if the machine suddenly vanished, could I rebuild it elsewhere in ten minutes? If you've thought that through, a free VPS is pure profit; if not, it's a time bomb. Keep your data backups in your own hands, always.</p>
+</div>
+</article>

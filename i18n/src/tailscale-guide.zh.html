@@ -1,0 +1,55 @@
+
+<article class="card">
+<span class="cat-chip">网络与组网</span>
+<h1>Tailscale 组网：把家里和云服务器连成一个内网</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">网络与组网</span><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/self-hosted/">自建服务</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/tailscale-cover2.jpg" alt="家里机柜里的交换机、配线架和网线"></figure>
+
+<p>我家里的情况是这样：小主机、NAS 在家里，云上有一台洛杉矶的 VPS，手机平板随身带。以前想在外面访问家里设备，要么路由器开端口映射——想想都后怕；要么自己搭 WireGuard，密钥分发、NAT 穿透全得自己伺候，换台设备配一次，烦都烦死了。</p>
+<p>后来换了 Tailscale，基本就没再操心过组网这事。它底层还是 WireGuard，但密钥、打洞、DNS 全托管了，个人免费版对我完全够用。这篇把我实际在用的玩法记下来。</p>
+
+<h2>装上，登录，完事</h2>
+<p>Linux 服务器一条命令：</p>
+<pre><code>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up</code></pre>
+<p>它会给你一个登录链接，浏览器打开，用 Google 或者 GitHub 账号授权，这台机器就进你的私有网络了，拿到一个 100 开头的虚拟 IP。手机、平板、电脑都有客户端，登同一个账号就行。</p>
+<pre><code>tailscale status</code></pre>
+<p>这个命令我用得最多，看所有设备在不在线、是直连还是走中继。</p>
+
+<h2>用名字访问，别记 IP</h2>
+<p>后台把 MagicDNS 打开，每台设备就有个固定名字。我直接 <code>ssh root@lax-server</code>、<code>ping nas</code>，再也不用记那串 100.x.x.x。设备名建议一开始就起好，后面脚本和书签里全是它，改一次痛一次，别问我怎么知道的。</p>
+
+<h2>SSH 只走内网，公网端口关掉</h2>
+<p>这是我最推荐的一步。云服务器的 SSH 暴露在公网，每天被全世界扫。机器进了 Tailscale 之后，SSH 只放行虚拟网段，公网 22 端口直接关掉，世界一下就清净了。</p>
+<p>它还有个 Tailscale SSH 功能，<code>sudo tailscale up --ssh</code> 之后连密钥都不用管。我个人还是习惯传统密钥加只放行内网，控制感强一点，两种都行，看你顺手。</p>
+<blockquote>关公网 SSH 之前，确认内网连接是稳的，并且云厂商的控制台/VNC 还能进。把自己锁在门外这种事，运维圈子里谁没干过一次呢。</blockquote>
+
+<figure><img src="/assets/img/tailscale-switch.jpg" alt="交换机端口和网线，指示灯亮着" loading="lazy"><figcaption>家里那一堆设备，现在出门在外也能直接够着了</figcaption></figure>
+
+<h2>子网路由：整个家里局域网都可达</h2>
+<p>打印机、老 NAS 这种装不了 Tailscale 的设备怎么办？在家里一台常开的机器上把整个网段广播进去：</p>
+<pre><code>sudo tailscale up --advertise-routes=192.168.1.0/24</code></pre>
+<p>后台批准一下这条路由。之后我在外面连上 Tailscale，家里 192.168.1.x 的设备随便访问，跟坐在沙发上一样。Linux 上记得先开 IP 转发：</p>
+<pre><code>echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p</code></pre>
+
+<h2>出口节点：流量从家里出去</h2>
+<pre><code>sudo tailscale up --advertise-exit-node</code></pre>
+<p>把家里机器设成出口节点，手机所有流量都从家里出去。出差连酒店 Wi-Fi 的时候我必开这个，既安全，又能顺便访问家里内网，一举两得。后台批准后在客户端选一下就行。</p>
+
+<h2>几个我踩过的坑</h2>
+<p><strong>密钥过期。</strong>设备默认 90 天要重新登录，服务器上一定要去后台把 Key expiry 关掉。不然某天突然连不上，你还以为机器挂了，其实就是密钥到期，虚惊一场。</p>
+<p><strong>走中继速度慢。</strong><code>tailscale status</code> 里显示 relay 就是没直连成功。家里路由器开 UPnP 或者给设备做个端口映射，一般能改善。实在穿不透，中继跑 SSH、看个文档也够用，就是传大文件别指望。</p>
+<p><strong>DNS 打架。</strong>MagicDNS 会接管本机解析，你要是本地还跑着 AdGuard Home 这种自建 DNS，去后台把上游配好，不然解析结果会很玄学。</p>
+<p><strong>ACL 早点收紧。</strong>默认所有设备互通，设备少无所谓。等你把家人也拉进来，或者设备上了两位数，建议写 ACL 限制一下，比如只许自己的笔记本 SSH 到服务器。设备打标签（tag:server 这种）也趁早，后面加设备不用改规则。</p>
+
+<h2>顺带提两个好用的</h2>
+<p><code>tailscale serve</code> 能把本机服务安全地分享给内网设备，还自动配 HTTPS 证书，家里跑的面板、状态页用它暴露最省事。<code>tailscale funnel</code> 更进一步，能临时把服务公开到公网，生成一个外网能打开的地址，给人看个演示页面很方便。注意 funnel 是真·公网，开启前确认服务有认证，别把管理后台裸奔出去。</p>
+
+<h2>我现在的拓扑</h2>
+<p>洛杉矶服务器、家里小主机、手机、平板，全在一个网里。SSH 只走内网，家里网段靠子网路由广播，出口节点在家里。出门手机一开 Tailscale，NAS 能看、服务器能登、流量从家里走。维护成本约等于零。</p>
+<p>安全性多说一句：数据面是端到端加密的 WireGuard 隧道，官方只负责协调打洞，看不到你的流量。实在不放心可以自建 Headscale 协调服务器，但那就又回到自己维护的老路了，个人用官方版足够。</p>
+<p>没用过的，先拿一台云服务器加手机试十分钟，你就懂什么叫"内网无处不在"了。</p>
+</div>
+</article>

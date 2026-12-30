@@ -1,0 +1,54 @@
+<article class="card">
+<span class="cat-chip">Networking</span>
+<h1>Tailscale Networking: Connecting Home and Cloud Servers into One Private Network</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">Networking</span><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/self-hosted/">Self-Hosting</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/tailscale-cover2.jpg" alt="Switches, patch panels, and network cables in a home rack"></figure>
+
+<p>Here's my setup at home: a mini PC and a NAS at home, a VPS in Los Angeles up in the cloud, and my phone and tablet always with me. In the past, reaching my home devices from outside meant either opening port forwarding on the router — just thinking about it scared me — or running my own WireGuard, where key distribution and NAT traversal were all on me, and every new device meant configuring it all over again. It was maddening.</p>
+<p>Then I switched to Tailscale, and I basically stopped worrying about networking altogether. It's still WireGuard underneath, but keys, hole punching, and DNS are all managed for you, and the free personal plan is more than enough for me. This post documents how I actually use it.</p>
+
+<h2>Install, log in, done</h2>
+<p>On a Linux server, one command:</p>
+<pre><code>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up</code></pre>
+<p>It gives you a login link; open it in a browser, authorize with your Google or GitHub account, and the machine joins your private network with a virtual IP starting with 100. Phones, tablets, and computers all have clients — just sign in with the same account.</p>
+<pre><code>tailscale status</code></pre>
+<p>This is the command I use most, to see whether all my devices are online and whether they're connected directly or through a relay.</p>
+
+<h2>Access by name, not by IP</h2>
+<p>Turn on MagicDNS in the admin console and every device gets a fixed name. I just run <code>ssh root@lax-server</code> or <code>ping nas</code>, and never have to remember that string of 100.x.x.x again. Pick good device names from the start: they'll end up all over your scripts and bookmarks, and renaming later hurts every time. Don't ask me how I know.</p>
+
+<h2>SSH over the private network only, public port closed</h2>
+<p>This is the step I recommend most. A cloud server's SSH exposed to the public internet gets scanned by the whole world every day. Once the machine is on Tailscale, only allow SSH from the virtual subnet and close public port 22 entirely — the world suddenly goes quiet.</p>
+<p>There's also a Tailscale SSH feature: after <code>sudo tailscale up --ssh</code>, you don't even need to manage keys. Personally I still prefer traditional keys plus private-network-only access; it feels more in my control. Either way works — use whichever suits you.</p>
+<blockquote>Before closing public SSH, make sure the private-network connection is stable and that your cloud provider's console/VNC still works. Locking yourself out is something everyone in ops has done at least once.</blockquote>
+
+<figure><img src="/assets/img/tailscale-switch.jpg" alt="Switch ports and network cables with indicator lights on" loading="lazy"><figcaption>All that gear at home is now directly reachable even when I'm out</figcaption></figure>
+
+<h2>Subnet routing: the whole home LAN becomes reachable</h2>
+<p>What about devices that can't run Tailscale, like printers and old NAS boxes? Advertise the whole subnet from an always-on machine at home:</p>
+<pre><code>sudo tailscale up --advertise-routes=192.168.1.0/24</code></pre>
+<p>Approve the route in the admin console. After that, when I'm out and connected to Tailscale, I can reach any 192.168.1.x device at home as if I were sitting on the couch. On Linux, remember to enable IP forwarding first:</p>
+<pre><code>echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p</code></pre>
+
+<h2>Exit node: traffic goes out through home</h2>
+<pre><code>sudo tailscale up --advertise-exit-node</code></pre>
+<p>Set a home machine as an exit node and all your phone's traffic goes out through your home connection. I always turn this on when using hotel Wi-Fi on business trips: it's safer, and I can reach my home network at the same time — two birds with one stone. Approve it in the admin console, then select it in the client.</p>
+
+<h2>A few pitfalls I've hit</h2>
+<p><strong>Key expiry.</strong> By default, devices need to log in again after 90 days, so on servers be sure to turn off Key expiry in the admin console. Otherwise one day you suddenly can't connect and think the machine died, when really the key just expired — a false alarm.</p>
+<p><strong>Slow relay connections.</strong> If <code>tailscale status</code> shows relay, the direct connection failed. Enabling UPnP on your home router or setting up port forwarding for the device usually helps. If hole punching just won't work, a relay is still fine for SSH and reading documents — just don't expect much for large file transfers.</p>
+<p><strong>DNS conflicts.</strong> MagicDNS takes over local name resolution. If you also run a self-hosted DNS like AdGuard Home locally, configure the upstream properly in the admin console, or your resolution results will get very mysterious.</p>
+<p><strong>Tighten ACLs early.</strong> By default all devices can reach each other, which is fine when you have few devices. Once you bring family members in, or your device count hits double digits, it's worth writing ACLs to restrict things — for example, only allowing your own laptop to SSH into servers. Tagging devices early (like tag:server) also helps, so adding devices later doesn't mean changing rules.</p>
+
+<h2>Two more handy features</h2>
+<p><code>tailscale serve</code> shares a local service securely with devices on your private network and even sets up an HTTPS certificate automatically — the easiest way to expose dashboards and status pages running at home. <code>tailscale funnel</code> goes a step further and can temporarily publish a service to the public internet with an address anyone can open, which is handy for showing someone a demo page. Note that funnel really is public: make sure the service has authentication before turning it on, and don't expose an admin panel naked to the internet.</p>
+
+<h2>My current topology</h2>
+<p>My Los Angeles server, home mini PC, phone, and tablet are all on one network. SSH only goes over the private network, the home subnet is advertised via subnet routing, and the exit node is at home. When I'm out, I turn on Tailscale on my phone and I can view the NAS, log into the server, and route traffic through home. Maintenance cost is basically zero.</p>
+<p>A word on security: the data plane is an end-to-end encrypted WireGuard tunnel, and the official service only coordinates hole punching — it can't see your traffic. If you're still uneasy, you can self-host a Headscale coordination server, but that puts you back on the path of maintaining it yourself; for personal use, the official service is plenty.</p>
+<p>If you've never tried it, spend ten minutes with a cloud server and your phone, and you'll understand what "your private network, everywhere" means.</p>
+</div>
+</article>

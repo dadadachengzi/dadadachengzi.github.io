@@ -1,0 +1,47 @@
+<article class="card">
+<span class="cat-chip">セルフホスティング</span>
+<h1>ddns-go ガイド：Docker で動的 DNS、自宅回線の IP が変わってもドメインが自動で追従</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">セルフホスティング</span><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/dns/">DNS</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/ddns-go-cover.jpg" alt="動的 DNS の概念イラスト：ルーターの上に座る家"></figure>
+
+<p>自宅の光回線モデムを一度再起動すると、グローバル IP が変わってしまいます。自宅の NAS やミニ PC に向けていたドメインは古いアドレスを指したままなので、外からのアクセスがその場で切れてしまいます。DDNS（動的 DNS）が解決するのはまさにこれです。プログラムが定期的に現在のグローバル IP を取得し、ドメイン事業者の API を呼んでレコードを新しいアドレスに書き換えるので、ドメインは常に自宅を指し続けます。</p>
+<p>ddns-go は中国のセルフホスティング界隈で広く使われているオープンソースの DDNS ツールで、Go 製の単一ファイルプログラムです。2026年12月末時点で GitHub のスターは約1.77万、MIT ライセンスです。設定はすべて Web 画面のクリック操作で、API を呼ぶスクリプトを手書きする必要はありません。</p>
+<p>以下のスクリーンショットは、この記事のために一時的に立てたデモ環境のものです。アカウントもドメインもダミーで、撮影後すぐに削除しました。</p>
+<figure><img src="/assets/img/ddns-go-login.jpg" alt="ddns-go 初回アクセス時の管理者初期化ログイン画面のスクリーンショット" loading="lazy"><figcaption>ddns-go の初回アクセス：まず管理者アカウントを作成</figcaption></figure>
+
+<h2>対応するドメイン事業者</h2>
+<p>公式 README の機能リストによると、対応事業者には Alibaba Cloud、Alibaba Cloud ESA、Tencent Cloud、Dnspod、Cloudflare、Huawei Cloud、Baidu Cloud、Porkbun、GoDaddy、Namecheap、NameSilo、Dynadot、DNSLA、時代互聯、Eranet、Tnethk、Gcore、EdgeOne、IBM NS1 Connect、雨云、deSEC などがあり、Callback によるカスタムコールバックで他の事業者にも接続できます。複数事業者・複数ドメインを同時に設定でき、多段ドメインや TTL 設定にも対応しています。</p>
+<p>IP の取得方法は3つあります。インターフェース経由（第三者の IP 確認サービスに自分のグローバルアドレスを聞く）、ネットワークカード経由（ローカル NIC のアドレスを読む。グローバルアドレスが素通りするルーター／サーバー向け）、コマンド経由（自分で書いたコマンドで IP を読む）。デフォルトでは5分ごとに同期し、Web 画面で直近50件のログが見られ、Webhook 通知で IP の変更を Server酱、Bark、DingTalk、Feishu などのチャネルにプッシュできます。</p>
+<figure><img src="/assets/img/ddns-go-config.jpg" alt="ddns-go 設定画面のスクリーンショット、DNS 事業者リストと AccessKey 入力欄" loading="lazy"><figcaption>設定画面：事業者を選び AccessKey を入力。デモでは本物のキーは入れていません</figcaption></figure>
+
+<h2>Docker デプロイ</h2>
+<p>公式の推奨は host ネットワークモードです。コンテナがホストのネットワークインターフェースを直接見られるので、IPv6 も正常に動きます：</p>
+<pre><code>docker run -d --name ddns-go --restart=always --net=host   -v /opt/ddns-go:/root jeessy/ddns-go</code></pre>
+<p><code>/opt/ddns-go</code> はホスト上の任意のディレクトリに置き換えてください。設定ファイルはその中の隠しファイルなので、ディレクトリをコンテナと一緒に消さないように。イメージは Docker Hub の jeessy/ddns-go で、ghcr.io にも ghcr.io/jeessy2/ddns-go があります。起動引数で待受ポートや同期間隔を変更でき、例えばイメージ名の後ろに <code>-l :9877 -f 600</code> を付けるとポート変更＋10分ごとの同期になります。</p>
+<p>host モードが使えない環境（Windows/macOS の Docker Desktop は --net=host 非対応、Synology では Docker Host と同じネットワークを使うオプションにチェックが必要）向けに、公式はポートマッピング方式も用意しています：</p>
+<pre><code>docker run -d --name ddns-go --restart=always -p 9876:9876   -v /opt/ddns-go:/root jeessy/ddns-go</code></pre>
+<p>起動したらブラウザで <code>http://主机IP:9876</code> を開きます。初回アクセスで管理者アカウントを作成し、事業者を選んで AccessKey と解決したいドメインを入力して保存すれば完了です。</p>
+<figure><img src="/assets/img/ddns-go-domains.jpg" alt="ddns-go の IPv4 設定スクリーンショット、IP 取得方法とデモドメイン home.example.com" loading="lazy"><figcaption>IPv4 セクションの設定：IP 取得はインターフェース経由、ドメインは1行に1つ（図はデモドメイン）</figcaption></figure>
+
+<h2>設定のポイント</h2>
+<ul>
+<li><strong>AccessKey は最小権限で</strong>：クラウド事業者のコンソールでサブアカウント／サブキーを作り、DNS レコード関連の権限だけを与えてください。ddns-go の設定ファイルにこのキーが保存されるので、権限が小さいほど漏洩時の被害も小さくなります。</li>
+<li><strong>ドメインは1行に1つ</strong>：サブドメインはフルネームでそのまま書きます。直接登録できないドメインの場合は、公式の説明どおりコロンでサブドメインとルートドメインを分けて書けます。例：www:domain.example.com。</li>
+<li><strong>IPv6 はまず疎通確認を</strong>：公式も注意しているように、IPv6 を使う前提は端末が正常に IPv6 を取得してアクセスできることです。仮想マシンではアドレスは取れても外に出られないことがあります。Linux ミニ PC やソフトウェアルーターで host モードを使うのが IPv6 取得には一番スムーズです。</li>
+<li><strong>同期間隔は詰めすぎない</strong>：デフォルトの5分で十分です。頻繁すぎると IP 確認サービスや事業者にレート制限される恐れがあり、公式引数には何回に一度事業者と比較するかを決める -cacheTimes もあります。</li>
+</ul>
+
+<h2>セキュリティ：管理画面を公開しない</h2>
+<p>ddns-go の Web 画面はデフォルトで「公開インターネットからのアクセスを禁止」にチェックが入っています。うっかり外さないでください。公式 README も明確に推奨しています。公開アクセスを有効にするなら、Nginx などのリバースプロキシで HTTPS を有効にすること。管理画面には DNS キーが保存されており、実質ドメインの支配権そのものなので、LAN 内か Tailscale のようなオーバーレイネットワーク経由のアクセスが最も安全です。管理者パスワードは長めに設定し、設定ディレクトリの権限も絞っておきましょう。</p>
+<p>管理者パスワードを忘れても慌てる必要はありません。公式のリセット引数があります。コンテナ内で <code>docker exec ddns-go ./ddns-go -resetPassword 新密码</code> を実行してコンテナを再起動すればOKです。</p>
+
+<h2>よくある質問</h2>
+<p><strong>グローバル IP がなくても使えますか？</strong> DDNS はドメインを IP の変化に追従させるだけで、グローバル IPv4 か IPv6 があることが前提です。プロバイダが CGNAT のアドレスを割り当てている場合、レコードをいくら更新しても外からは入れません。その場合は NAT 越えやオーバーレイネットワークのツールが必要で、以前書いた <a href="/posts/tailscale-guide/">Tailscale</a> がそれに当たります。</p>
+<p><strong>ルーターに入れるべき？ミニ PC？</strong> Docker が動くソフトウェアルーター、NAS、常時稼働のミニ PC ならどれでも構いません。大事なのは、公開したいサービスと同じ出口ネットワークの中にいることで、そうして初めてそのグローバル IP を取得できます。クラウドサーバーに入れて自宅ドメインを更新しても意味がありません。取得するのはクラウドサーバーの IP だからです。</p>
+<p><strong>ルーター内蔵 DDNS との違いは？</strong> ルーター内蔵の DDNS は通常ごく少数の事業者にしか対応しませんが、ddns-go の対応リストははるかに長く、複数事業者・複数ドメイン・Webhook 通知まで使えます。ドメインが Alibaba Cloud／Tencent Cloud／Cloudflare にあるなら、ddns-go でほぼカバーできます。</p>
+
+<h2>まとめ</h2>
+<p>ddns-go は一度入れたら放っておけるタイプのツールです。docker run 一行、Web ページで3項目を入力するだけで、自宅回線の IP がどう変わってもドメインが自動で追従します。覚えておくことは3つ：キーは最小権限、管理画面を公開インターネットに晒さない、そして本当にグローバル IP があるか確認すること。これで NAS にアクセスする前に IP を調べる必要はなくなります。</p>
+</div>
+</article>

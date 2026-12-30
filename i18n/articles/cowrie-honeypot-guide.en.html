@@ -1,0 +1,48 @@
+<article class="card">
+<span class="cat-chip">Self-hosted</span>
+<h1>Cowrie Honeypot Guide: Set Up an SSH Honeypot with Docker and See What Attackers Type</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">Self-hosted</span><a class="tag" href="/tags/cowrie/">Cowrie</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/security/">Security</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/cowrie-cover.jpg" alt="Illustration of a honeypot luring in scanning bots"></figure>
+
+<p>As long as your server has a public IP and its SSH port is open, bots come knocking every day: trying root, trying admin, trying all sorts of weak passwords, working through dictionaries from 123456 all the way to admin123. In auth.log you can see the failed attempts, but not what they'd do after a successful login. A honeypot turns that around: deliberately put a fake SSH service out there, let attackers think they've got in, and record every command they type and every file they download.</p>
+<p>Cowrie is one of the most classic open-source projects in this space, officially described as a medium-to-high interaction SSH/Telnet honeypot designed to record brute-force attacks and attackers' shell activity. As of late December 2026 it has around 7,000 stars on GitHub, is maintained by Michel Oosterhof, and its documentation is at docs.cowrie.org.</p>
+<p>The screenshots below are from a demo instance I deployed temporarily to write this article; it was bound only to local 127.0.0.1, not exposed to the public internet, and deleted after I took them, so there are no real attack logs. Once properly deployed externally, attack records are written to its own JSON log.</p>
+<figure><img src="/assets/img/cowrie-startup.jpg" alt="Screenshot of the Cowrie container startup log, showing the version and Ready to accept SSH connections" loading="lazy"><figcaption>Startup log of the temporary Cowrie deployment: version 3.1.14, SSH factory ready on port 2222</figcaption></figure>
+
+<h2>How it fools attackers</h2>
+<p>In the default emulated shell mode, Cowrie uses Python to simulate a UNIX machine: it ships a fake Debian-like filesystem, and attackers can run ls, cat /etc/passwd, create and delete files — it looks much like a real machine. Files it downloads via wget/curl and files uploaded via SFTP/scp are saved by Cowrie for you to inspect afterwards — that's exactly your window into what malicious scripts attackers are dropping.</p>
+<p>Beyond emulation mode, the project offers two other approaches: proxy mode, which proxies SSH/Telnet traffic to another real system (even a pool of QEMU-emulated machines) to observe behavior; and an experimental LLM mode that uses a large language model to generate command responses dynamically. For personal learning and observing scanning traffic, the default emulation mode is enough.</p>
+<p>On logging, session recordings can be replayed with the playlog tool, and the audit output is JSON (var/log/cowrie/cowrie.json), which makes it easy to feed into a log system for statistics: how many IPs showed up on a given day, which username/password combinations they tried, and what commands they ran after logging in, all at a glance.</p>
+
+<h2>Deploying with Docker</h2>
+<p>The project offers three installation methods: pip, Docker, and git checkout. For a first try, Docker is the least hassle; the image on Docker Hub is cowrie/cowrie:</p>
+<pre><code>docker run -d --name cowrie --restart=unless-stopped   -p 2222:2222 cowrie/cowrie:latest</code></pre>
+<p>SSH inside the container listens on port 2222. To connect and see what the fake shell looks like, the official example is <code>ssh -p 2222 root@localhost</code>. Telnet is off by default; to enable it, the official docs give an environment-variable approach, where variables start with COWRIE_ followed by the uppercase config section and key name, e.g. <code>COWRIE_TELNET_ENABLED=yes</code>.</p>
+<figure><img src="/assets/img/cowrie-ps.jpg" alt="Screenshot of docker ps output, with the Cowrie container bound only to 127.0.0.1:2222" loading="lazy"><figcaption>The demo instance is bound only to the local loopback address; only a real deployment opens the port to the public internet</figcaption></figure>
+<p>Configuration lives in etc/cowrie.cfg, and the official principle is not to modify the default file but to override what you need in your own cowrie.cfg. There's a lot you can tune: the honeypot hostname (svr04 by default, shown in the fake shell prompt), log and download paths, the username/password combinations allowed to log in (etc/userdb.txt), and more. Changing the hostname and banner to something less default-looking makes the honeypot a bit more convincing.</p>
+<figure><img src="/assets/img/cowrie-config.jpg" alt="Screenshot of the top of Cowrie's default config file, cowrie.cfg.dist" loading="lazy"><figcaption>The bundled default config, cowrie.cfg.dist: the project explicitly says not to edit this file directly</figcaption></figure>
+
+<h2>Before going public, think these things through</h2>
+<blockquote><strong>A honeypot deliberately invites attackers in, so isolation is the bottom line.</strong>Don't run it naked on the same machine or the same internal network as your production services; ideally use a separate cheap little machine or an isolated network segment, and restrict the container's outbound traffic too, so it can't be used as a springboard to attack others.</blockquote>
+<ul>
+<li><strong>Move your real SSH first</strong>: if you want the honeypot to absorb traffic on port 22, your own SSH must first move to another port with key-only login. Don't lock yourself out before the honeypot is even up — or worse, leave the real service running with a weak password.</li>
+<li><strong>Don't casually enable it on a production machine</strong>: a honeypot attracts a lot of scanning and connections, logs grow fast, and you need to budget disk and bandwidth. Resource use itself is small — a 1-core, 1 GB machine handles emulation mode fine — what's expensive is the traffic it attracts.</li>
+<li><strong>Don't carelessly run downloaded files</strong>: the attacker files Cowrie saves are genuine malware samples. Analyze them in an isolated environment; don't double-click them on your own computer.</li>
+<li><strong>Compliance and ethics</strong>: recording attacks against your own machine on your own server is generally fine; but don't use a honeypot for phishing, don't attack source IPs back, and don't try collected passwords on other websites. Reading the logs to learn defense is the right use of a honeypot.</li>
+<li><strong>Cloud provider terms</strong>: some cloud providers have extra rules about honeypots and scanning-type traffic, so check the terms of service before exposing one long-term, lest your machine be flagged for abuse.</li>
+</ul>
+
+<h2>Reading the logs</h2>
+<p>After a few days exposed to the internet, focus on three things: the login attempts in cowrie.json (the username/password combinations show you what the dictionaries look like), the command sequences after successful logins (typically the uname, cat /proc/cpuinfo, download a script, add a cron job routine), and the files saved in the downloads directory. Compare those against your real server's defenses: any weak passwords, is SSH key-only, are bans like fail2ban actually taking effect? The value of a honeypot isn't in catching anyone, but in letting you see with your own eyes what attacks look like, and then locking your own door properly.</p>
+<p>With a container deployment, logs are under var/log/cowrie/ inside the container. For long-term running, mount the var directory out or forward the JSON log straight to your log system, so deleting the container doesn't wipe the records.</p>
+
+<h2>FAQ</h2>
+<p><strong>Can it share a machine with real SSH?</strong>Technically yes (the honeypot takes 22, real SSH moves to another port), but it's not recommended. Isolation comes first; a separate little machine is the safest bet.</p>
+<p><strong>Will attackers see through it?</strong>Yes. The emulated shell's command responses differ from a real system, and experienced attackers and dedicated fingerprinting tools can tell. Cowrie is meant for recording automated scanning and script-kiddie behavior, not for fooling experts running targeted attacks.</p>
+<p><strong>Do I need to enable Telnet?</strong>It depends on what you want to observe. IoT botnets scan Telnet weak passwords heavily, so enabling it shows you another batch of traffic; if you don't need it, keep it off — one less open port, one less risk.</p>
+
+<h2>Summary</h2>
+<p>Cowrie comes up with a single docker run; the hard part isn't deployment, it's where you deploy it and your mindset: isolate it, rate-limit it, don't mess with the samples, and apply what you observe to your own defenses. Do that, and it's an excellent free security textbook — with real attackers showing up every day to teach you.</p>
+</div>
+</article>

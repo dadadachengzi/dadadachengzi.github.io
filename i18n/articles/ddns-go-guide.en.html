@@ -1,0 +1,47 @@
+<article class="card">
+<span class="cat-chip">Self-Hosting</span>
+<h1>ddns-go Guide: Dynamic DNS with Docker, So Your Domain Follows Your Home IP</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">Self-Hosting</span><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/dns/">DNS</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/ddns-go-cover.jpg" alt="Illustration of dynamic DNS: a house sitting on top of a router"></figure>
+
+<p>Restart your home modem once and your public IP changes. The domain you pointed at your NAS or mini PC still resolves to the old address, and remote access dies on the spot. DDNS (dynamic DNS) fixes exactly that: a program periodically checks your current public IP, calls your DNS provider's API, and updates the record to the new address, so your domain always points home.</p>
+<p>ddns-go is a popular open-source DDNS tool in the Chinese self-hosting community: a single-file program written in Go, with about 17,700 GitHub stars as of late December 2026, under the MIT license. All configuration happens in a web UI — no hand-written scripts calling APIs.</p>
+<p>The screenshots below are from a demo instance I spun up just for this post. The account and domain are fake, and I deleted it right after taking them.</p>
+<figure><img src="/assets/img/ddns-go-login.jpg" alt="Screenshot of the ddns-go first-visit admin setup login page" loading="lazy"><figcaption>First visit to ddns-go: create the admin account</figcaption></figure>
+
+<h2>Supported DNS Providers</h2>
+<p>Per the official README's feature list, supported providers include Alibaba Cloud, Alibaba Cloud ESA, Tencent Cloud, Dnspod, Cloudflare, Huawei Cloud, Baidu Cloud, Porkbun, GoDaddy, Namecheap, NameSilo, Dynadot, DNSLA, Times Interconnect, Eranet, Tnethk, Gcore, EdgeOne, IBM NS1 Connect, RainYun, deSEC, and more, plus a custom Callback option for other providers. You can configure multiple providers and multiple domains at once, with support for multi-level domains and TTL settings.</p>
+<p>There are three ways to get your IP: via an interface (asking a third-party IP-check service for your public address), via a network interface card (reading the local NIC address, good for routers/servers where the public address passes straight through), or via a command (running your own command to read the IP). It syncs every 5 minutes by default, the web UI shows the last 50 log entries, and Webhook notifications can push IP changes to channels like ServerChan, Bark, DingTalk, and Feishu.</p>
+<figure><img src="/assets/img/ddns-go-config.jpg" alt="Screenshot of the ddns-go config page, DNS provider list and AccessKey field" loading="lazy"><figcaption>Config page: pick a provider, enter the AccessKey — no real key in this demo</figcaption></figure>
+
+<h2>Docker Deployment</h2>
+<p>The official recommendation is host network mode, so the container sees the host's network interfaces directly and IPv6 works properly:</p>
+<pre><code>docker run -d --name ddns-go --restart=always --net=host   -v /opt/ddns-go:/root jeessy/ddns-go</code></pre>
+<p>Replace <code>/opt/ddns-go</code> with any directory on your host; the config file is a hidden file inside it, so don't delete that directory along with the container. The image is jeessy/ddns-go on Docker Hub, with a copy at ghcr.io/jeessy2/ddns-go. Startup flags can change the listen port and sync interval — for example, appending <code>-l :9877 -f 600</code> after the image name switches the port and syncs every 10 minutes.</p>
+<p>For environments where host mode isn't available (Docker Desktop on Windows/macOS doesn't support --net=host; on Synology you tick the option to use the same network as the Docker host), the official docs also give a port-mapping variant:</p>
+<pre><code>docker run -d --name ddns-go --restart=always -p 9876:9876   -v /opt/ddns-go:/root jeessy/ddns-go</code></pre>
+<p>Once it's up, open <code>http://主机IP:9876</code> in your browser. On first visit you create the admin account, then pick a provider, enter the AccessKey and the domain to resolve, and save.</p>
+<figure><img src="/assets/img/ddns-go-domains.jpg" alt="Screenshot of the ddns-go IPv4 config, IP retrieval method and demo domain home.example.com" loading="lazy"><figcaption>IPv4 section: IP retrieval via interface, one domain per line (demo domain shown)</figcaption></figure>
+
+<h2>Configuration Tips</h2>
+<ul>
+<li><strong>Give the AccessKey least privilege</strong>: create a sub-account/sub-key in your cloud console with only DNS-related permissions. The ddns-go config file stores this key, so the less it can do, the less damage a leak causes.</li>
+<li><strong>One domain per line</strong>: write subdomains in full; for domains that can't be registered directly, the official docs say to separate the subdomain from the root domain with a colon, e.g. www:domain.example.com.</li>
+<li><strong>Confirm IPv6 actually works first</strong>: the official docs warn that using IPv6 requires your device to obtain and reach IPv6 normally; a VM may get an address but have no outbound IPv6. A Linux mini PC or soft router in host mode handles IPv6 most smoothly.</li>
+<li><strong>Don't sync too often</strong>: the default 5 minutes is plenty. Syncing too frequently risks rate limits from IP-check services or your provider, and there's also a -cacheTimes flag controlling how many cycles pass before comparing against the provider.</li>
+</ul>
+
+<h2>Security: Don't Expose the Admin Page</h2>
+<p>The ddns-go web UI has "block access from the public internet" checked by default — don't go unchecking it. The official README also explicitly recommends: if you do enable public access, put it behind an HTTPS reverse proxy like Nginx. The admin page holds your DNS keys, which effectively means control of your domain, so LAN-only or overlay-network access like Tailscale is the safest bet; use a long admin password and tighten permissions on the config directory.</p>
+<p>Forgot the admin password? No panic — there's an official reset flag: run <code>docker exec ddns-go ./ddns-go -resetPassword 新密码</code> in the container, then restart it.</p>
+
+<h2>FAQ</h2>
+<p><strong>Can I use it without a public IP?</strong> DDNS only keeps your domain following your IP; it assumes you have a public IPv4 or IPv6 address. If your ISP puts you behind CGNAT, no amount of record updating will let outside traffic in — for that you need NAT traversal or an overlay network, like the <a href="/posts/tailscale-guide/">Tailscale</a> setup I wrote about before.</p>
+<p><strong>Router or mini PC?</strong> Any always-on soft router, NAS, or mini PC that runs Docker works. The key is that it must sit behind the same egress network as the service you want to expose, so the IP it detects is that network's public IP. Running it on a cloud server to update your home domain is pointless — it would detect the cloud server's IP.</p>
+<p><strong>How does it compare to a router's built-in DDNS?</strong> Built-in router DDNS usually supports only a handful of providers; ddns-go's list is far longer, and it adds multiple providers, multiple domains, and Webhook notifications. If your domain is on Alibaba Cloud, Tencent Cloud, or Cloudflare, ddns-go basically has you covered.</p>
+
+<h2>Summary</h2>
+<p>ddns-go is the kind of tool you set up once and forget: one docker run, three things to fill in on a web page, and your domain follows your broadband IP wherever it goes. Remember three things: least-privilege keys, never expose the admin page to the public internet, and make sure you actually have a public IP. Do those, and you'll never need to look up your home IP before reaching your NAS again.</p>
+</div>
+</article>

@@ -1,0 +1,123 @@
+{
+ "posts": [
+  {
+   "slug": "cowrie-honeypot-guide",
+   "href": "/posts/cowrie-honeypot-guide/",
+   "cover": "/assets/img/cowrie-cover.jpg",
+   "alt": "蜜罐诱捕扫描机器人的插图",
+   "title": "Cowrie 蜜罐教程：Docker 搭一个 SSH 蜜罐，看攻击者都敲了什么",
+   "summary": "开源 SSH/Telnet 蜜罐 Cowrie 部署教程：Docker 一键起、仿真 shell 与 JSON 日志、对外开放前的隔离与合规注意事项。",
+   "category": "自建服务",
+   "tags": [
+    "cowrie",
+    "docker",
+    "security",
+    "self-hosted"
+   ]
+  },
+  {
+   "slug": "ddns-go-guide",
+   "href": "/posts/ddns-go-guide/",
+   "cover": "/assets/img/ddns-go-cover.jpg",
+   "alt": "动态域名解析概念插图：房子坐在路由器上",
+   "title": "ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上",
+   "summary": "ddns-go 动态域名解析教程：支持阿里云/腾讯云/Cloudflare 等众多服务商，Docker host 模式部署、网页配置、密钥最小权限与管理页安全。",
+   "category": "自建服务",
+   "tags": [
+    "ddns-go",
+    "docker",
+    "dns",
+    "self-hosted"
+   ]
+  },
+  {
+   "slug": "uptime-kuma-guide",
+   "href": "/posts/uptime-kuma-guide/",
+   "cover": "/assets/img/uptime-kuma-cover.jpg",
+   "alt": "机房里显示监控面板的屏幕",
+   "title": "Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你",
+   "summary": "开源自建监控 Uptime Kuma 部署教程：Docker Compose 一键起、HTTP/TCP/Ping/Push 监控、90 多种通知渠道、状态页，以及别把面板裸奔到公网的安全做法。",
+   "category": "自建服务",
+   "tags": [
+    "uptime-kuma",
+    "docker",
+    "monitoring",
+    "self-hosted"
+   ]
+  },
+  {
+   "slug": "vaultwarden-guide",
+   "href": "/posts/vaultwarden-guide/",
+   "cover": "/assets/img/vaultwarden-cover.jpg",
+   "alt": "数字保险库与挂锁插图",
+   "title": "Vaultwarden 教程：Docker 自建 Bitwarden 密码管理器",
+   "summary": "用 Vaultwarden 自建密码管理器：单容器兼容 Bitwarden 官方客户端，HTTPS 反代、关开放注册、ADMIN_TOKEN 哈希、备份与恢复，一篇讲清。",
+   "category": "自建服务",
+   "tags": [
+    "vaultwarden",
+    "docker",
+    "password-manager",
+    "self-hosted"
+   ]
+  },
+  {
+   "slug": "free-vps-2026",
+   "href": "/posts/free-vps-2026/",
+   "cover": "/assets/img/free-vps-cover2.jpg",
+   "alt": "VPS 控制台示意图：服务器状态、CPU 和内存占用",
+   "title": "2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家",
+   "summary": "ASCS、NeoHeberg、Simafri、Vyce 挨个打开官网看了一遍：谁没货、谁要审核、谁官网是挂的，还有纯 IPv6 的坑。",
+   "category": "服务器与 VPS",
+   "tags": [
+    "free-vps"
+   ]
+  },
+  {
+   "slug": "acck-los-angeles-review",
+   "href": "/posts/acck-los-angeles-review/",
+   "cover": "/assets/img/acck-la-cover.jpg",
+   "alt": "洛杉矶夜景天际线",
+   "title": "支持支付宝的美国服务器：ACCK 洛杉矶 19.99 元/月起，135 天没重启实测",
+   "summary": "不用信用卡、不用 PayPal，支付宝扫码就能买的美国洛杉矶服务器。19.99 元/月起，一杯奶茶钱先试一个月；我这台 135 天没重启，自动续费从没断过服。",
+   "category": "服务器与 VPS",
+   "tags": [
+    "vps-review",
+    "los-angeles"
+   ]
+  },
+  {
+   "slug": "tailscale-guide",
+   "href": "/posts/tailscale-guide/",
+   "cover": "/assets/img/tailscale-cover2.jpg",
+   "alt": "家里机柜里的交换机、配线架和网线",
+   "title": "Tailscale 组网：把家里和云服务器连成一个内网",
+   "summary": "SSH 只走内网、子网路由、出口节点，还有我踩过的几个坑。出门在外跟坐家里一样。",
+   "category": "网络与组网",
+   "tags": [
+    "tailscale",
+    "self-hosted"
+   ]
+  }
+ ],
+ "tags": {
+  "cowrie": "Cowrie",
+  "security": "安全",
+  "ddns-go": "ddns-go",
+  "dns": "DNS",
+  "uptime-kuma": "Uptime Kuma",
+  "vaultwarden": "Vaultwarden",
+  "docker": "Docker",
+  "monitoring": "监控",
+  "password-manager": "密码管理",
+  "free-vps": "免费 VPS",
+  "vps-review": "VPS 实测",
+  "los-angeles": "洛杉矶",
+  "tailscale": "Tailscale",
+  "self-hosted": "自建服务"
+ },
+ "categories": {
+  "self-hosting": "自建服务",
+  "servers-vps": "服务器与 VPS",
+  "networking": "网络与组网"
+ }
+}

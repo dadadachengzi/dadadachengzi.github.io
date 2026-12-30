@@ -1,0 +1,264 @@
+{
+ "categories": {
+  "networking": {
+   "en": "Networking",
+   "ja": "ネットワーク",
+   "ko": "네트워크",
+   "ru": "Сети"
+  },
+  "self-hosting": {
+   "en": "Self-Hosting",
+   "ja": "セルフホスティング",
+   "ko": "셀프 호스팅",
+   "ru": "Свой хостинг"
+  },
+  "servers-vps": {
+   "en": "Servers & VPS",
+   "ja": "サーバーとVPS",
+   "ko": "서버와 VPS",
+   "ru": "Серверы и VPS"
+  }
+ },
+ "posts": {
+  "acck-los-angeles-review": {
+   "en": {
+    "alt": "Los Angeles skyline at night",
+    "summary": "No credit card, no PayPal — a Los Angeles server in the US you can buy by scanning with Alipay. From 19.99 yuan/month, the price of a milk tea to try it for a month; mine has run 135 days without a reboot, and auto-renewal has never dropped it.",
+    "title": "A US Server You Can Pay for with Alipay: ACCK Los Angeles from 19.99 yuan/month, 135 Days Without a Reboot"
+   },
+   "ja": {
+    "alt": "ロサンゼルスの夜景スカイライン",
+    "summary": "クレジットカードも PayPal も不要、Alipay のスキャンで買えるアメリカ・ロサンゼルスのサーバー。月19.99元から、ミルクティー1杯分でまず1か月試せます。私のサーバーは135日再起動なしで、自動更新で止まったこともありません。",
+    "title": "Alipay で払えるアメリカのサーバー：ACCK ロサンゼルス 月19.99元から、135日無再起動の実測"
+   },
+   "ko": {
+    "alt": "밤의 로스앤젤레스 스카이라인",
+    "summary": "신용카드도 PayPal도 없이 알리페이 스캔으로 살 수 있는 미국 로스앤젤레스 서버. 월 19.99위안부터, 밀크티 한 잔 값으로 한 달 써 볼 수 있습니다. 제 서버는 135일째 재부팅 없이 돌고 있고 자동 갱신으로 끊긴 적도 없습니다.",
+    "title": "알리페이로 결제되는 미국 서버: ACCK 로스앤젤레스 월 19.99위안부터, 135일 무재부팅 실사용"
+   },
+   "ru": {
+    "alt": "Ночной горизонт Лос-Анджелеса",
+    "summary": "Без кредитной карты и PayPal — сервер в американском Лос-Анджелесе, который покупается сканированием Alipay. От 19,99 юаня в месяц: цена одного молочного чая, чтобы попробовать месяц; мой работает 135 дней без перезагрузки, а автопродление ни разу не подводило.",
+    "title": "Американский сервер с оплатой через Alipay: ACCK Лос-Анджелес от 19,99 юаня в месяц, 135 дней без перезагрузки"
+   }
+  },
+  "cowrie-honeypot-guide": {
+   "en": {
+    "alt": "Illustration of a honeypot luring in scanning bots",
+    "summary": "Deploying the open-source SSH/Telnet honeypot Cowrie: one-command Docker setup, emulated shell and JSON logs, plus isolation and compliance notes before exposing it to the internet.",
+    "title": "Cowrie Honeypot Guide: Run an SSH Honeypot in Docker and See What Attackers Type"
+   },
+   "ja": {
+    "alt": "スキャンボットをおびき寄せるハニーポットのイラスト",
+    "summary": "オープンソースの SSH/Telnet ハニーポット Cowrie のデプロイガイド：Docker で一発起動、エミュレートされたシェルと JSON ログ、公開前の隔離とコンプライアンス上の注意点。",
+    "title": "Cowrie ハニーポット ガイド：Docker で SSH ハニーポットを立て、攻撃者が何を打つか観察する"
+   },
+   "ko": {
+    "alt": "스캐닝 봇을 유인하는 허니팟 일러스트",
+    "summary": "오픈소스 SSH/Telnet 허니팟 Cowrie 배포 가이드: Docker 한 번에 실행, 가상 셸과 JSON 로그, 외부 공개 전 격리와 규정 준수 주의사항.",
+    "title": "Cowrie 허니팟 가이드: Docker로 SSH 허니팟을 띄워 공격자가 뭘 입력하는지 보기"
+   },
+   "ru": {
+    "alt": "Иллюстрация ханипота, заманивающего сканирующих ботов",
+    "summary": "Развёртывание открытого SSH/Telnet-ханипота Cowrie: запуск в Docker одной командой, эмулированная оболочка и JSON-логи, а также изоляция и вопросы соответствия перед открытием наружу.",
+    "title": "Гайд по ханипоту Cowrie: SSH-ханипот в Docker — смотрим, что печатают атакующие"
+   }
+  },
+  "ddns-go-guide": {
+   "en": {
+    "alt": "Illustration of dynamic DNS: a house sitting on top of a router",
+    "summary": "A ddns-go dynamic DNS guide: supports Alibaba Cloud, Tencent Cloud, Cloudflare and many more providers, Docker host-mode deployment, web configuration, least-privilege keys and admin-page security.",
+    "title": "ddns-go Guide: Dynamic DNS with Docker, So Your Domain Follows Your Home IP"
+   },
+   "ja": {
+    "alt": "動的 DNS の概念イラスト：ルーターの上に座る家",
+    "summary": "ddns-go 動的 DNS ガイド：Alibaba Cloud／Tencent Cloud／Cloudflare など多数の事業者に対応、Docker host モードでのデプロイ、Web 設定、キーの最小権限と管理画面のセキュリティ。",
+    "title": "ddns-go ガイド：Docker で動的 DNS、自宅回線の IP が変わってもドメインが自動で追従"
+   },
+   "ko": {
+    "alt": "동적 DNS 개념 일러스트: 라우터 위에 앉은 집",
+    "summary": "ddns-go 동적 DNS 가이드: 알리바바 클라우드/텐센트 클라우드/Cloudflare 등 수많은 업체 지원, Docker host 모드 배포, 웹 설정, 키 최소 권한과 관리 페이지 보안.",
+    "title": "ddns-go 가이드: Docker 동적 DNS로 집 인터넷 IP가 바뀌어도 도메인이 자동으로 따라갑니다"
+   },
+   "ru": {
+    "alt": "Иллюстрация концепции динамического DNS: домик сидит на роутере",
+    "summary": "Гайд по динамическому DNS на ddns-go: поддержка Alibaba Cloud, Tencent Cloud, Cloudflare и множества других провайдеров, развёртывание в Docker в режиме host, настройка через веб, ключи с минимальными правами и безопасность админки.",
+    "title": "Гайд по ddns-go: динамический DNS в Docker — домен сам следует за IP домашнего интернета"
+   }
+  },
+  "free-vps-2026": {
+   "en": {
+    "alt": "Illustration of a VPS console: server status, CPU and memory usage",
+    "summary": "I opened the official sites of ASCS, NeoHeberg, Simafri and Vyce one by one: who's out of stock, who needs manual review, whose site is down, and the pure-IPv6 trap.",
+    "title": "Truly Free VPS in 2026: Which Providers You Can Actually Use Without a Card"
+   },
+   "ja": {
+    "alt": "VPS コンソールの図：サーバー状態、CPU とメモリ使用率",
+    "summary": "ASCS、NeoHeberg、Simafri、Vyce の公式サイトを一つずつ開いて確認しました。在庫切れはどこか、審査が必要なのはどこか、サイト自体が落ちているのはどこか、そして純 IPv6 の罠について。",
+    "title": "2026年の本当に無料な VPS まとめ：カード登録なしで使えるのはどこか"
+   },
+   "ko": {
+    "alt": "VPS 콘솔 그림: 서버 상태, CPU와 메모리 사용량",
+    "summary": "ASCS, NeoHeberg, Simafri, Vyce의 공식 사이트를 하나씩 열어 봤습니다. 어디가 품절이고, 어디가 심사가 필요하고, 어디는 사이트 자체가 죽어 있는지, 그리고 순수 IPv6의 함정까지.",
+    "title": "2026년 진짜 무료 VPS 총정리: 카드 등록 없이 쓸 수 있는 곳은 어디인가"
+   },
+   "ru": {
+    "alt": "Схема консоли VPS: статус сервера, загрузка CPU и памяти",
+    "summary": "По одному открыл официальные сайты ASCS, NeoHeberg, Simafri и Vyce: у кого нет в наличии, у кого нужна ручная проверка, у кого сайт вообще лежит, и ловушка чистого IPv6.",
+    "title": "По-настоящему бесплатные VPS в 2026 году: где реально можно обойтись без карты"
+   }
+  },
+  "tailscale-guide": {
+   "en": {
+    "alt": "Switches, patch panels and network cables in a home rack",
+    "summary": "SSH over the private network only, subnet routing, exit nodes, and a few pitfalls I stepped into. Away from home, it feels like sitting at home.",
+    "title": "Tailscale Networking: Tie Your Home and Cloud Servers into One Private Network"
+   },
+   "ja": {
+    "alt": "自宅ラック内のスイッチ、パッチパネル、ネットワークケーブル",
+    "summary": "SSH はプライベートネットワーク経由のみ、サブネットルーティング、出口ノード、そして私が踏んだいくつかの地雷。外出先でも自宅にいるのと同じ感覚です。",
+    "title": "Tailscale ネットワーク：自宅とクラウドサーバーを一つのプライベートネットワークに"
+   },
+   "ko": {
+    "alt": "집 랙 안의 스위치, 패치 패널과 네트워크 케이블",
+    "summary": "SSH는 내부망으로만, 서브넷 라우팅, 출구 노드, 그리고 제가 밟은 몇 가지 지뢰. 밖에 나가 있어도 집에 앉아 있는 것 같습니다.",
+    "title": "Tailscale 네트워킹: 집과 클라우드 서버를 하나의 내부망으로 연결하기"
+   },
+   "ru": {
+    "alt": "Коммутаторы, патч-панели и сетевые кабели в домашней стойке",
+    "summary": "SSH только по частной сети, маршрутизация подсетей, выходные узлы и несколько граблей, на которые я наступил. Вне дома — как дома.",
+    "title": "Сеть на Tailscale: объединяем дом и облачные серверы в одну частную сеть"
+   }
+  },
+  "uptime-kuma-guide": {
+   "en": {
+    "alt": "A screen showing a monitoring dashboard in a server room",
+    "summary": "Deploying the open-source self-hosted monitor Uptime Kuma: one-command Docker Compose setup, HTTP/TCP/Ping/Push monitors, 90+ notification channels, status pages, and how not to expose the dashboard to the public internet.",
+    "title": "Uptime Kuma Guide: Self-Hosted Service Monitoring in Docker That Alerts You the Moment Something Breaks"
+   },
+   "ja": {
+    "alt": "サーバールームで監視ダッシュボードを表示する画面",
+    "summary": "オープンソースのセルフホスト監視 Uptime Kuma のデプロイガイド：Docker Compose で一発起動、HTTP/TCP/Ping/Push 監視、90以上の通知チャネル、ステータスページ、そしてダッシュボードを公開インターネットに晒さない安全な運用。",
+    "title": "Uptime Kuma ガイド：Docker でセルフホスト監視、落ちたら即座に通知"
+   },
+   "ko": {
+    "alt": "서버실에 모니터링 대시보드를 보여주는 화면",
+    "summary": "오픈소스 셀프 호스팅 모니터링 Uptime Kuma 배포 가이드: Docker Compose 한 번에 실행, HTTP/TCP/Ping/Push 모니터링, 90개 이상의 알림 채널, 상태 페이지, 그리고 대시보드를 공개망에 노출하지 않는 보안 방법.",
+    "title": "Uptime Kuma 가이드: Docker 셀프 호스팅 서비스 모니터링, 죽으면 바로 알려줍니다"
+   },
+   "ru": {
+    "alt": "Экран с панелью мониторинга в серверной",
+    "summary": "Развёртывание открытого self-hosted мониторинга Uptime Kuma: запуск одной командой через Docker Compose, проверки HTTP/TCP/Ping/Push, более 90 каналов уведомлений, статус-страницы и как не выставлять панель в публичный интернет.",
+    "title": "Гайд по Uptime Kuma: свой мониторинг сервисов в Docker, который сразу сообщит о падении"
+   }
+  },
+  "vaultwarden-guide": {
+   "en": {
+    "alt": "Illustration of a digital vault and a padlock",
+    "summary": "Self-hosting a password manager with Vaultwarden: a single container compatible with the official Bitwarden clients, HTTPS reverse proxy, closing open registration, hashing the ADMIN_TOKEN, backup and restore — all in one post.",
+    "title": "Vaultwarden Guide: Self-Host a Bitwarden Password Manager in Docker"
+   },
+   "ja": {
+    "alt": "デジタル金庫と南京錠のイラスト",
+    "summary": "Vaultwarden でパスワードマネージャーをセルフホスト：単一コンテナで Bitwarden 公式クライアント互換、HTTPS リバースプロキシ、オープン登録の無効化、ADMIN_TOKEN のハッシュ化、バックアップとリストアまで一記事で解説。",
+    "title": "Vaultwarden ガイド：Docker で Bitwarden パスワードマネージャーをセルフホスト"
+   },
+   "ko": {
+    "alt": "디지털 금고와 자물쇠 일러스트",
+    "summary": "Vaultwarden으로 비밀번호 관리자 셀프 호스팅: 단일 컨테이너로 Bitwarden 공식 클라이언트와 호환, HTTPS 리버스 프록시, 공개 가입 차단, ADMIN_TOKEN 해시, 백업과 복구까지 한 글에 정리.",
+    "title": "Vaultwarden 가이드: Docker로 Bitwarden 비밀번호 관리자 셀프 호스팅하기"
+   },
+   "ru": {
+    "alt": "Иллюстрация цифрового сейфа и навесного замка",
+    "summary": "Свой менеджер паролей на Vaultwarden: один контейнер, совместимый с официальными клиентами Bitwarden, обратный прокси с HTTPS, закрытие открытой регистрации, хэширование ADMIN_TOKEN, бэкап и восстановление — всё в одной статье.",
+    "title": "Гайд по Vaultwarden: свой менеджер паролей Bitwarden в Docker"
+   }
+  }
+ },
+ "tags": {
+  "cowrie": {
+   "en": "Cowrie",
+   "ja": "Cowrie",
+   "ko": "Cowrie",
+   "ru": "Cowrie"
+  },
+  "ddns-go": {
+   "en": "ddns-go",
+   "ja": "ddns-go",
+   "ko": "ddns-go",
+   "ru": "ddns-go"
+  },
+  "dns": {
+   "en": "DNS",
+   "ja": "DNS",
+   "ko": "DNS",
+   "ru": "DNS"
+  },
+  "docker": {
+   "en": "Docker",
+   "ja": "Docker",
+   "ko": "Docker",
+   "ru": "Docker"
+  },
+  "free-vps": {
+   "en": "Free VPS",
+   "ja": "無料VPS",
+   "ko": "무료 VPS",
+   "ru": "Бесплатные VPS"
+  },
+  "los-angeles": {
+   "en": "Los Angeles",
+   "ja": "ロサンゼルス",
+   "ko": "로스앤젤레스",
+   "ru": "Лос-Анджелес"
+  },
+  "monitoring": {
+   "en": "Monitoring",
+   "ja": "監視",
+   "ko": "모니터링",
+   "ru": "Мониторинг"
+  },
+  "password-manager": {
+   "en": "Password Management",
+   "ja": "パスワード管理",
+   "ko": "비밀번호 관리",
+   "ru": "Управление паролями"
+  },
+  "security": {
+   "en": "Security",
+   "ja": "セキュリティ",
+   "ko": "보안",
+   "ru": "Безопасность"
+  },
+  "self-hosted": {
+   "en": "Self-Hosting",
+   "ja": "セルフホスティング",
+   "ko": "셀프 호스팅",
+   "ru": "Свой хостинг"
+  },
+  "tailscale": {
+   "en": "Tailscale",
+   "ja": "Tailscale",
+   "ko": "Tailscale",
+   "ru": "Tailscale"
+  },
+  "uptime-kuma": {
+   "en": "Uptime Kuma",
+   "ja": "Uptime Kuma",
+   "ko": "Uptime Kuma",
+   "ru": "Uptime Kuma"
+  },
+  "vaultwarden": {
+   "en": "Vaultwarden",
+   "ja": "Vaultwarden",
+   "ko": "Vaultwarden",
+   "ru": "Vaultwarden"
+  },
+  "vps-review": {
+   "en": "VPS Review",
+   "ja": "VPS レビュー",
+   "ko": "VPS 실사용 리뷰",
+   "ru": "Обзор VPS"
+  }
+ }
+}

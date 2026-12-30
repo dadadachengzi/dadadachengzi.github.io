@@ -1,0 +1,95 @@
+
+<article class="card">
+<span class="cat-chip">自建服务</span>
+<h1>Vaultwarden 教程：Docker 自建 Bitwarden 密码管理器</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">自建服务</span><a class="tag" href="/tags/vaultwarden/">Vaultwarden</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/password-manager/">密码管理</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/vaultwarden-cover.jpg" alt="数字保险库与挂锁插图"></figure>
+
+<p>所有网站用同一个密码，是我见过最普遍也最危险的习惯。一旦某个小网站拖库，你的邮箱、支付、社交账号全得跟着遭殃。密码管理器的意义就是：每个网站一个随机长密码，你只需要记住一个主密码。</p>
+<p>Bitwarden 是开源密码管理器里的热门选择，官方也提供自建服务端，但官方服务端组件多、吃资源，个人用有点大炮打蚊子。Vaultwarden 就是为此而生的：社区用 Rust 重写的 Bitwarden 兼容服务端（以前叫 bitwarden_rs），单容器、轻量，官方的浏览器扩展、手机 App、桌面客户端都能直接连。截至 2026 年 12 月底，GitHub 上约 7.3 万 star，AGPL-3.0 协议。先声明一句官方也强调的：它和 Bitwarden 公司没有关联，出了问题去项目社区反馈，别找 Bitwarden 官方客服。</p>
+
+<h2>功能够不够用</h2>
+<p>按官方 README，个人密码库、附件、Bitwarden Send（安全分享文本/文件）、组织与共享文件夹、双因素认证（验证器 App、邮件、FIDO2 WebAuthn、YubiKey、Duo）、紧急访问、个人 API Key 这些都有，网页版保险库直接打包在容器镜像里。定位是个人、家庭和小组织；大企业的 SSO、目录同步这类功能不是它的优先级，这点 wiki 里写得很坦白。</p>
+<p>资源方面，Rust 单二进制加 SQLite 默认数据库，官方的说法是适合"不想跑官方那套吃资源的服务"的自建场景。放在一台 1 核 1G 的小 VPS 上跟其他轻量服务共存，一般没什么问题。</p>
+<p>下面几张图是我为写这篇临时部署的演示实例截图，账号和条目都是假数据，拍完就删了。</p>
+<figure><img src="/assets/img/vaultwarden-login.jpg" alt="Vaultwarden 网页版保险库登录页截图" loading="lazy"><figcaption>部署后打开的网页版保险库登录页</figcaption></figure>
+
+
+<h2>动手之前，先准备域名和 HTTPS</h2>
+<blockquote><strong>这是最容易踩的坑，先说在前面：网页版保险库必须走 HTTPS。</strong>官方 README 明确写了，Web Vault 依赖浏览器的 Web Crypto API 做加解密，而浏览器只在安全上下文（HTTPS 或 localhost）下才开放这个 API。用 http://IP:端口 打开，页面能加载，但注册/登录就是用不了，没有开关能绕过。</blockquote>
+<p>所以你需要：一个域名（或子域名，比如 vault.example.com，解析到服务器）、一台装了 Docker 的机器、一个反向代理负责 HTTPS。Caddy 最省事，自动申请续期证书；Nginx 也行，证书自己用 certbot 之类的管。</p>
+
+<h2>Docker Compose 部署</h2>
+<p>官方 README 给的 Compose 模板是这样，我在此基础上加了注册开关：</p>
+<pre><code>services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://vault.example.com"
+      SIGNUPS_ALLOWED: "true"
+    volumes:
+      - ./vw-data/:/data/
+    ports:
+      - 127.0.0.1:8000:80</code></pre>
+<pre><code>mkdir -p ~/vaultwarden &amp;&amp; cd ~/vaultwarden
+# 把上面的内容存成 compose.yaml，DOMAIN 改成你自己的域名
+docker compose up -d</code></pre>
+<p>几个关键点：</p>
+<ul>
+<li><code>DOMAIN</code> 填你最终访问的完整 HTTPS 地址，别填 IP。它会影响邀请链接、附件地址和 WebAuthn，填错了后面各种小毛病。</li>
+<li>端口只绑 <code>127.0.0.1:8000</code>，不直接暴露公网，前面用反代套 HTTPS。Caddy 的话一行就够：</li>
+</ul>
+<pre><code># Caddyfile
+vault.example.com {
+    reverse_proxy 127.0.0.1:8000
+}</code></pre>
+<ul>
+<li>数据都在 <code>./vw-data/</code> 里（SQLite 数据库、附件等），这个目录就是你的全部家当，备份一节细说。</li>
+</ul>
+
+<h2>注册完立刻关掉开放注册</h2>
+<p><code>SIGNUPS_ALLOWED: "true"</code> 是为了让你能创建第一个账号。打开 https://vault.example.com 注册好自己的账号之后，<strong>马上改成 "false" 并重启容器</strong>：</p>
+<pre><code>docker compose up -d</code></pre>
+<p>不关的后果很直接：任何人摸到你的域名都能在你的服务器上注册账号。自己用、给家人用，都不需要开放注册；以后要加人，临时打开、注册完再关，或者用邀请功能。</p>
+<p>主密码是整个保险库的钥匙：设一个长而好记的短语，别跟其他任何密码重复。忘了主密码基本等于保险库作废，所以建议把主密码写下来放在物理上安全的地方，或者提前设置好紧急访问联系人。账号注册完，顺手把双因素认证打开。</p>
+<figure><img src="/assets/img/vaultwarden-vault.jpg" alt="Vaultwarden 密码库列表截图，含一条示例登录" loading="lazy"><figcaption>网页版密码库：左侧按类型筛选，右侧是条目列表</figcaption></figure>
+
+
+<h2>管理后台 ADMIN_TOKEN</h2>
+<p>Vaultwarden 有个 /admin 管理页，能看用户、发邀请、改配置。它靠环境变量 <code>ADMIN_TOKEN</code> 开启：不设这个变量，管理页就是禁用状态——用不上就别开，少一个入口少一分风险。</p>
+<p>要用的话，官方推荐把 token 以 Argon2 哈希形式存放，而不是明文写在配置里。生成哈希用它自带的命令：</p>
+<pre><code>docker run --rm -it vaultwarden/server /vaultwarden hash</code></pre>
+<p>按提示输入你定的管理密码，输出一串 <code>$argon2id$...</code> 开头的哈希，填到环境变量里：</p>
+<pre><code>    environment:
+      DOMAIN: "https://vault.example.com"
+      SIGNUPS_ALLOWED: "false"
+      ADMIN_TOKEN: "$$argon2id$$v=19$$m=65540,t=3,p=4$$......"</code></pre>
+<p>注意哈希里的每个 <code>$</code> 在 Compose 文件里要写成 <code>$$</code> 转义，不然会被当成变量插值。嫌麻烦就把哈希放进同目录的 .env 文件里引用，.env 记得 <code>chmod 600</code>，别提交到任何代码仓库。</p>
+
+<h2>客户端怎么连</h2>
+<p>浏览器扩展、手机 App、桌面端都用 Bitwarden 官方客户端。登录界面选择自托管（self-hosted）选项，把服务器地址填成你的域名 https://vault.example.com，再用刚注册的账号登录即可。之后自动填充、密码生成、跨设备同步都跟用官方云服务一样，数据存在你自己的服务器上。</p>
+<figure><img src="/assets/img/vaultwarden-item.jpg" alt="Vaultwarden 查看登录条目截图，密码以圆点隐藏" loading="lazy"><figcaption>查看一条登录条目：用户名、密码和网站地址</figcaption></figure>
+
+
+<h2>备份：这步偷懒，前功尽弃</h2>
+<p>官方在 README 里把话说得很重：项目不为数据丢失负责，强烈建议定期备份文件和数据库。密码库这种东西，丢了就是全丢。</p>
+<ul>
+<li><strong>整目录备份</strong>：定期把 <code>vw-data</code> 打包拷到另一台机器/对象存储，至少保留一份异地副本。SQLite 数据库在容器运行中直接拷文件可能拷到不一致的状态，稳妥点就短暂停容器再打包，或者用 sqlite3 的 .backup 命令做一致性备份。</li>
+<li><strong>导出兜底</strong>：偶尔从网页版保险库导出一份加密的 JSON 备份，放在安全的地方。服务器真出事了，靠这份导出也能在新实例或官方云上恢复。</li>
+<li><strong>验证恢复</strong>：备份完抽空在本地起一个临时容器，把备份目录挂上去确认能登录。没验证过的备份，等于没备份。</li>
+</ul>
+<p>升级也一样，先备份再 <code>docker compose pull &amp;&amp; docker compose up -d</code>。</p>
+
+<h2>常见问题</h2>
+<p><strong>打开页面能看，注册/登录没反应？</strong>九成是没走 HTTPS。检查域名解析、反代和证书，确认地址栏是 https://你的域名，而不是 IP 加端口。</p>
+<p><strong>和官方 Bitwarden 云服务比，选哪个？</strong>不想维护服务器、怕自己备份不到位的，用官方云服务省心；想让密码数据完全在自己手里、愿意花十分钟维护的，自建 Vaultwarden。两者客户端是同一套，迁移成本不高。</p>
+<p><strong>能放家里小主机吗？</strong>能，但 HTTPS 的要求不变：需要域名加证书（DNS 验证申请也行），或者只通过 Tailscale 这类内网访问并配好证书。图省事还是放云服务器上，域名解析过去、反代一开就完事。</p>
+<p><strong>安全上还要做什么？</strong>关开放注册、开双因素认证、主密码够长、ADMIN_TOKEN 用哈希或干脆不开、服务器 SSH 只走密钥、系统和镜像定期更新。做到这些，个人场景已经很扎实了。</p>
+
+<h2>小结</h2>
+<p>Vaultwarden 是那种"装一次、用很多年"的自建服务：单容器、吃资源少、客户端现成。真正的门槛只有两个——HTTPS 和备份习惯。把这两件事做对，你的全部密码就从"到处复用"变成"一个主密码管所有"，而且数据在自己手里。</p>
+</div>
+</article>

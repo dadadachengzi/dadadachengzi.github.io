@@ -7,8 +7,8 @@
 
 <p>The scariest thing about a service going down isn't the downtime itself — it's being down for half a day with nobody knowing. Your site won't load, a certificate expires, a container exits in the middle of the night, and by the time a user comes to ask you about it, it's already too late. That's exactly what Uptime Kuma is for: self-host a monitoring dashboard that periodically pokes your sites and services, and the moment a poke fails, sends a notification straight to your phone.</p>
 <p>It's an open-source project (MIT license) with roughly 96,000 stars on GitHub as of late December 2026, and in self-hosting circles it's practically standard equipment that everyone has. Its official pitch is blunt: a nice self-hosted monitoring tool, similar to UptimeRobot, but with the data and control in your own hands and none of the free-tier limits on how many monitors you can have.</p>
-<p>The screenshots below are from a demo instance I deployed temporarily for this post, monitoring this site, GitHub, and the ACCK console. I deleted it after taking them; it's not a long-running dashboard.</p>
-<figure><img src="/assets/img/kuma-dashboard.jpg" alt="Screenshot of the Uptime Kuma dashboard, all three monitors healthy" loading="lazy"><figcaption>The temporarily deployed Uptime Kuma dashboard: a quick look at three HTTP monitors</figcaption></figure>
+<p>The screenshots below are from my own real instance, running on a NeoHeberg free VPS in Paris (0.25 vCPU, 512 MB RAM, 5 GB disk, IPv6-only). It monitors this blog, the ACCK console, and the NeoHeberg panel — there's a section further down on how that setup actually behaves.</p>
+<figure><img src="/assets/img/kuma-dashboard.jpg" alt="Screenshot of my real Uptime Kuma dashboard, all three monitors healthy" loading="lazy"><figcaption>My real Uptime Kuma dashboard on the Paris free VPS: this blog, the ACCK console, and the NeoHeberg panel</figcaption></figure>
 
 
 <h2>What it can monitor</h2>
@@ -23,7 +23,6 @@
 </ul>
 <p>The shortest check interval is 20 seconds. HTTPS monitors show certificate information and can warn you ahead of certificate expiry — the low-grade accident of a site going down because its certificate expired is entirely avoidable if you get a notification a few days in advance.</p>
 <p>The official docs say notification channels number over 90: Telegram, Discord, Slack, Gotify, Pushover, and email (SMTP) are all listed, and the ones commonly used in China, like WeCom, DingTalk, and Feishu, are in the community-supported list too. The dashboard itself supports multiple languages and two-factor authentication (2FA), and you can generate multiple public status pages and bind them to your own domain — for example, hanging a status subdomain off your service so anyone can see its current state.</p>
-<figure><img src="/assets/img/kuma-status.jpg" alt="Screenshot of a Uptime Kuma public status page showing all services operational" loading="lazy"><figcaption>The generated public status page: all services operational</figcaption></figure>
 
 
 <h2>Deploying with Docker Compose</h2>
@@ -47,7 +46,7 @@ docker compose up -d</code></pre>
 <li>Resource usage is very light. A single container runs without pressure on a small 1-core, 1 GB VPS and coexists fine with other small services.</li>
 </ul>
 
-<figure><img src="/assets/img/kuma-monitor.jpg" alt="Screenshot of a single Uptime Kuma monitor's details, including response time and certificate validity" loading="lazy"><figcaption>Details for a single monitor: response time, uptime, and certificate validity at a glance</figcaption></figure>
+<figure><img src="/assets/img/kuma-monitor.jpg" alt="Screenshot of a single monitor's details on my real Uptime Kuma instance, including response time and certificate validity" loading="lazy"><figcaption>Details for a single monitor on my real instance: response time, uptime, and certificate validity at a glance</figcaption></figure>
 
 <h2>Don't expose port 3001 naked to the internet</h2>
 <p>Written as above, port 3001 is open on all network interfaces. That's fine for a quick trial, but for long-term use, pick one of these two options:</p>
@@ -63,7 +62,7 @@ status.example.com {
 
 <h2>Which machine to put the monitoring on matters</h2>
 <p>If the monitoring and the monitored service live on the same machine, when the machine goes down the monitoring goes down with it and no notification gets out — as good as not installing it. The reliable approach is to <strong>put the monitoring on its own cheap little machine</strong>, separate from your main services: if the main one dies, it can raise the alarm; if it dies itself… well, accept it, it's only the monitoring. If you have an always-on mini PC at home, you can also monitor your cloud from home, or the other way around.</p>
-<p>If you don't have a spare machine on hand, buying a cheap little box just to run monitoring and a status page is worth it too. The server I use myself is covered in <a href="/posts/acck-los-angeles-review/">this post</a>; at around twenty yuan a month, running Uptime Kuma is more than covered. A free machine can run it as well, but free machines can vanish without warning, and using one as your "alarm bell" is itself not very reliable.</p>
+<p>If you don't have a spare machine on hand, buying a cheap little box just to run monitoring and a status page is worth it too. The server I use myself is covered in <a href="/posts/acck-los-angeles-review/">this post</a>; at around twenty yuan a month, running Uptime Kuma is more than covered. A free machine can run it as well — mine does, on a free Paris VPS, as described below — but free machines can vanish, be reclaimed, or fail to renew without warning, so using one as your "alarm bell" carries real risk: if it disappears silently, you lose your monitoring exactly when you might need it. Treat it as a bonus watcher rather than your only line of defence, unless you consciously accept that risk.</p>
 
 <h2>Configuring notifications so nothing slips through</h2>
 <ul>
@@ -72,6 +71,16 @@ status.example.com {
 <li>After configuring, click test-send once and confirm your phone actually receives it before moving on to other things</li>
 <li>Don't crank the interval straight to the densest 20 seconds. For personal services 60 seconds is plenty; too dense means more false alarms and more logs. Give retries 2–3 attempts as well, so a network hiccup doesn't wake you in the middle of the night</li>
 </ul>
+
+<h2>Real-world test: running it on a free 512MB VPS</h2>
+<p>The instance in the screenshots runs on a NeoHeberg free VPS in Paris: 0.25 vCPU, 512 MB RAM, 5 GB disk, and IPv6-only networking. That's about as small as a server gets, and Uptime Kuma fits — with a few caveats worth knowing before you copy the setup.</p>
+<ul>
+<li><strong>Use the slim image.</strong> I run <code>louislam/uptime-kuma:2-slim</code>, which takes 549 MB on disk. The full image is 619 MB compressed, which is simply too big once unpacked on a 5 GB disk alongside everything else. Even the slim image pull and extraction were slow on 0.25 vCPU — budget patience for the first <code>docker compose up</code>, and for upgrades.</li>
+<li><strong>Steady-state usage is tiny.</strong> The container measured around 122 MiB of memory in use, with CPU near idle between checks. Swap isn't permitted inside the container on this host, so that headroom matters: 512 MB total is enough for Kuma plus a lean system, but there's not much room for extra services beside it.</li>
+<li><strong>Skip the first-run database picker.</strong> Version 2 asks you to choose a database on first run; setting the environment variable <code>UPTIME_KUMA_DB_TYPE=sqlite</code> skips that step and goes straight to the embedded SQLite database, which is all a setup this size needs.</li>
+</ul>
+<p>The one real gotcha was networking. On an IPv6-only host, Docker's default bridge network has no IPv6 egress, so every monitor failed even though the dashboard itself loaded fine — the container simply couldn't reach anything. The fix was to run the container in host network mode, bind it to <code>127.0.0.1:3001</code> so it only listens on loopback, and put Tailscale Serve in front of it for tailnet-only HTTPS access. The admin dashboard is therefore not exposed to the public internet at all; I reach it over my own tailnet, which is exactly the "private network only" option described above.</p>
+<p>It currently watches three things — this blog, the ACCK console, and the NeoHeberg panel — on a 60-second interval. Initial average response times from Paris were roughly 0.8s for the blog, 0.9s for the ACCK console, and 0.23s for the NeoHeberg panel. Nothing about those numbers is a benchmark; they just show that a quarter of a CPU core in Paris can keep an eye on services elsewhere without breaking a sweat. The honest caveat is the one from earlier: it's a free machine, so it could be reclaimed or fail to renew, and if it vanishes the alarm bell vanishes with it.</p>
 
 <h2>Common questions</h2>
 <p><strong>How does it relate to Prometheus and Zabbix?</strong> They're not the same kind of thing. Those are metrics monitoring, watching CPU, memory, and disk curves; Uptime Kuma is availability monitoring, answering only "is the service alive, and how fast does it respond". For individuals and small teams, getting availability monitoring right first gives the biggest payoff.</p>

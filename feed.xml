@@ -25,7 +25,7 @@
     <title>Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你</title>
     <link>https://blog.cylater.cn/posts/uptime-kuma-guide/</link>
     <guid isPermaLink="true">https://blog.cylater.cn/posts/uptime-kuma-guide/</guid>
-    <description>开源自建监控 Uptime Kuma 部署教程：Docker Compose 一键起、HTTP/TCP/Ping/Push 监控、90 多种通知渠道、状态页，以及别把面板裸奔到公网的安全做法。</description>
+    <description>开源自建监控 Uptime Kuma 部署教程 + 真实实测：跑在 512MB 免费 VPS 上只占 122MiB 内存，Docker 部署、纯 IPv6 网络坑、Tailscale 内网访问与通知渠道全记录。</description>
     <category>自建服务</category>
     <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
   </item>

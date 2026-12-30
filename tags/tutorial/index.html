@@ -13,8 +13,9 @@
 <meta property="og:url" content="https://blog.cylater.cn/tags/tutorial/">
 <meta property="og:site_name" content="CYLater">
 <meta name="twitter:card" content="summary_large_image">
-<style>:root{--bg:#f3f6fa;--bg-soft:#edf2f7;--surface:#fff;--surface-2:#f8fafc;--border:#e4eaf1;--border-strong:#d3dde8;--text:#101a2c;--text-2:#47586c;--text-3:#8fa1b5;--accent:#0d9bd8;--accent-strong:#0277b6;--accent-soft:#e1f3fc;--code-bg:#1d2a3d;--shadow-sm:0 1px 2px rgba(15,35,60,.05),0 2px 8px rgba(15,35,60,.04);--shadow:0 10px 30px rgba(15,35,60,.10);--radius:14px}
-html[data-theme=dark]{--bg:#0a1220;--bg-soft:#0f1a2c;--surface:#111e33;--surface-2:#16263e;--border:#1e3049;--border-strong:#2a405e;--text:#e8eff8;--text-2:#a9bace;--text-3:#6e8299;--accent:#3cbdf5;--accent-strong:#82d4fb;--accent-soft:rgba(60,189,245,.14);--code-bg:#0c1728;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow:0 12px 34px rgba(0,0,0,.45)}
+<style>/* 羊年红金皮肤 (Year of the Goat 2027): deep red + gold, warm cream / charcoal-red */
+:root{--bg:#faf3e7;--bg-soft:#f4e8d3;--surface:#fffdf8;--surface-2:#fbf1de;--border:#ecd9b8;--border-strong:#ddc08a;--text:#2b1410;--text-2:#6b4a3a;--text-3:#a07a5f;--accent:#b91c1c;--accent-strong:#991b1b;--accent-soft:#fbe9e2;--gold:#c9a227;--gold-strong:#a8841a;--gold-soft:#f7ead0;--code-bg:#2a1210;--shadow-sm:0 1px 2px rgba(120,40,20,.06),0 2px 8px rgba(120,40,20,.05);--shadow:0 10px 30px rgba(140,30,20,.14);--radius:14px}
+html[data-theme=dark]{--bg:#1a0f0e;--bg-soft:#241514;--surface:#261716;--surface-2:#2f1c1a;--border:#4a2a24;--border-strong:#6b3d2c;--text:#f5e9dc;--text-2:#d3bda6;--text-3:#a5836d;--accent:#e0524d;--accent-strong:#f0857d;--accent-soft:rgba(224,82,77,.16);--gold:#d4af37;--gold-strong:#e8c766;--gold-soft:rgba(212,175,55,.14);--code-bg:#140a09;--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow:0 12px 34px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
@@ -25,7 +26,7 @@ img{max-width:100%}
 header.site{position:sticky;top:0;z-index:100;height:64px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--border)}
 header.site .container{display:flex;align-items:center;gap:28px;height:64px}
 .brand{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
-.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--accent),#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;box-shadow:0 4px 12px rgba(13,155,216,.35)}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#c62828,#8f1414);color:#f7d774;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;box-shadow:0 4px 12px rgba(185,28,28,.35);border:1px solid var(--gold)}
 .brand:hover{color:var(--accent)}
 nav{display:flex;align-items:center;gap:2px;flex:1}
 nav a{color:var(--text-2);font-size:14px;font-weight:500;padding:7px 13px;border-radius:9px}
@@ -46,7 +47,7 @@ main{padding:30px 0 60px}
 .post-card .cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s}
 .post-card .cover img[src*="free-vps-cover2"]{object-position:center 8%}
 .post-card:hover .cover img{transform:scale(1.04)}
-.cover .cat-badge{position:absolute;top:10px;left:10px;background:rgba(2,10,24,.58);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
+.cover .cat-badge{position:absolute;top:10px;left:10px;background:rgba(120,18,18,.72);border:1px solid rgba(212,175,55,.65);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
 .post-card .body{display:flex;flex-direction:column;min-width:0}
 .meta{color:var(--text-3);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .meta .cat{color:var(--accent-strong);font-weight:600}
@@ -60,7 +61,7 @@ main{padding:30px 0 60px}
 .sidebar{display:flex;flex-direction:column;gap:18px;position:sticky;top:88px}
 .widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px}
 .widget h3{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}
-.widget h3::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--accent)}
+.widget h3::before{content:"";width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,var(--gold),var(--accent))}
 .widget p{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.75}
 .cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .cat-list a{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:8px;color:var(--text-2);font-size:13.5px}
@@ -88,7 +89,7 @@ figcaption{color:var(--text-3);font-size:13px;text-align:center;margin-top:9px}
 .cover-hero img{aspect-ratio:21/9;object-fit:cover;object-position:center}
 .cover-hero img[src*="free-vps-cover2"]{object-position:center 8%}
 code{background:var(--bg-soft);padding:2px 6px;border-radius:5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-pre{background:var(--code-bg);color:#e6eef8;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.65;font-size:13.5px}
+pre{background:var(--code-bg);color:#f3e3cf;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.65;font-size:13.5px}
 pre code{background:none;padding:0;color:inherit}
 table{border-collapse:collapse;width:100%;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
 th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;white-space:nowrap}
@@ -122,7 +123,7 @@ table{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 article h1,.article-body h2,.article-body h3{overflow-wrap:break-word}
 .post-card .foot{flex-wrap:wrap;gap:8px}
 footer.site{overflow-wrap:anywhere}
-footer.site{border-top:1px solid var(--border);background:var(--surface);padding:22px 0;color:var(--text-2);font-size:13px;text-align:center;line-height:1.9}
+footer.site{border-top:2px solid var(--gold);background:var(--surface);padding:22px 0;color:var(--text-2);font-size:13px;text-align:center;line-height:1.9}
 footer.site .sep{margin:0 8px;opacity:.55}
 
 .rank-meta{color:var(--text-2);font-size:13.5px;margin:0 0 18px}
@@ -130,7 +131,7 @@ footer.site .sep{margin:0 8px;opacity:.55}
 .rank-list{display:flex;flex-direction:column;gap:10px;margin:0 0 34px}
 .rank-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px 16px}
 .rank-num{font-size:20px;font-weight:800;color:var(--text-3);text-align:center;line-height:1.3}
-.rank-row.top3 .rank-num{color:var(--accent)}
+.rank-row.top3 .rank-num{color:var(--gold-strong)}
 .rank-main{min-width:0}
 .rank-name{font-size:15.5px;font-weight:700;overflow-wrap:anywhere}
 .rank-name a{color:var(--accent-strong)}
@@ -204,22 +205,37 @@ nav a{white-space:nowrap}
 .carousel-slide{position:relative;flex:0 0 100%;height:100%;display:block;overflow:hidden;color:#fff}
 .carousel-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .carousel-slide img[src*="free-vps-cover2"]{object-position:center 8%}
-.carousel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,10,24,.18) 0%,transparent 35%,rgba(2,10,24,.55) 68%,rgba(2,10,24,.88) 100%)}
-.carousel .cat-badge{position:absolute;top:12px;left:12px;z-index:3;background:rgba(2,10,24,.58);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
-.carousel .pin-badge{position:absolute;top:12px;right:12px;z-index:3;background:var(--accent-strong);color:#fff;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700;box-shadow:0 4px 14px rgba(13,155,216,.4)}
+.carousel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,8,8,.16) 0%,transparent 35%,rgba(60,8,8,.55) 68%,rgba(43,6,6,.9) 100%)}
+.carousel .cat-badge{position:absolute;top:12px;left:12px;z-index:3;background:rgba(120,18,18,.72);border:1px solid rgba(212,175,55,.65);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
+.carousel .pin-badge{position:absolute;top:12px;right:12px;z-index:3;background:linear-gradient(135deg,#e8c766,#c9a227);color:#7a1010;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700;box-shadow:0 4px 14px rgba(201,162,39,.45)}
 .carousel-caption{position:absolute;left:20px;right:20px;bottom:34px;z-index:3;color:#fff}
 .carousel-caption h2{margin:0 0 5px;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .carousel-caption p{margin:0;font-size:13px;line-height:1.6;color:rgba(255,255,255,.86);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .carousel-caption .cmeta{margin-top:7px;font-size:11.5px;color:rgba(255,255,255,.72)}
-.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(2,10,24,.42);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);opacity:0;transition:opacity .2s,background .2s}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(60,8,8,.45);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);opacity:0;transition:opacity .2s,background .2s}
 .carousel:hover .carousel-arrow,.carousel:focus-within .carousel-arrow{opacity:1}
-.carousel-arrow:hover{background:rgba(2,10,24,.68)}
+.carousel-arrow:hover{background:rgba(120,18,18,.75)}
 .carousel-arrow.prev{left:12px}.carousel-arrow.next{right:12px}
 .carousel-dots{position:absolute;left:0;right:0;bottom:12px;z-index:4;display:flex;justify-content:center;gap:7px}
 .carousel-dots button{width:7px;height:7px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .25s,background .25s}
-.carousel-dots button.active{width:20px;background:#fff}
+.carousel-dots button.active{width:20px;background:#e8c766}
 @media(max-width:720px){.carousel{aspect-ratio:16/10;border-radius:14px;margin-bottom:14px}.carousel-caption{left:16px;right:16px;bottom:30px}.carousel-caption h2{font-size:16.5px}.carousel-caption p{font-size:12px;-webkit-line-clamp:1}.carousel-arrow{display:none}}
-@media(prefers-reduced-motion:reduce){.carousel-track{transition:none}}</style>
+@media(prefers-reduced-motion:reduce){.carousel-track{transition:none}}
+/* 羊年装饰: 祥云纹低透明背景 + 金色分隔 + 羊字印章 */
+body{background-image:radial-gradient(circle at 12% -40px,color-mix(in srgb,var(--gold) 14%,transparent),transparent 320px),radial-gradient(circle at 95% 0,color-mix(in srgb,var(--accent) 10%,transparent),transparent 300px)}
+header.site{border-bottom:2px solid var(--gold)}
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:4px;background:radial-gradient(circle at 8px 2px,color-mix(in srgb,var(--gold) 55%,transparent) 2.5px,transparent 3px);background-size:22px 4px;opacity:.5;pointer-events:none}
+.brand .seal{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:#b91c1c;color:#f7d774;font-size:13px;font-weight:800;border:1px solid var(--gold);transform:rotate(-4deg);box-shadow:0 2px 6px rgba(185,28,28,.3)}
+html[data-theme=dark] .brand .seal{background:#8f1414}
+@media(max-width:640px){.brand .seal{width:20px;height:20px;font-size:11px}}
+.widget h3{border-bottom:1px solid var(--gold-soft)}
+article .meta{border-bottom:1px solid var(--gold-soft)}
+.article-body h2{border-bottom:2px solid var(--gold-soft)}
+.post-card:hover,.tag-index a:hover{border-color:var(--gold)}
+.tag{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.lang-switch button.active{background:linear-gradient(135deg,#c62828,#991b1b);color:#f7d774}
+.mobile-tabbar a.active{color:var(--accent-strong)}
+::selection{background:color-mix(in srgb,var(--gold) 45%,transparent)}</style>
 <script>
 (function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
 function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
@@ -229,7 +245,7 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 </head>
 <body>
 <header class="site"><div class="container">
-<a class="brand" href="/"><span class="mark">C</span>CYLater</a>
+<a class="brand" href="/"><span class="mark">C</span>CYLater<span class="seal" aria-hidden="true">羊</span></a>
 <nav><a href="/" data-i18n="home">首页</a><a href="/posts/acck-los-angeles-review/">VPS</a><a href="/github-trending/" data-i18n="trending">GitHub 热榜</a><a href="/tags/" data-i18n="tags">专题</a><a href="/archive/" data-i18n="archive">归档</a><a href="/about/" data-i18n="about">关于</a></nav>
 <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="zh" onclick="__setLang('zh')">中</button><button type="button" data-lang="en" onclick="__setLang('en')">EN</button><button type="button" data-lang="ko" onclick="__setLang('ko')">한</button><button type="button" data-lang="ja" onclick="__setLang('ja')">日</button><button type="button" data-lang="ru" onclick="__setLang('ru')">Рус</button></div>
 <button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button>

@@ -92,7 +92,19 @@ th{background:var(--surface-2);font-weight:650}
 blockquote{border-left:4px solid var(--accent);margin:20px 0;padding:4px 18px;color:var(--text-2);background:var(--accent-soft);border-radius:0 10px 10px 0}
 .article-body ul,.article-body ol{padding-left:26px}
 .article-body li{margin:6px 0}
-footer.site{border-top:1px solid var(--border);background:var(--surface);padding:24px 0;color:var(--text-3);font-size:13px;text-align:center}</style>
+a.tag{transition:background .15s,color .15s}
+a.tag:hover{background:var(--accent);color:#fff}
+.tag.active{background:var(--accent);color:#fff}
+.cat-list a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.page-head{margin:4px 0 22px}
+.page-head h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.page-head p{margin:0;color:var(--text-2);font-size:14.5px}
+.tag-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tag-index a{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px;font-weight:650;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tag-index a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong);color:var(--accent)}
+.tag-index em{background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;min-width:26px;text-align:center;padding:2px 8px;font-size:12px;font-style:normal;font-weight:700}
+footer.site{border-top:1px solid var(--border);background:var(--surface);padding:22px 0;color:var(--text-3);font-size:13px;text-align:center;line-height:1.9}
+footer.site .sep{margin:0 8px;opacity:.55}</style>
 <script>
 (function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
 function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
@@ -102,13 +114,14 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 <body>
 <header class="site"><div class="container">
 <a class="brand" href="/"><span class="mark">C</span>CYLater</a>
-<nav><a href="/">首页</a><a href="/posts/free-vps-2026/">免费 VPS</a><a href="/posts/tailscale-guide/">组网</a><a href="/about/">关于</a></nav>
+<nav><a href="/">首页</a><a href="/posts/free-vps-2026/">免费 VPS</a><a href="/posts/tailscale-guide/">组网</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
 <button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button>
 </div></header>
 <main><div class="container">
 <div class="layout narrow"><div>
 <article class="card">
 <h1>关于</h1>
+<div class="article-body">
 <p>我是诚子，干运维的。平时跟服务器、网络、自建服务打交道，喜欢折腾，也喜欢薅点免费资源。</p>
 <p>这里记的东西大概就三类：服务器选购和实测（只写自己真用过、或者去官网核实过的）、自建服务的玩法、组网和运维小技巧。写下来主要是给自己备忘，顺便要是能帮到路过的人，那就更好了。</p>
 <p>文章都是个人经验，不构成购买建议。免费服务说没就没，重要数据记得自己备份——这话我每篇都想说。</p>
@@ -116,20 +129,39 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 </article>
 </div>
 <aside class="sidebar">
-<div class="widget"><h3>关于我</h3><p>诚子，干运维的。跟服务器、网络、自建服务打交道，折腾完顺手记一笔。</p></div>
-<div class="widget"><h3>分类</h3><ul class="cat-list">
-<li><a href="/posts/free-vps-2026/">服务器与 VPS<em>2</em></a></li>
-<li><a href="/posts/tailscale-guide/">网络与组网<em>1</em></a></li>
-</ul></div>
-<div class="widget"><h3>最近文章</h3><ul class="recent-list">
-<li><a href="/posts/free-vps-2026/">2026 年真正免费的 VPS 盘点</a><time>2026-12-30</time></li>
-<li><a href="/posts/acck-los-angeles-review/">ACCK 洛杉矶服务器用了几个月，说说真实感受</a><time>2026-12-30</time></li>
-<li><a href="/posts/tailscale-guide/">Tailscale 组网：把家里和云服务器连成一个内网</a><time>2026-12-30</time></li>
-</ul></div>
-<div class="widget"><h3>标签</h3><div class="tag-cloud"><span class="tag">免费 VPS</span><span class="tag">VPS 实测</span><span class="tag">Tailscale</span><span class="tag">自建服务</span><span class="tag">洛杉矶</span></div></div>
+<div class="widget"><h3>分类</h3><ul class="cat-list"><li><a href="/categories/servers-vps/">服务器与 VPS<em>2</em></a></li><li><a href="/categories/networking/">网络与组网<em>1</em></a></li></ul></div>
+<div class="widget"><h3>最近文章</h3><ul class="recent-list"><li><a href="/posts/free-vps-2026/">2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</a><time>2026-12-30</time></li><li><a href="/posts/acck-los-angeles-review/">ACCK 洛杉矶服务器用了几个月，说说真实感受</a><time>2026-12-30</time></li><li><a href="/posts/tailscale-guide/">Tailscale 组网：把家里和云服务器连成一个内网</a><time>2026-12-30</time></li></ul></div>
+<div class="widget"><h3>标签</h3><div class="tag-cloud"><a class="tag" href="/tags/free-vps/">免费 VPS</a><a class="tag" href="/tags/vps-review/">VPS 实测</a><a class="tag" href="/tags/los-angeles/">洛杉矶</a><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/self-hosted/">自建服务</a></div></div>
 </aside>
 </div>
 </div></main>
-<footer class="site"><div class="container">© 2026 CYLater</div></footer>
+<footer class="site"><div class="container">
+<div>© 2026 CYLater<span class="sep">·</span><span id="run-time">已运行 1 天</span></div>
+<div><span id="visitor-ip">你的 IP：获取中…</span><span class="sep">·</span>总访问量 <span id="busuanzi_value_site_pv">--</span> 次<span class="sep">·</span>访客 <span id="busuanzi_value_site_uv">--</span> 人</div>
+</div></footer>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+  var start=new Date('2026-12-30T00:00:00+08:00').getTime();
+  var el=document.getElementById('run-time');
+  function tick(){var d=Math.max(0,Date.now()-start);var days=Math.floor(d/864e5)+1;
+    var h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;
+    function p(n){return (n<10?'0':'')+n;}
+    el.textContent='已运行 '+days+' 天 '+p(h)+':'+p(m)+':'+p(sec);}
+  tick();setInterval(tick,1000);
+  var ipEl=document.getElementById('visitor-ip');
+  function show(ip,loc){ipEl.textContent='你的 IP：'+ip+(loc?'（'+loc+'）':'');}
+  function get(url){var c=new AbortController();var t=setTimeout(function(){c.abort();},4000);
+    return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
+  function locOf(d){var parts=[d.country_name||d.country,d.region,d.city].filter(Boolean);
+    return parts.filter(function(v,i){return parts.indexOf(v)===i;}).join(' ');}
+  get('https://api.ip.sb/geoip').then(function(d){show(d.ip,locOf(d));})
+  .catch(function(){return get('https://ipapi.co/json/').then(function(d){show(d.ip,locOf(d));});})
+  .catch(function(){return get('https://api.ipify.org?format=json').then(function(d){show(d.ip,'');});})
+  .catch(function(){ipEl.style.display='none';});
+})();
+</script>
+
 </body>
 </html>

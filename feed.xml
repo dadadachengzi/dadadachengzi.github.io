@@ -6,6 +6,22 @@
   <description>运维 · 服务器 · 自建服务。服务器实测、免费 VPS、组网折腾笔记。</description>
   <language>zh-CN</language>
   <item>
+    <title>Cowrie 蜜罐教程：Docker 搭一个 SSH 蜜罐，看攻击者都敲了什么</title>
+    <link>https://blog.cylater.cn/posts/cowrie-honeypot-guide/</link>
+    <guid isPermaLink="true">https://blog.cylater.cn/posts/cowrie-honeypot-guide/</guid>
+    <description>开源 SSH/Telnet 蜜罐 Cowrie 部署教程：Docker 一键起、仿真 shell 与 JSON 日志、对外开放前的隔离与合规注意事项。</description>
+    <category>自建服务</category>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
+    <title>ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上</title>
+    <link>https://blog.cylater.cn/posts/ddns-go-guide/</link>
+    <guid isPermaLink="true">https://blog.cylater.cn/posts/ddns-go-guide/</guid>
+    <description>ddns-go 动态域名解析教程：支持阿里云/腾讯云/Cloudflare 等众多服务商，Docker host 模式部署、网页配置、密钥最小权限与管理页安全。</description>
+    <category>自建服务</category>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你</title>
     <link>https://blog.cylater.cn/posts/uptime-kuma-guide/</link>
     <guid isPermaLink="true">https://blog.cylater.cn/posts/uptime-kuma-guide/</guid>

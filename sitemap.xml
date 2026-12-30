@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://blog.cylater.cn/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/posts/cowrie-honeypot-guide/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/posts/ddns-go-guide/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/posts/uptime-kuma-guide/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/posts/vaultwarden-guide/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/posts/free-vps-2026/</loc><lastmod>2026-12-30</lastmod></url>
@@ -8,6 +10,10 @@
   <url><loc>https://blog.cylater.cn/posts/tailscale-guide/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/about/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/tags/cowrie/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/tags/security/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/tags/ddns-go/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/tags/dns/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/uptime-kuma/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/vaultwarden/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/docker/</loc><lastmod>2026-12-30</lastmod></url>

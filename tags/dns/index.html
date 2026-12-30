@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>标签：DNS | CYLater</title>
+<meta name="description" content="CYLater「DNS」标签下的文章。">
+<link rel="canonical" href="https://blog.cylater.cn/tags/dns/">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS" href="https://blog.cylater.cn/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="标签：DNS | CYLater">
+<meta property="og:description" content="CYLater「DNS」标签下的文章。">
+<meta property="og:url" content="https://blog.cylater.cn/tags/dns/">
+<meta property="og:site_name" content="CYLater">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#f3f6fa;--bg-soft:#edf2f7;--surface:#fff;--surface-2:#f8fafc;--border:#e4eaf1;--border-strong:#d3dde8;--text:#101a2c;--text-2:#47586c;--text-3:#8fa1b5;--accent:#0d9bd8;--accent-strong:#0277b6;--accent-soft:#e1f3fc;--code-bg:#1d2a3d;--shadow-sm:0 1px 2px rgba(15,35,60,.05),0 2px 8px rgba(15,35,60,.04);--shadow:0 10px 30px rgba(15,35,60,.10);--radius:14px}
+html[data-theme=dark]{--bg:#0a1220;--bg-soft:#0f1a2c;--surface:#111e33;--surface-2:#16263e;--border:#1e3049;--border-strong:#2a405e;--text:#e8eff8;--text-2:#a9bace;--text-3:#6e8299;--accent:#3cbdf5;--accent-strong:#82d4fb;--accent-soft:rgba(60,189,245,.14);--code-bg:#0c1728;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow:0 12px 34px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+img{max-width:100%}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+header.site{position:sticky;top:0;z-index:100;height:64px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--border)}
+header.site .container{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--accent),#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;box-shadow:0 4px 12px rgba(13,155,216,.35)}
+.brand:hover{color:var(--accent)}
+nav{display:flex;align-items:center;gap:2px;flex:1}
+nav a{color:var(--text-2);font-size:14px;font-weight:500;padding:7px 13px;border-radius:9px}
+nav a:hover,nav a.active{color:var(--accent);background:var(--accent-soft)}
+#theme-toggle{margin-left:auto;width:36px;height:36px;border:1px solid var(--border);background:var(--surface);border-radius:10px;cursor:pointer;color:var(--text-2);font-size:15px;display:flex;align-items:center;justify-content:center}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+main{padding:30px 0 60px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.layout.narrow{grid-template-columns:minmax(0,1fr) 280px}
+@media(max-width:960px){.layout,.layout.narrow{grid-template-columns:1fr}.sidebar{position:static!important}}
+.hero{margin:4px 0 22px}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;line-height:1.25}
+.hero p{margin:0;color:var(--text-2);font-size:14.5px}
+.post-list{display:flex;flex-direction:column;gap:16px}
+.post-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.post-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong)}
+.post-card .cover{display:block;aspect-ratio:16/10;align-self:start;border-radius:10px;overflow:hidden;background:var(--bg-soft);position:relative}
+.post-card .cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s}
+.post-card .cover img[src*="free-vps-cover2"]{object-position:center 8%}
+.post-card:hover .cover img{transform:scale(1.04)}
+.cover .cat-badge{position:absolute;top:10px;left:10px;background:rgba(2,10,24,.58);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
+.post-card .body{display:flex;flex-direction:column;min-width:0}
+.meta{color:var(--text-3);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.meta .cat{color:var(--accent-strong);font-weight:600}
+.post-card h2{margin:8px 0;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.post-card h2 a{color:var(--text)}
+.post-card h2 a:hover{color:var(--accent)}
+.post-card .summary{margin:0;color:var(--text-2);font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-card .foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.read-more{color:var(--accent);font-size:13px;font-weight:600}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:2px 11px;font-size:12px;font-weight:600}
+.sidebar{display:flex;flex-direction:column;gap:18px;position:sticky;top:88px}
+.widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px}
+.widget h3{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.widget h3::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--accent)}
+.widget p{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.75}
+.cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cat-list a{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:8px;color:var(--text-2);font-size:13.5px}
+.cat-list a:hover{background:var(--accent-soft);color:var(--accent)}
+.cat-list em{background:var(--bg-soft);color:var(--text-3);border-radius:99px;min-width:24px;text-align:center;padding:1px 7px;font-size:11.5px;font-style:normal}
+.recent-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.recent-list a{font-size:13.5px;font-weight:600;line-height:1.55;display:block}
+.recent-list time{color:var(--text-3);font-size:12px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+article.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm);padding:36px 42px 34px}
+@media(max-width:640px){article.card{padding:22px 18px}.container{padding:0 14px}header.site .container{gap:8px}.brand{font-size:17px;gap:7px;flex:none}.brand .mark{width:25px;height:25px;font-size:13px;border-radius:7px}nav{flex:1;min-width:0;flex-wrap:nowrap;gap:0;justify-content:flex-end}nav a{white-space:nowrap;padding:6px 7px;font-size:13px;flex:none}#theme-toggle{flex:none;margin-left:0;width:33px;height:33px}.post-card{grid-template-columns:1fr;gap:12px;padding:12px}.post-card .cover{aspect-ratio:auto;height:150px}.post-card h2{font-size:17px;margin:6px 0}.post-card .foot{padding-top:10px}.read-more{white-space:nowrap;flex:none}.hero h1{font-size:24px}main{padding:22px 0 44px}}
+@media(max-width:430px){.container{padding:0 10px}header.site .container{gap:5px}.brand{font-size:15.5px}.brand .mark{display:none}nav a{padding:5px 5px;font-size:12.5px}#theme-toggle{width:30px;height:30px;border-radius:8px;font-size:13px}}
+article .cat-chip{display:inline-flex;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600;margin-bottom:14px}
+article h1{font-size:clamp(25px,3vw,32px);font-weight:780;letter-spacing:-.025em;line-height:1.35;margin:0}
+article .meta{margin-top:14px;padding-bottom:20px;border-bottom:1px solid var(--border);font-size:13px;gap:8px 18px}
+.article-body{font-size:16px;line-height:1.9;color:var(--text)}
+.article-body h2{font-size:21px;font-weight:750;margin:40px 0 12px;line-height:1.45;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.article-body h3{font-size:17.5px;margin:28px 0 8px}
+.article-body p{margin:15px 0}
+.article-body a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:12px;display:block}
+figcaption{color:var(--text-3);font-size:13px;text-align:center;margin-top:9px}
+.cover-hero{margin:0 0 24px}
+.cover-hero img{aspect-ratio:21/9;object-fit:cover;object-position:center}
+.cover-hero img[src*="free-vps-cover2"]{object-position:center 8%}
+code{background:var(--bg-soft);padding:2px 6px;border-radius:5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);color:#e6eef8;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.65;font-size:13.5px}
+pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;white-space:nowrap}
+th{background:var(--surface-2);font-weight:650}
+blockquote{border-left:4px solid var(--accent);margin:20px 0;padding:4px 18px;color:var(--text-2);background:var(--accent-soft);border-radius:0 10px 10px 0}
+.article-body ul,.article-body ol{padding-left:26px}
+.article-body li{margin:6px 0}
+a.tag{transition:background .15s,color .15s}
+a.tag:hover{background:var(--accent);color:#fff}
+.tag.active{background:var(--accent);color:#fff}
+.cat-list a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.page-head{margin:4px 0 22px}
+.page-head h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.page-head p{margin:0;color:var(--text-2);font-size:14.5px}
+.tag-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tag-index a{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px;font-weight:650;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tag-index a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong);color:var(--accent)}
+.tag-index em{background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;min-width:26px;text-align:center;padding:2px 8px;font-size:12px;font-style:normal;font-weight:700}
+footer.site{border-top:1px solid var(--border);background:var(--surface);padding:22px 0;color:var(--text-2);font-size:13px;text-align:center;line-height:1.9}
+footer.site .sep{margin:0 8px;opacity:.55}</style>
+<script>
+(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
+</script>
+</head>
+<body>
+<header class="site"><div class="container">
+<a class="brand" href="/"><span class="mark">C</span>CYLater</a>
+<nav><a href="/">首页</a><a href="/posts/free-vps-2026/">免费 VPS</a><a href="/posts/tailscale-guide/">组网</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+<button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button>
+</div></header>
+<main><div class="container">
+<div class="layout"><div>
+<div class="page-head"><h1>标签：DNS</h1><p>共 1 篇文章</p></div>
+<div class="post-list">
+<div class="post-card">
+<a class="cover" href="/posts/ddns-go-guide/"><img src="/assets/img/ddns-go-cover.jpg" alt="动态域名解析概念插图：房子坐在路由器上" loading="lazy"></a>
+<div class="body">
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><a class="cat" href="/categories/self-hosting/">自建服务</a></p>
+<h2><a href="/posts/ddns-go-guide/">ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上</a></h2>
+<p class="summary">ddns-go 动态域名解析教程：支持阿里云/腾讯云/Cloudflare 等众多服务商，Docker host 模式部署、网页配置、密钥最小权限与管理页安全。</p>
+<div class="foot"><span><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/dns/">DNS</a><a class="tag" href="/tags/self-hosted/">自建服务</a></span><a class="read-more" href="/posts/ddns-go-guide/">阅读全文 →</a></div>
+</div>
+</div>
+</div></div>
+<aside class="sidebar">
+<div class="widget"><h3>分类</h3><ul class="cat-list"><li><a href="/categories/self-hosting/">自建服务<em>4</em></a></li><li><a href="/categories/servers-vps/">服务器与 VPS<em>2</em></a></li><li><a href="/categories/networking/">网络与组网<em>1</em></a></li></ul></div>
+<div class="widget"><h3>最近文章</h3><ul class="recent-list"><li><a href="/posts/cowrie-honeypot-guide/">Cowrie 蜜罐教程：Docker 搭一个 SSH 蜜罐，看攻击者都敲了什么</a><time>2026-12-30</time></li><li><a href="/posts/ddns-go-guide/">ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上</a><time>2026-12-30</time></li><li><a href="/posts/uptime-kuma-guide/">Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你</a><time>2026-12-30</time></li><li><a href="/posts/vaultwarden-guide/">Vaultwarden 教程：Docker 自建 Bitwarden 密码管理器</a><time>2026-12-30</time></li><li><a href="/posts/free-vps-2026/">2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</a><time>2026-12-30</time></li><li><a href="/posts/acck-los-angeles-review/">支持支付宝的美国服务器：ACCK 洛杉矶 19.99 元/月起，135 天没重启实测</a><time>2026-12-30</time></li><li><a href="/posts/tailscale-guide/">Tailscale 组网：把家里和云服务器连成一个内网</a><time>2026-12-30</time></li></ul></div>
+<div class="widget"><h3>标签</h3><div class="tag-cloud"><a class="tag" href="/tags/cowrie/">Cowrie</a><a class="tag" href="/tags/security/">安全</a><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag active" href="/tags/dns/">DNS</a><a class="tag" href="/tags/uptime-kuma/">Uptime Kuma</a><a class="tag" href="/tags/vaultwarden/">Vaultwarden</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/monitoring/">监控</a><a class="tag" href="/tags/password-manager/">密码管理</a><a class="tag" href="/tags/free-vps/">免费 VPS</a><a class="tag" href="/tags/vps-review/">VPS 实测</a><a class="tag" href="/tags/los-angeles/">洛杉矶</a><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/self-hosted/">自建服务</a></div></div>
+</aside>
+</div>
+</div></main>
+<footer class="site"><div class="container">
+<div>© 2026 CYLater<span class="sep">·</span><a href="/feed.xml">RSS</a><span class="sep">·</span><span id="run-time">已运行 1 天</span></div>
+<div><span id="visitor-ip">你的 IP：获取中…</span><span class="sep">·</span>总访问量 <span id="busuanzi_value_site_pv">--</span> 次<span class="sep">·</span>访客 <span id="busuanzi_value_site_uv">--</span> 人</div>
+</div></footer>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+  var start=new Date('2026-12-30T00:00:00+08:00').getTime();
+  var el=document.getElementById('run-time');
+  function tick(){var d=Math.max(0,Date.now()-start);var days=Math.floor(d/864e5)+1;
+    var h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;
+    function p(n){return (n<10?'0':'')+n;}
+    el.textContent='已运行 '+days+' 天 '+p(h)+':'+p(m)+':'+p(sec);}
+  tick();setInterval(tick,1000);
+  var ipEl=document.getElementById('visitor-ip');
+  function show(ip,loc){ipEl.textContent='你的 IP：'+ip+(loc?'（'+loc+'）':'');}
+  function get(url){var c=new AbortController();var t=setTimeout(function(){c.abort();},4000);
+    return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
+  function locOf(d){var parts=[d.country_name||d.country,d.region,d.city].filter(Boolean);
+    return parts.filter(function(v,i){return parts.indexOf(v)===i;}).join(' ');}
+  get('https://api.ip.sb/geoip').then(function(d){show(d.ip,locOf(d));})
+  .catch(function(){return get('https://ipapi.co/json/').then(function(d){show(d.ip,locOf(d));});})
+  .catch(function(){return get('https://api.ipify.org?format=json').then(function(d){show(d.ip,'');});})
+  .catch(function(){ipEl.style.display='none';});
+})();
+</script>
+
+</body>
+</html>

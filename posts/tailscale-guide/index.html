@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailscale 组网实战：把家里和云服务器连成一个内网 - 大诚子的博客</title>
+<meta name="description" content="Tailscale 实用教程：安装登录、MagicDNS、SSH over tailnet、子网路由、出口节点、ACL 与常见坑，把家里和云服务器连成一个内网。">
+<link rel="canonical" href="https://blog.cylater.cn/posts/tailscale-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tailscale 组网实战：把家里和云服务器连成一个内网 - 大诚子的博客">
+<meta property="og:description" content="Tailscale 实用教程：安装登录、MagicDNS、SSH over tailnet、子网路由、出口节点、ACL 与常见坑，把家里和云服务器连成一个内网。">
+<meta property="og:url" content="https://blog.cylater.cn/posts/tailscale-guide/">
+<meta property="og:site_name" content="大诚子的博客">
+<meta property="article:published_time" content="2026-12-30">
+<meta name="twitter:card" content="summary">
+<style>:root{--bg:#fdfdfd;--fg:#1a1a1a;--muted:#666;--accent:#0969da;--border:#e5e5e5;--card:#fff;--code-bg:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--border:#30363d;--card:#161b22;--code-bg:#161b22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--border);padding:18px 0}
+header.site .wrap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.site-title{font-size:22px;font-weight:700;color:var(--fg)}
+.site-title:hover{text-decoration:none}
+nav a{margin-left:18px;color:var(--fg)}
+main{padding:32px 0 48px}
+h1{font-size:28px;line-height:1.4;margin:0 0 12px}
+h2{font-size:21px;margin:36px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+h3{font-size:17px;margin:26px 0 8px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:18px}
+.card h2{border:none;margin:0 0 6px;padding:0;font-size:20px}
+.card h2 a{color:var(--fg)}
+.card .meta{margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+code{background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;line-height:1.55}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;white-space:nowrap}
+th{background:var(--code-bg)}
+blockquote{border-left:4px solid var(--accent);margin:16px 0;padding:4px 16px;color:var(--muted)}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+footer.site{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:0 10px;font-size:13px;color:var(--muted);margin-right:6px}</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="site-title" href="/">大诚子的博客</a>
+<nav><a href="/">首页</a><a href="/about/">关于</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<article>
+<h1>Tailscale 组网实战：把家里和云服务器连成一个内网</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time> · <span class="tag">Tailscale</span><span class="tag">组网</span><span class="tag">自建服务</span></p>
+
+<p>家里有 NAS 和小主机，云上有一台 VPS，手机和平板还要随时访问——以前这种需求要么开端口映射（不安全），要么自己搭 WireGuard（配置和维护都烦）。Tailscale 是我目前用下来最省心的方案：本质是 WireGuard，但把密钥分发、NAT 穿透、DNS 全托管了，个人免费版够绝大多数人用。这篇从安装讲到几个真正实用的进阶玩法。</p>
+
+<h2>原理一句话</h2>
+<p>每台装了 Tailscale 的设备都会加入你的私有网络（tailnet），拿到一个 100.x.x.x 的虚拟 IP。设备之间走 WireGuard 加密隧道直连，穿不过 NAT 时走中继（DERP）。你不需要公网 IP，不需要开任何入站端口。</p>
+
+<h2>安装和登录</h2>
+<p>Linux 服务器（Debian/Ubuntu）一条命令：</p>
+<pre><code>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up</code></pre>
+<p>它会打印一个登录链接，在浏览器打开，用 Google/GitHub/微软账号授权，这台机器就进你的 tailnet 了。手机、平板、Windows、macOS 都有官方客户端，装上登录同一个账号即可。</p>
+<p>查看网络状态：</p>
+<pre><code>tailscale status</code></pre>
+<p>能看到所有设备的名字、虚拟 IP 和连接方式（direct 直连还是 relay 中继）。</p>
+
+<h2>MagicDNS：用名字代替 IP</h2>
+<p>在管理后台开启 MagicDNS 后，每台设备都有一个固定域名，比如 <code>nas</code>、<code>lax-server</code>，在 tailnet 内直接用名字访问，不用记 100 开头的 IP：</p>
+<pre><code>ssh root@lax-server
+ping nas</code></pre>
+<p>设备名可以在后台改，建议一开始就起好有意义的名字，后面所有脚本和书签都受益。</p>
+
+<h2>SSH over tailnet：把公网 SSH 关掉</h2>
+<p>这是我最推荐的用法。云服务器的 SSH 端口暴露在公网上，每天被全世界扫描爆破。把机器加入 tailnet 后，SSH 只监听虚拟网卡、或者防火墙只放行 tailnet 网段，公网直接关掉 22 端口，攻击面瞬间消失。</p>
+<p>进阶一点可以用 Tailscale SSH：在服务器上 <code>sudo tailscale up --ssh</code>，之后从 tailnet 内的设备 SSH 过去，连密钥都不用管，身份由 Tailscale 账号体系背书，权限在 ACL 里控制。不过我个人还是习惯传统密钥登录 + 只放行 tailnet，控制感更强，两种都行。</p>
+<blockquote>注意：关公网 SSH 之前，先确认 tailnet 连接稳定、且你还有云厂商的控制台/VNC 这条后路，别把自己锁在门外。</blockquote>
+
+<h2>子网路由：让整个家庭局域网可达</h2>
+<p>家里很多设备装不了 Tailscale（打印机、路由器、老 NAS）。在家里一台常开的机器（小主机、树莓派、软路由）上开启子网路由，把整个家庭网段广播进 tailnet：</p>
+<pre><code>sudo tailscale up --advertise-routes=192.168.1.0/24</code></pre>
+<p>然后到管理后台批准这条路由。之后你在外面连上 Tailscale，就能直接访问家里 192.168.1.x 的所有设备，跟坐在家里一样。Linux 上记得先打开 IP 转发：</p>
+<pre><code>echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p</code></pre>
+
+<h2>出口节点：让流量从家里或云上出去</h2>
+<p>把一台机器设为出口节点（Exit Node），你的手机/笔记本所有流量都从它出去，相当于自建了一个只给自己用的 VPN：</p>
+<pre><code>sudo tailscale up --advertise-exit-node</code></pre>
+<p>同样需要在后台批准，客户端里选择这个出口节点即可。出差连酒店 Wi-Fi 时，把出口切到家里的机器，既安全又能访问家里内网，一举两得。</p>
+
+<h2>ACL：默认全通，迟早要收紧</h2>
+<p>Tailscale 默认策略是 tailnet 内所有设备互通。设备少的时候无所谓，设备一多、或者把家人也拉进来之后，建议在后台的 Access Controls 里写 ACL，比如只允许自己的笔记本 SSH 到服务器、只允许手机访问 NAS 的特定端口。ACL 是 JSON 格式，官方文档有现成模板，改几个设备名和端口就能用。</p>
+
+<h2>常见坑</h2>
+<ul>
+<li><strong>连接走中继、速度慢</strong>：<code>tailscale status</code> 里显示 relay 说明没穿透成功。检查两端 NAT 类型，家里路由器开 UPnP 或给设备做端口映射能改善；实在不行，中继速度跑 SSH 和看文档也够。</li>
+<li><strong>密钥过期</strong>：设备默认 90 天需要重新登录，服务器上记得在后台把 Key expiry 关掉（Disable key expiry），不然某天突然连不上。</li>
+<li><strong>DNS 冲突</strong>：MagicDNS 会接管本机 DNS 解析，如果你本地有自建 DNS（比如 AdGuard Home），在后台 DNS 设置里把上游配好，别让它俩打架。</li>
+<li><strong>免费版限制</strong>：个人版设备数和用户数对个人完全够用，但 ACL、子网路由这些功能都在免费范围内，不用急着付费。</li>
+</ul>
+
+<h2>我的实际拓扑</h2>
+<p>云上洛杉矶服务器、家里小主机、手机、平板全在同一个 tailnet 里：SSH 只走 tailnet，家里网段通过子网路由广播，出口节点设在家。出门在外，手机开 Tailscale 就能访问家里 NAS、登云服务器、流量从家里出去。整个方案维护成本接近于零，这就是它比手搓 WireGuard 香的地方。</p>
+<h2>进阶：Funnel 和 Serve</h2>
+<p>两个容易被忽略的功能值得一提。<code>tailscale serve</code> 可以把本机某个端口的服务安全地暴露给 tailnet 内的设备，还自动配好 HTTPS 证书，适合把家里跑的面板、状态页分享给自己的其他设备，不用自己折腾证书。<code>tailscale funnel</code> 则更进一步，能把服务临时公开到互联网上，生成一个公网可访问的地址，临时给别人看个演示页面很方便，用完关掉即可。这两个功能都走 Tailscale 的基础设施，个人免费版就能用，等于白嫖了一套内网穿透加证书服务。注意 Funnel 是真的把服务暴露到公网，开启前确认服务本身有认证，别把管理后台裸奔出去。</p>
+<p>另外，如果你的设备很多，建议从一开始就用标签（tags）管理设备身份，比如给服务器打 <code>tag:server</code>、给个人设备打 <code>tag:personal</code>，ACL 里按标签写规则，后面加设备不用改策略。这属于"早做早省事"的典型，设备少的时候觉得多余，设备一多就后悔没早弄。</p>
+<p>安全性上多说一句：Tailscale 的数据面是端到端加密的 WireGuard 隧道，官方服务器只负责协调和打洞，看不到你的流量内容；实在不放心，它也支持自建协调服务器（Headscale），但那就又回到自己维护的老路了，个人用官方版完全足够。</p>
+<p>还没用过的话，建议先拿一台云服务器 + 手机试起来，十分钟就能感受到"内网无处不在"的快乐。</p>
+</article>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<p>© 2026 大诚子 · 运维 / 自建服务 / 服务器折腾笔记 · <a href="/about/">关于我</a></p>
+</div></footer>
+</body>
+</html>

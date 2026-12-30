@@ -1,266 +1,82 @@
-<!doctype html><!--这是首页-->
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta http-equiv="Content-Type" content="text/html" charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
- 
-  <title>首页</title>
-  
-<link rel="shortcut icon" href="image/favicon.ico">
-<link rel="stylesheet" href="css/random.css">
-<link rel="stylesheet" href="css/vegas.min.css">
-<link rel="stylesheet" href="css/highlight-railscasts.css">
-<link rel="stylesheet" href="css/jquery.fancybox.css">
-<link rel="stylesheet" href="https://at.alicdn.com/t/font_1640799_r0tmae7wgc.css">
-<link rel="stylesheet" href="css/jquery.fancybox-thumbs.css">
-  <style>
-	          .kd {
-				   margin-left: 27%;
-		           width: 40%;
-		           height: 36px;
-	              }
-	  
-		  .search {
-			      	height: 36px;
-	                line-height: 100%;
-	                width: 100%;
-	                border: 1px solid #b0b0b0;
-	                background: url(image/ss.png) no-repeat 2%;
-	                background-size: 22px 22px;
-			        padding-left: 40px;
-			        border-radius: 30px;
-			        
-				  }
-	  
-	 .search:focus {
-   
-    outline: 0;
-	border-color: #C9C9C9; 	 
- -webkit-box-shadow:0px 3px 3px #c8c8c8 ;
-box-shadow:0px 3px 3px #c8c8c8 ;
-	              }
-	  .search:hover {
-    border-color: #C9C9C9; 
-    outline: 0;
-    -webkit-box-shadow:0px 3px 3px #c8c8c8 ;
-box-shadow:0px 3px 3px #c8c8c8 ;
-	              } 
-
-  </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大诚子的博客 - 运维 / 服务器 / 自建服务笔记</title>
+<meta name="description" content="运维工程师大诚子的博客：免费 VPS 盘点、服务器实测、Tailscale 组网与自建服务折腾笔记。">
+<link rel="canonical" href="https://blog.cylater.cn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="大诚子的博客 - 运维 / 服务器 / 自建服务笔记">
+<meta property="og:description" content="运维工程师大诚子的博客：免费 VPS 盘点、服务器实测、Tailscale 组网与自建服务折腾笔记。">
+<meta property="og:url" content="https://blog.cylater.cn/">
+<meta property="og:site_name" content="大诚子的博客">
+<meta name="twitter:card" content="summary">
+<style>:root{--bg:#fdfdfd;--fg:#1a1a1a;--muted:#666;--accent:#0969da;--border:#e5e5e5;--card:#fff;--code-bg:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--border:#30363d;--card:#161b22;--code-bg:#161b22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--border);padding:18px 0}
+header.site .wrap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.site-title{font-size:22px;font-weight:700;color:var(--fg)}
+.site-title:hover{text-decoration:none}
+nav a{margin-left:18px;color:var(--fg)}
+main{padding:32px 0 48px}
+h1{font-size:28px;line-height:1.4;margin:0 0 12px}
+h2{font-size:21px;margin:36px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+h3{font-size:17px;margin:26px 0 8px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:18px}
+.card h2{border:none;margin:0 0 6px;padding:0;font-size:20px}
+.card h2 a{color:var(--fg)}
+.card .meta{margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+code{background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;line-height:1.55}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;white-space:nowrap}
+th{background:var(--code-bg)}
+blockquote{border-left:4px solid var(--accent);margin:16px 0;padding:4px 16px;color:var(--muted)}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+footer.site{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:0 10px;font-size:13px;color:var(--muted);margin-right:6px}</style>
 </head>
-<body background="image/bg.jpg"
-style=" background-repeat:no-repeat ;
-background-size:100% 100%;
-background-attachment: fixed;"
->
-<div class="random-center hide-area">
-  <div id="random-index">
-    <div class="center-field">
-      <img class="avatar" src="image/avatar.JPEG" width=120 height=120 onClick="openUserCard()">
-    </div>
-    <div class="center-field">
-      <div class="title" onClick="openUserCard()">Hey,Man_</div>
-      <div class="sub-title" onClick="openUserCard()">上善若水,水善利万物而不争,处众人之所恶,故几于道。 </div>
-    </div>
-    <hr >
-	  <!--搜索引擎-->
-	<br>
-	  <div class="kd">
-	  <form action="http://www.baidu.com/s"   method="get" target="_self" autocomplete="off">
-      <input  type="text" id="search-input" name="wd" class="search" placeholder=" " />
-		  
-      </form>
+<body>
+<header class="site"><div class="wrap">
+<a class="site-title" href="/">大诚子的博客</a>
+<nav><a href="/">首页</a><a href="/about/">关于</a></nav>
+</div></header>
+<main><div class="wrap">
 
-	  </div>
-	
-    <div class="center-field">
-      <ul class="index-nav-link">
-        
-            <li><a href="index.html">首页</a></li>
-		  
-		  
-          
-            <li><a href="https://www.jianshu.com/u/378306bff919">简书</a></li>
-          
-        
-          
-            <li><a href="#">PLEX</a></li>
-          
-        
-          
-            <li><a href="lyb/index.html">留言板</a></li>
-          
-        
-          
-            <li><a href="#">关于</a></li>
-          
-        
- 
-        
-      </ul>
-		
-<!--阿里巴巴矢量库图标-->
- <ul class="social-icon">
-  
-  
-    <li>
-      <a href="https://www.google.com">
-        
-          <i class="icon iconfont icon-google"></i>
-        
-      </a>
-    </li>
-  
-    <li>
-      <a href="https://www.baidu.com">
-        
-          <i class="icon iconfont icon-baidu"></i>
-        
-      </a>
-    </li>
-		  
-   <li>
-      <a href="https://www.bilibili.com">
-        
-          <i class="icon iconfont icon-bilibili"></i>
-        
-      </a>
-    </li>
-		  
-    <li>
-      <a href="https://www.youtube.com">
-        
-          <i class="icon iconfont icon-youtube"></i>
-        
-      </a>
-    </li>
-  
-    <li>
-      <a href="https://github.com">
-        
-          <i class="icon iconfont icon-github"></i>
-        
-      </a>
-    </li>
-  
-   
-  
-</ul>
-    </div>
-  </div>
-</div>
-<div id="user-card">
-  <div class="center-field">
-    <img class="avatar" src="image/avatar.JPEG">
-	  
-  <!--阿里巴巴矢量库图标-->
-<ul class="social-icon">
-  
-  
-    <li>
-      <a href="https://www.google.com">
-        
-          <i class="icon iconfont icon-google"></i>
-        
-      </a>
-    </li>
-  
-    <li>
-      <a href="https://www.baidu.com">
-        
-          <i class="icon iconfont icon-baidu"></i>
-        
-      </a>
-    </li>
-		  
+<h1>大诚子的博客</h1>
+<p class="meta">运维工程师的折腾笔记：服务器、自建服务、组网与免费资源。</p>
 
-		  
-    <li>
-      <a href="https://www.youtube.com">
-        
-          <i class="icon iconfont icon-youtube"></i>
-        
-      </a>
-    </li>
-  
-    <li>
-      <a href="https://github.com">
-        
-          <i class="icon iconfont icon-github"></i>
-        
-      </a>
-    </li>
-  
-   
-  
-</ul>
-  </div>
+<div class="card">
+<h2><a href="/posts/free-vps-2026/">2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</a></h2>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time></p>
+<p>ASCS Cloud、NeoHeberg、Simafri、Vyce.Cloud 逐个官网核实：规格、库存、续期规则和纯 IPv6 的坑，一次说清。</p>
 </div>
 
+<div class="card">
+<h2><a href="/posts/acck-los-angeles-review/">ACCK 洛杉矶服务器长期使用实测</a></h2>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time></p>
+<p>¥19.99/月的 1 核 1G 洛杉矶机器，连续运行 135 天的真实体验：稳定性、自动续费、适合谁不适合谁。</p>
+</div>
 
+<div class="card">
+<h2><a href="/posts/tailscale-guide/">Tailscale 组网实战：把家里和云服务器连成一个内网</a></h2>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time></p>
+<p>从安装、MagicDNS 到子网路由和出口节点，把家里设备、云服务器和手机连成一个随身内网。</p>
+</div>
 
-    <script src="js/jquery-2.2.3.min.js"></script>
-  
-    <script src="js/vegas.min.js"></script>
-  
-    <script src="js/random.js"></script>
-  
-    <script src="js/highlight.pack.js"></script>
-  
-    <script src="js/jquery.mousewheel.pack.js"></script>
-  
-    <script src="js/jquery.fancybox.pack.js"></script>
-  
-    <script src="js/jquery.fancybox-thumbs.js"></script>
-  
-    
-  
-
-<script>
-
-  // fancybox
-  var backgroundImages = [];
-  
-  $('#post').each(function(i){
-    $(this).find('img').each(function(){
-      if ($(this).parent().hasClass('fancybox') || $(this).parent().hasClass('fancybox-thumb')) return;
-      var alt = this.alt || this.title;
-      if (alt) $(this).after('<span class="caption">' + alt + '</span>');
-      $(this).wrap('<a href="' + this.src + '" title="' + alt + '" class="fancybox"></a>');
-    });
-    $(this).find('.fancybox').each(function(){
-      $(this).attr('rel', 'post' + i);
-    });
-  });
-  $(".fancybox").fancybox();
-
-var vegasConfig = {"preload­Image":true,"transition":"blur","timer":true,"delay":5000,"shuffle":true,"count":28,"overlay": 'css/overlays/01.png'};
-
-var unsplashConfig = {"gravity":"north"};
-// is show background images
-var turnoffBackgroundImage = false;
-
-var backgroundColor = "D7CCC8";
-
-$(".fancybox-thumb").fancybox({
-  prevEffect: 'none',
-  nextEffect: 'none',
-  helpers: {
-    title: {
-      type: 'outside'
-    },
-    thumbs: {
-      width: 50,
-      height: 50
-    }
-  }
-});
-
-</script>
- 
+</div></main>
+<footer class="site"><div class="wrap">
+<p>© 2026 大诚子 · 运维 / 自建服务 / 服务器折腾笔记 · <a href="/about/">关于我</a></p>
+</div></footer>
 </body>
-
-
 </html>
-

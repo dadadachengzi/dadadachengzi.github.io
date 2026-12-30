@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家 - 大诚子的博客</title>
+<meta name="description" content="2026 年底实测盘点免绑卡免费 VPS：ASCS Cloud、NeoHeberg、Simafri、Vyce.Cloud 的规格、库存状态、续期规则与纯 IPv6 注意事项。">
+<link rel="canonical" href="https://blog.cylater.cn/posts/free-vps-2026/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家 - 大诚子的博客">
+<meta property="og:description" content="2026 年底实测盘点免绑卡免费 VPS：ASCS Cloud、NeoHeberg、Simafri、Vyce.Cloud 的规格、库存状态、续期规则与纯 IPv6 注意事项。">
+<meta property="og:url" content="https://blog.cylater.cn/posts/free-vps-2026/">
+<meta property="og:site_name" content="大诚子的博客">
+<meta property="article:published_time" content="2026-12-30">
+<meta name="twitter:card" content="summary">
+<style>:root{--bg:#fdfdfd;--fg:#1a1a1a;--muted:#666;--accent:#0969da;--border:#e5e5e5;--card:#fff;--code-bg:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--border:#30363d;--card:#161b22;--code-bg:#161b22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--border);padding:18px 0}
+header.site .wrap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.site-title{font-size:22px;font-weight:700;color:var(--fg)}
+.site-title:hover{text-decoration:none}
+nav a{margin-left:18px;color:var(--fg)}
+main{padding:32px 0 48px}
+h1{font-size:28px;line-height:1.4;margin:0 0 12px}
+h2{font-size:21px;margin:36px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+h3{font-size:17px;margin:26px 0 8px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:18px}
+.card h2{border:none;margin:0 0 6px;padding:0;font-size:20px}
+.card h2 a{color:var(--fg)}
+.card .meta{margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+code{background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;line-height:1.55}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;white-space:nowrap}
+th{background:var(--code-bg)}
+blockquote{border-left:4px solid var(--accent);margin:16px 0;padding:4px 16px;color:var(--muted)}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+footer.site{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:0 10px;font-size:13px;color:var(--muted);margin-right:6px}</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="site-title" href="/">大诚子的博客</a>
+<nav><a href="/">首页</a><a href="/about/">关于</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<article>
+<h1>2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time> · <span class="tag">免费 VPS</span><span class="tag">服务器</span></p>
+
+<p>每年都有人问：有没有不要钱、不用绑信用卡的 VPS？有，但和几年前 Oracle、GCP 那种"大厂免费层"不是一回事。现在还活着的免绑卡免费 VPS，基本都是小团队或个人项目在用爱发电：配置小、库存靠抢、随时可能关停。拿来跑个监控、挂个小工具、练练手完全没问题；拿来跑正式业务，就是给自己埋雷。</p>
+<p>下面这几家是我在 2026 年 12 月底逐个打开官网核实过的状态，规格和限制都写清楚了。先说结论：<strong>没有一家是"注册即得、长期稳定"的</strong>，要么售罄等补货，要么要审核，要么只有 IPv6。心态放平，把它当羊毛薅，别当生产环境。</p>
+
+<h2>一览表</h2>
+<table>
+<tr><th>服务商</th><th>配置</th><th>网络</th><th>地区</th><th>当前状态（2026-12-30）</th></tr>
+<tr><td>ASCS Cloud</td><td>1 vCPU / 512MB / 16GB SSD</td><td>公网 IPv6</td><td>加拿大 Onoway</td><td>售罄，等补货</td></tr>
+<tr><td>NeoHeberg</td><td>0.25 vCPU / 512MB / 5GB SSD</td><td>纯 IPv6</td><td>法国巴黎</td><td>可注册，需手动续期</td></tr>
+<tr><td>Simafri</td><td>0.5 vCPU / 512MB</td><td>公网 IPv6</td><td>—</td><td>申请审核制</td></tr>
+<tr><td>Vyce.Cloud</td><td>1 vCore / 2GB</td><td>公网 IPv6</td><td>多地区</td><td>官网当时打不开</td></tr>
+</table>
+
+<h2>1. ASCS Cloud：配置最实在，但售罄</h2>
+<p>ASCS Cloud 的免费层（Free Tier）是这几家里规格写得最清楚的：1 vCPU、512MB 内存、16GB SSD、控制台访问、公网 IPv6，机房在加拿大阿尔伯塔省的 Onoway，价格 $0 / 30 天，每 30 天免费续一次。注册表单只有邮箱和密码，不要求绑卡、不要求实名，这点很干净。</p>
+<p>问题是：<strong>长期售罄</strong>。我 12 月底两次打开它的免费层页面，都是无货状态。这类免费层补货没有固定规律，只能时不时去刷，或者盯着它的公告。页面上还有共享 IPv4 NAT、IPv6 /64 子网、每日备份等付费附加项，抢的时候手别抖，别勾上。</p>
+<p>适合人群：愿意蹲补货、能接受纯 IPv6 的人。512MB 内存跑个轻量监控、状态页、小型 Docker 服务都够。</p>
+
+<h2>2. NeoHeberg：法国非营利，配置小但真免费</h2>
+<p>NeoHeberg 是法国的一个非营利托管协会，它的 VPS Free 是 0 Coins / €0，不需要银行卡，每账户一台：0.25 vCPU、512MB 内存、5GB SSD、每月 250GB 流量、1 次自动备份、root 权限、巴黎机房、隔离容器、<strong>纯公网 IPv6、没有 IPv4</strong>。系统镜像里有 Debian 13，对运维友好。</p>
+<p>几个注意事项：</p>
+<ul>
+<li><strong>需要手动续期</strong>，过期有宽限期，超时会被删除。抢到后第一件事是把续期日期记进日历。</li>
+<li><strong>明确禁止 AI/自动化代操作客户区</strong>，登录页有明文警告，违规直接永久封号。注册、续期都得自己手动点，别写脚本刷。</li>
+<li>0.25 vCPU 是真的慢，编译东西别想了，跑个小服务、做个跳板测延迟还行。</li>
+</ul>
+
+<h2>3. Simafri：审核制，要有域名和项目</h2>
+<p>Simafri 的免费 VPS 是 0.5 vCPU、512MB 内存、root、支持 Docker、公网 IPv6、无需信用卡、号称无到期日。听起来很好，但它不是先到先得，而是<strong>申请审核制</strong>：你要填项目域名和项目介绍，按到达顺序和空位审核；入选后会收到邮件，要求在域名上加一条 TXT 记录验证所有权，7 天内激活、选系统、加 SSH key；激活后 7 天内，你网站首页必须挂一个 "Powered by Simafri VPS" 的署名链接。申请 90 天没消息就自动结束，可以重新提交。</p>
+<p>另外表单里明确写了偏好付费域名，免费域名和子域名可能不被接受。所以这条更像抽奖：有正经小项目和自己的域名可以投一个试试，没有就别折腾了。</p>
+
+<h2>4. Vyce.Cloud：规格诱人，官网当时是挂的</h2>
+<p>公开汇总里 Vyce.Cloud 的 Vps-Mini 写的是 1 vCore、2GB 内存、root SSH、公网 IPv6，用 GitHub 登录且账号需注册满 30 天、无需绑卡、需定期续期。2GB 内存是这几家里最大的。但我 12 月底多次访问它官网，返回的都是 Cloudflare 522 连接超时，根本打不开，库存情况无从核实。只能说先收藏着，等它恢复了再看，GitHub 账号注册满 30 天这个门槛倒是能挡掉一批批量注册的。</p>
+
+<h2>其他几个名字，简单提一下</h2>
+<ul>
+<li><strong>serv00</strong>：老牌免费主机，偏共享主机性质，能跑一些服务，但不是完整 VPS。</li>
+<li><strong>Weeny Cloud / GoLXC</strong>：公开汇总里出现过的小项目，规格和存活状态我还没在官网逐一核实，注册前自己先确认是否免绑卡、是否还在运营。</li>
+</ul>
+<p>提醒一句：网上很多"免费 VPS 汇总"帖子是互相抄的，规格、库存、续期规则经常过期。看到感兴趣的，一定打开官网自己确认三件事：<strong>总价是不是严格 $0、要不要绑卡、续期规则是什么</strong>。</p>
+
+<h2>纯 IPv6 的坑，先说清楚</h2>
+<p>上面这几家几乎都是纯 IPv6、没有公网 IPv4。这意味着：</p>
+<ul>
+<li>你本地网络如果没有 IPv6（很多家庭宽带和公司网络还是纯 IPv4），SSH 都连不上，得先解决自己的 IPv6 出口，或者用一台双栈机器当中转。</li>
+<li>对外提供服务时，纯 IPv4 的访客打不开你的站。挂状态页、博客这类要给人看的服务，前面最好套一层 CDN 或反代。</li>
+<li>有些软件和 API 只认 IPv4，装之前先确认。</li>
+</ul>
+
+<h2>总结</h2>
+<p>2026 年底的免绑卡免费 VPS，现实就是：ASCS 等补货、NeoHeberg 能注册但配置小且要手动续期、Simafri 靠审核抽奖、Vyce 等官网恢复。它们适合练手、跑监控、挂小工具、做异地备份节点；<strong>不要跑正式业务，不要存唯一一份数据</strong>，免费服务说没就没，数据备份在自己手里才是真的。</p>
+<p>最后给一个我自己的抢机顺序建议：先注册 NeoHeberg 占个坑（它目前是几家里最容易真正拿到机器的），同时蹲 ASCS 的补货，有自己的域名和项目就顺手投一份 Simafri 申请，Vyce 等官网恢复后再看。抢到任何一台之后，第一件事不是装服务，而是确认三件事：续期规则和日期记进日历、SSH 密钥登录配好并关掉密码登录、数据备份方案想清楚。免费机器的生命周期完全掌握在服务商手里，今天能用不代表下个月还在，上面跑的东西要随时做好"机器没了、十分钟能在别处重建"的准备。把这点想通了，免费 VPS 就是纯赚；想不通，它就是个定时炸弹。</p>
+<p>我自己会持续盯这几家的补货和状态，有变化再更新这篇。如果你抢到了哪家，欢迎交流续期和踩坑经验。</p>
+</article>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<p>© 2026 大诚子 · 运维 / 自建服务 / 服务器折腾笔记 · <a href="/about/">关于我</a></p>
+</div></footer>
+</body>
+</html>

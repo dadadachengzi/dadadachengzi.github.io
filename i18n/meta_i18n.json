@@ -28,22 +28,22 @@
  "posts": {
   "acck-los-angeles-review": {
    "en": {
-    "alt": "Los Angeles skyline at night",
+    "alt": "Los Angeles skyline with server racks linked by red-gold network arcs",
     "summary": "No credit card, no PayPal — a Los Angeles server in the US you can buy by scanning with Alipay. From 19.99 yuan/month, the price of a milk tea to try it for a month; mine has run 135 days without a reboot, and auto-renewal has never dropped it.",
     "title": "A US Server You Can Pay for with Alipay: ACCK Los Angeles from 19.99 yuan/month, 135 Days Without a Reboot"
    },
    "ja": {
-    "alt": "ロサンゼルスの夜景スカイライン",
+    "alt": "サーバーラックと赤金のネットワーク弧で結ばれたロサンゼルスの夜景",
     "summary": "クレジットカードも PayPal も不要、Alipay のスキャンで買えるアメリカ・ロサンゼルスのサーバー。月19.99元から、ミルクティー1杯分でまず1か月試せます。私のサーバーは135日再起動なしで、自動更新で止まったこともありません。",
     "title": "Alipay で払えるアメリカのサーバー：ACCK ロサンゼルス 月19.99元から、135日無再起動の実測"
    },
    "ko": {
-    "alt": "밤의 로스앤젤레스 스카이라인",
+    "alt": "서버 랙과 붉은 금빛 네트워크 호로 연결된 로스앤젤레스 스카이라인",
     "summary": "신용카드도 PayPal도 없이 알리페이 스캔으로 살 수 있는 미국 로스앤젤레스 서버. 월 19.99위안부터, 밀크티 한 잔 값으로 한 달 써 볼 수 있습니다. 제 서버는 135일째 재부팅 없이 돌고 있고 자동 갱신으로 끊긴 적도 없습니다.",
     "title": "알리페이로 결제되는 미국 서버: ACCK 로스앤젤레스 월 19.99위안부터, 135일 무재부팅 실사용"
    },
    "ru": {
-    "alt": "Ночной горизонт Лос-Анджелеса",
+    "alt": "Ночной Лос-Анджелес с серверными стойками и красно-золотыми сетевыми дугами",
     "summary": "Без кредитной карты и PayPal — сервер в американском Лос-Анджелесе, который покупается сканированием Alipay. От 19,99 юаня в месяц: цена одного молочного чая, чтобы попробовать месяц; мой работает 135 дней без перезагрузки, а автопродление ни разу не подводило.",
     "title": "Американский сервер с оплатой через Alipay: ACCK Лос-Анджелес от 19,99 юаня в месяц, 135 дней без перезагрузки"
    }

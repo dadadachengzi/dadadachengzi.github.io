@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://blog.cylater.cn/posts/acck-los-angeles-review/">
 <meta property="og:site_name" content="CYLater">
 <meta property="article:published_time" content="2026-12-30">
-<meta property="og:image" content="https://blog.cylater.cn/assets/img/acck-store-cover.jpg">
+<meta property="og:image" content="https://blog.cylater.cn/assets/img/acck-la-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>:root{--bg:#f3f6fa;--bg-soft:#edf2f7;--surface:#fff;--surface-2:#f8fafc;--border:#e4eaf1;--border-strong:#d3dde8;--text:#101a2c;--text-2:#47586c;--text-3:#8fa1b5;--accent:#0d9bd8;--accent-strong:#0277b6;--accent-soft:#e1f3fc;--code-bg:#1d2a3d;--shadow-sm:0 1px 2px rgba(15,35,60,.05),0 2px 8px rgba(15,35,60,.04);--shadow:0 10px 30px rgba(15,35,60,.10);--radius:14px}
 html[data-theme=dark]{--bg:#0a1220;--bg-soft:#0f1a2c;--surface:#111e33;--surface-2:#16263e;--border:#1e3049;--border-strong:#2a405e;--text:#e8eff8;--text-2:#a9bace;--text-3:#6e8299;--accent:#3cbdf5;--accent-strong:#82d4fb;--accent-soft:rgba(60,189,245,.14);--code-bg:#0c1728;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow:0 12px 34px rgba(0,0,0,.45)}
@@ -42,10 +42,10 @@ main{padding:30px 0 60px}
 .hero h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;line-height:1.25}
 .hero p{margin:0;color:var(--text-2);font-size:14.5px}
 .post-list{display:flex;flex-direction:column;gap:16px}
-.post-card{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.post-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px;transition:transform .18s,box-shadow .18s,border-color .18s}
 .post-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong)}
-.post-card .cover{display:block;aspect-ratio:5/3;border-radius:10px;overflow:hidden;background:var(--bg-soft);position:relative}
-.post-card .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.post-card .cover{display:block;aspect-ratio:16/10;align-self:start;border-radius:10px;overflow:hidden;background:var(--bg-soft);position:relative}
+.post-card .cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s}
 .post-card:hover .cover img{transform:scale(1.04)}
 .cover .cat-badge{position:absolute;top:10px;left:10px;background:rgba(2,10,24,.58);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
 .post-card .body{display:flex;flex-direction:column;min-width:0}
@@ -72,7 +72,7 @@ main{padding:30px 0 60px}
 .recent-list time{color:var(--text-3);font-size:12px}
 .tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
 article.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm);padding:36px 42px 34px}
-@media(max-width:640px){article.card{padding:24px 20px}.post-card{grid-template-columns:128px minmax(0,1fr);gap:12px;padding:12px}.post-card .summary{display:none}.post-card h2{font-size:16px;margin:6px 0}.hero h1{font-size:25px}nav a{padding:7px 9px}}
+@media(max-width:640px){article.card{padding:22px 18px}.container{padding:0 16px}header.site .container{gap:12px}.brand{font-size:18px;flex:none}.brand .mark{width:27px;height:27px}nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;padding:6px 9px;font-size:13px;flex:none}#theme-toggle{flex:none;width:34px;height:34px}.post-card{grid-template-columns:1fr;gap:12px;padding:12px}.post-card .cover{aspect-ratio:auto;height:150px}.post-card h2{font-size:17px;margin:6px 0}.post-card .foot{padding-top:10px}.read-more{white-space:nowrap;flex:none}.hero h1{font-size:24px}main{padding:22px 0 44px}}
 article .cat-chip{display:inline-flex;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600;margin-bottom:14px}
 article h1{font-size:clamp(25px,3vw,32px);font-weight:780;letter-spacing:-.025em;line-height:1.35;margin:0}
 article .meta{margin-top:14px;padding-bottom:20px;border-bottom:1px solid var(--border);font-size:13px;gap:8px 18px}
@@ -84,8 +84,8 @@ article .meta{margin-top:14px;padding-bottom:20px;border-bottom:1px solid var(--
 figure{margin:26px 0}
 figure img{width:100%;border-radius:12px;display:block}
 figcaption{color:var(--text-3);font-size:13px;text-align:center;margin-top:9px}
-.cover-hero{margin:0 0 28px}
-.cover-hero img{aspect-ratio:16/8;object-fit:cover}
+.cover-hero{margin:0 0 24px}
+.cover-hero img{aspect-ratio:21/9;object-fit:cover;object-position:center}
 code{background:var(--bg-soft);padding:2px 6px;border-radius:5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 pre{background:var(--code-bg);color:#e6eef8;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.65;font-size:13.5px}
 pre code{background:none;padding:0;color:inherit}
@@ -106,7 +106,7 @@ a.tag:hover{background:var(--accent);color:#fff}
 .tag-index a{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px;font-weight:650;transition:transform .18s,box-shadow .18s,border-color .18s}
 .tag-index a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong);color:var(--accent)}
 .tag-index em{background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;min-width:26px;text-align:center;padding:2px 8px;font-size:12px;font-style:normal;font-weight:700}
-footer.site{border-top:1px solid var(--border);background:var(--surface);padding:22px 0;color:var(--text-3);font-size:13px;text-align:center;line-height:1.9}
+footer.site{border-top:1px solid var(--border);background:var(--surface);padding:22px 0;color:var(--text-2);font-size:13px;text-align:center;line-height:1.9}
 footer.site .sep{margin:0 8px;opacity:.55}</style>
 <script>
 (function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 <h1>支持支付宝的美国服务器：ACCK 洛杉矶 19.99 元/月起，135 天没重启实测</h1>
 <p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">服务器与 VPS</span><span>2026-12-30 更新：真实截图 + 在售价格</span><a class="tag" href="/tags/vps-review/">VPS 实测</a><a class="tag" href="/tags/los-angeles/">洛杉矶</a></p>
 <div class="article-body">
-<figure class="cover-hero"><img src="/assets/img/acck-store-cover.jpg" alt="ACCK 商店 LAX4837 套餐截图，19.99 元/月"></figure>
+<figure class="cover-hero"><img src="/assets/img/acck-la-cover.jpg" alt="洛杉矶夜景天际线"></figure>
 
 <p>想买台美国服务器，卡在付款这一步的人太多了：国外大厂要信用卡、要 PayPal，注册还要过一堆风控验证，折腾半天机器还没开出来。我当初选 ACCK，图的就是一句话——<strong>支付宝扫码就能买</strong>。人民币计价，支付宝充值，余额自动续费，我这台洛杉矶机器 <strong>19.99 元 一个月</strong>，用了几个月，uptime 135 天没重启过，自动扣费好几次，从没断过服。</p>
 <p>先把最要紧的说在前面，省得你往下翻：</p>

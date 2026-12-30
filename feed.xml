@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>CYLater</title>
+  <link>https://blog.cylater.cn/</link>
+  <description>运维 · 服务器 · 自建服务。服务器实测、免费 VPS、组网折腾笔记。</description>
+  <language>zh-CN</language>
+  <item>
+    <title>2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</title>
+    <link>https://blog.cylater.cn/posts/free-vps-2026/</link>
+    <guid isPermaLink="true">https://blog.cylater.cn/posts/free-vps-2026/</guid>
+    <description>ASCS、NeoHeberg、Simafri、Vyce 挨个打开官网看了一遍：谁没货、谁要审核、谁官网是挂的，还有纯 IPv6 的坑。</description>
+    <category>服务器与 VPS</category>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
+    <title>ACCK 洛杉矶服务器用了几个月，说说真实感受</title>
+    <link>https://blog.cylater.cn/posts/acck-los-angeles-review/</link>
+    <guid isPermaLink="true">https://blog.cylater.cn/posts/acck-los-angeles-review/</guid>
+    <description>19 块 9 一个月，135 天没重启。补了现在在售机型一览，还有它家能买卖二手服务器的交易所。</description>
+    <category>服务器与 VPS</category>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
+    <title>Tailscale 组网：把家里和云服务器连成一个内网</title>
+    <link>https://blog.cylater.cn/posts/tailscale-guide/</link>
+    <guid isPermaLink="true">https://blog.cylater.cn/posts/tailscale-guide/</guid>
+    <description>SSH 只走内网、子网路由、出口节点，还有我踩过的几个坑。出门在外跟坐家里一样。</description>
+    <category>网络与组网</category>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+</channel>
+</rss>

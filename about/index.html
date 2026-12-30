@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>关于 | CYLater</title>
-<meta name="description" content="关于诚子：运维工程师，这里记服务器实测、自建服务和组网折腾。">
+<meta name="description" content="关于本站与博主阿诚（CYLater）：运维 / DevOps，记服务器实测、自建服务和组网折腾。">
 <link rel="canonical" href="https://blog.cylater.cn/about/">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS" href="https://blog.cylater.cn/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="关于 | CYLater">
-<meta property="og:description" content="关于诚子：运维工程师，这里记服务器实测、自建服务和组网折腾。">
+<meta property="og:description" content="关于本站与博主阿诚（CYLater）：运维 / DevOps，记服务器实测、自建服务和组网折腾。">
 <meta property="og:url" content="https://blog.cylater.cn/about/">
 <meta property="og:site_name" content="CYLater">
 <meta name="twitter:card" content="summary_large_image">
@@ -122,12 +123,49 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 <article class="card">
 <h1>关于</h1>
 <div class="article-body">
-<p>我是诚子，90 后，干运维的，入行有几年了。白天跟 Linux、服务器、网络设备打交道，处理告警、看日志、半夜被电话叫起来改配置，这些都是日常。说不上多厉害，就是对"机器为什么又抽风了"这件事比较有耐心。</p>
-<p>入坑挺早的。最早是大学时花几十块钱买了台国外的便宜 VPS，本来想搭个博客，结果光折腾环境就折腾了半个月，博客没写几篇，倒是把 SSH、nginx、域名解析摸了个遍。后来就一发不可收拾，看到便宜的小鸡就想试试，免费的更是不放过——薅是薅，重要东西从来不敢往上放，这是被免费服务教育出来的。</p>
-<p>家里常年跑着几样东西：一台 NAS 存照片和资料，一个软路由管全屋网络，几台小主机跑监控、下载和各种自建服务，再用 Tailscale 把它们和云上的服务器连成一个内网。出门在外能随时登回家里，这点最让我安心。家里人对我折腾这些的评价是：网没断过就行。</p>
-<p>开这个博客没什么宏大计划。主要是我记性不好，同一个坑能踩两次，所以把折腾过程写下来备忘。写的大多是服务器选购和实测、自建服务、组网这类东西，只写自己真用过或者去官网核实过的，跑分数据看看就好，我更在意日常用起来顺不顺手、续费贵不贵、出问题找不找得到人。</p>
-<p>文章都是个人经验，不构成购买建议。免费服务说没就没，重要数据记得自己备份——这话我每篇都想说。</p>
-<p>如果你也在折腾这些，欢迎常来逛逛，说不定哪篇正好帮你少踩一个坑。</p>
+
+<h2>关于本站</h2>
+<ul>
+<li>能简单就别复杂，能自动就别手动。</li>
+<li>本站是一个个人技术博客，主要记服务器实测、运维实践和自建服务折腾，偶尔吐槽一下半夜被告警叫醒的人生。</li>
+<li>网站是纯静态的：文章由一个 Python 脚本生成 HTML / CSS / JS，没有数据库、没有后台、没有登录，托管在 GitHub Pages 上，域名 blog.cylater.cn，全站 HTTPS。好处是便宜、快、不怕被扫；坏处是改个错别字也得重新生成一遍，认了。</li>
+<li>页面样式是自己写的，没套现成主题模板（参考过几个喜欢的个人博客的排版）。深色模式、分类、标签这些都是手搓的，哪里不好用，说明我还没折腾到那儿。</li>
+<li>写的东西只写自己真用过、或者去官网核实过的。免费服务说没就没，重要数据记得自己备份——这话我打算每篇都说。</li>
+</ul>
+
+<h2>关于博主</h2>
+<ul>
+<li>大家好，我是阿诚，网名 CYLater。人生苦短，服务器别贵。</li>
+<li>目前做运维 / DevOps 相关工作，日常跟 Linux、云服务器、网络和告警打交道：巡检、备份、改配置、半夜被电话叫起来看日志，都是常规操作。说不上多厉害，就是对"机器为什么又抽风了"比较有耐心。</li>
+<li>Linux 技能树：Shell 脚本是主力，Ansible 做批量部署，云服务器从开通、加固到续费提醒一条龙，日志里捞问题算是基本功。</li>
+<li>Docker / 容器技能树：个人服务基本都跑在 Docker 和 Docker Compose 里，NAS、小主机、云上小鸡各跑一堆；镜像瘦身、数据卷备份、容器挂了自动拉起，这些坑都踩过。</li>
+<li>网络与组网技能树：软路由管全屋网络，Tailscale 把家里和云服务器连成一个内网，内网穿透、子网路由、出口节点都在用。原则就一条：能不暴露公网端口，就不暴露。</li>
+<li>监控与自动化技能树：Python 和 Shell 写巡检脚本，探针盯着几台机器的存活和到期时间，异常走消息推送。能让脚本干的活，坚决不半夜爬起来干。</li>
+<li>数据库技能树：MySQL、Redis 常用操作和备份恢复，够用就行；备份策略永远是"先验证能恢复，再谈备份成功"。</li>
+<li>CI/CD 技能树：Jenkins 和 GitHub Actions 都用过，个人项目偏爱 GitHub Actions 加 Docker Compose，推代码自动部署，省心。</li>
+<li>业余爱好是薅便宜和免费的服务器：几十块一年的小鸡、免绑卡的免费层，挨个试、挨个记。薅是薅，重要东西从来不敢往免费机器上放，这是被教育出来的。</li>
+<li>GitHub：<a href="https://github.com/dadadachengzi" target="_blank" rel="noopener">github.com/dadadachengzi</a>。联系我走 GitHub 就行，邮箱就不公开挂了，垃圾邮件实在太多。</li>
+</ul>
+
+<h2>功能介绍</h2>
+<ul>
+<li><strong>内容与阅读</strong>：文章、分类、标签、关于页面；首页是卡片列表，侧栏有分类计数、最近文章和标签云，点标签和分类都有对应的列表页，不会跳来跳去找不到北。</li>
+<li><strong>深色模式</strong>：右上角一键切换，记住你的选择；第一次来跟随系统。</li>
+<li><strong>响应式</strong>：手机、平板、电脑都能看，手机上卡片会自动收窄。</li>
+<li><strong>订阅与收录</strong>：RSS 在 <a href="/feed.xml">/feed.xml</a>，另有 sitemap.xml 和 robots.txt 方便搜索引擎收录。</li>
+<li><strong>页脚小玩意</strong>：站点运行天数（带秒表）、你的 IP 和归属地、总访问量和访客数。IP 是在你浏览器里查的，本站不存。</li>
+<li>没有评论、没有搜索、没有注册登录。想交流去 GitHub 找我，或者等我哪天闲得慌再加。</li>
+</ul>
+
+<h2>网站支持</h2>
+<ul>
+<li><strong>生成方式</strong>：一个 Python 脚本把文章数据渲染成静态 HTML，样式和脚本全部内联，不引外部框架和 CDN，打开快、依赖少。</li>
+<li><strong>托管</strong>：GitHub Pages 免费托管，代码和文章都在 GitHub 仓库里，改完推送即上线。</li>
+<li><strong>域名与 DNS</strong>：blog.cylater.cn，DNS 在阿里云解析，一条 CNAME 指向 GitHub Pages。</li>
+<li><strong>HTTPS</strong>：GitHub Pages 自动签发的 Let's Encrypt 证书，强制 HTTPS 跳转。</li>
+<li><strong>访问统计</strong>：页脚计数用的是不蒜子，IP 归属地在浏览器端调用公开接口查询，本站自身不收集访客数据。</li>
+</ul>
+
 </div>
 </article>
 </div>
@@ -139,7 +177,7 @@ document.addEventListener('DOMContentLoaded',function(){document.getElementById(
 </div>
 </div></main>
 <footer class="site"><div class="container">
-<div>© 2026 CYLater<span class="sep">·</span><span id="run-time">已运行 1 天</span></div>
+<div>© 2026 CYLater<span class="sep">·</span><a href="/feed.xml">RSS</a><span class="sep">·</span><span id="run-time">已运行 1 天</span></div>
 <div><span id="visitor-ip">你的 IP：获取中…</span><span class="sep">·</span>总访问量 <span id="busuanzi_value_site_pv">--</span> 次<span class="sep">·</span>访客 <span id="busuanzi_value_site_uv">--</span> 人</div>
 </div></footer>
 

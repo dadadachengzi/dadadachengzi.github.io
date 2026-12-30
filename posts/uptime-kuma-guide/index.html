@@ -236,7 +236,9 @@ article .meta{border-bottom:1px solid var(--gold-soft)}
 .mobile-tabbar a.active{color:var(--accent-strong)}
 ::selection{background:color-mix(in srgb,var(--gold) 45%,transparent)}
 /* 懒羊羊水印: 经典形象抱青草蛋糕睡觉, 右下角融入背景 */
-.sheep-watermark{position:fixed;z-index:50;pointer-events:none;user-select:none;width:430px;height:auto;right:-8px;bottom:-6px;opacity:.48}
+.sheep-watermark{position:fixed;z-index:50;pointer-events:none;user-select:none;width:430px;height:auto;right:-8px;bottom:-6px;opacity:.48;transform-origin:50% 100%;animation:sheep-breathe 3.5s ease-in-out infinite;will-change:transform}
+@keyframes sheep-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.015)}}
+@media(prefers-reduced-motion:reduce){.sheep-watermark{animation:none}}
 html[data-theme=dark] .sheep-watermark{opacity:.34;filter:saturate(.85) brightness(.92)}
 @media(max-width:720px){.sheep-watermark{width:248px;right:-20px;bottom:60px;opacity:.44}html[data-theme=dark] .sheep-watermark{opacity:.30}}</style>
 <script>

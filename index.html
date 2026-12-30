@@ -108,6 +108,21 @@ a.tag:hover{background:var(--accent);color:#fff}
 .tag-index a{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px;font-weight:650;transition:transform .18s,box-shadow .18s,border-color .18s}
 .tag-index a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong);color:var(--accent)}
 .tag-index em{background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;min-width:26px;text-align:center;padding:2px 8px;font-size:12px;font-style:normal;font-weight:700}
+/* mobile overflow guards */
+html,body{max-width:100%;overflow-x:clip}
+.layout>*,.post-list,.post-card,.sidebar,.widget{min-width:0;max-width:100%}
+article.card{min-width:0;max-width:100%}
+.article-body{min-width:0;overflow-wrap:break-word}
+.article-body a,.article-body code{overflow-wrap:anywhere;word-break:break-word}
+img,video,iframe{max-width:100%;height:auto}
+figure{max-width:100%}
+figure img{height:auto}
+pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre code{overflow-wrap:normal;word-break:normal}
+table{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+article h1,.article-body h2,.article-body h3{overflow-wrap:break-word}
+.post-card .foot{flex-wrap:wrap;gap:8px}
+footer.site{overflow-wrap:anywhere}
 footer.site{border-top:1px solid var(--border);background:var(--surface);padding:22px 0;color:var(--text-2);font-size:13px;text-align:center;line-height:1.9}
 footer.site .sep{margin:0 8px;opacity:.55}</style>
 <script>

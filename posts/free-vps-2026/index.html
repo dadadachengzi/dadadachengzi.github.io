@@ -3,118 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家 - 大诚子的博客</title>
-<meta name="description" content="2026 年底实测盘点免绑卡免费 VPS：ASCS Cloud、NeoHeberg、Simafri、Vyce.Cloud 的规格、库存状态、续期规则与纯 IPv6 注意事项。">
+<title>2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家 | CYLater</title>
+<meta name="description" content="2026 年底挨个官网核实免绑卡免费 VPS：ASCS Cloud、NeoHeberg、Simafri、Vyce.Cloud 的规格、库存、续期规则与纯 IPv6 的坑。">
 <link rel="canonical" href="https://blog.cylater.cn/posts/free-vps-2026/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家 - 大诚子的博客">
-<meta property="og:description" content="2026 年底实测盘点免绑卡免费 VPS：ASCS Cloud、NeoHeberg、Simafri、Vyce.Cloud 的规格、库存状态、续期规则与纯 IPv6 注意事项。">
+<meta property="og:title" content="2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家 | CYLater">
+<meta property="og:description" content="2026 年底挨个官网核实免绑卡免费 VPS：ASCS Cloud、NeoHeberg、Simafri、Vyce.Cloud 的规格、库存、续期规则与纯 IPv6 的坑。">
 <meta property="og:url" content="https://blog.cylater.cn/posts/free-vps-2026/">
-<meta property="og:site_name" content="大诚子的博客">
+<meta property="og:site_name" content="CYLater">
 <meta property="article:published_time" content="2026-12-30">
-<meta name="twitter:card" content="summary">
-<style>:root{--bg:#fdfdfd;--fg:#1a1a1a;--muted:#666;--accent:#0969da;--border:#e5e5e5;--card:#fff;--code-bg:#f6f8fa}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--border:#30363d;--card:#161b22;--code-bg:#161b22}}
+<meta property="og:image" content="https://blog.cylater.cn/assets/img/free-vps-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#f4f5f7;--card:#fff;--fg:#1f2328;--muted:#6b7280;--accent:#2563eb;--border:#e5e7eb;--code-bg:#f3f4f6;--shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);--shadow-hover:0 12px 28px rgba(16,24,40,.12)}
+html[data-theme=dark]{--bg:#17181c;--card:#22242a;--fg:#e6e8ec;--muted:#9aa1ad;--accent:#6ea8fe;--border:#31343d;--code-bg:#2a2d34;--shadow:0 1px 3px rgba(0,0,0,.4);--shadow-hover:0 12px 28px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--border);padding:18px 0}
-header.site .wrap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.site-title{font-size:22px;font-weight:700;color:var(--fg)}
-.site-title:hover{text-decoration:none}
-nav a{margin-left:18px;color:var(--fg)}
-main{padding:32px 0 48px}
-h1{font-size:28px;line-height:1.4;margin:0 0 12px}
-h2{font-size:21px;margin:36px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
-h3{font-size:17px;margin:26px 0 8px}
-.meta{color:var(--muted);font-size:14px;margin-bottom:24px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:18px}
-.card h2{border:none;margin:0 0 6px;padding:0;font-size:20px}
-.card h2 a{color:var(--fg)}
-.card .meta{margin-bottom:8px}
-.card p{margin:0;color:var(--muted)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.site-title{font-size:19px;font-weight:700;color:var(--fg);letter-spacing:.02em}
+.site-title:hover{text-decoration:none;color:var(--accent)}
+nav{display:flex;align-items:center;gap:20px}
+nav a{color:var(--fg);font-size:15px}
+#theme-toggle{background:none;border:1px solid var(--border);border-radius:999px;width:34px;height:34px;cursor:pointer;color:var(--fg);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:36px 0 56px}
+.hero{margin:8px 0 30px}
+.hero h1{font-size:30px;margin:0 0 8px;line-height:1.35}
+.hero p{margin:0;color:var(--muted)}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:24px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.post-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.post-card .cover{display:block;aspect-ratio:16/8;overflow:hidden}
+.post-card .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.post-card:hover .cover img{transform:scale(1.03)}
+.post-card .body{padding:20px 24px 22px}
+.post-card h2{margin:0 0 8px;font-size:21px;line-height:1.45;border:none;padding:0}
+.post-card h2 a{color:var(--fg)}
+.post-card h2 a:hover{color:var(--accent);text-decoration:none}
+.post-card .summary{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.7}
+.meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);border-radius:999px;padding:1px 11px;font-size:12.5px;font-weight:500}
+article.card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:34px 40px 40px}
+@media(max-width:640px){article.card{padding:24px 20px 30px}.hero h1{font-size:25px}}
+article h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+article .meta{margin-bottom:22px}
+article h2{font-size:20px;margin:38px 0 12px;line-height:1.5}
+article h3{font-size:17px;margin:26px 0 8px}
+article p{margin:14px 0}
+figure{margin:24px 0}
+figure img{width:100%;border-radius:10px;display:block}
+figcaption{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+.cover-hero{margin:-34px -40px 26px}
+@media(max-width:640px){.cover-hero{margin:-24px -20px 22px}}
+.cover-hero img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;border-radius:14px 14px 0 0}
 code{background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;line-height:1.55}
-pre code{background:none;padding:0}
-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;white-space:nowrap}
-th{background:var(--code-bg)}
-blockquote{border-left:4px solid var(--accent);margin:16px 0;padding:4px 16px;color:var(--muted)}
+pre{background:#1e2128;color:#e6e8ec;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;white-space:nowrap}
+th{background:var(--code-bg);font-weight:600}
+blockquote{border-left:4px solid var(--accent);margin:18px 0;padding:2px 16px;color:var(--muted);background:color-mix(in srgb,var(--accent) 5%,transparent);border-radius:0 8px 8px 0}
 ul,ol{padding-left:24px}
-li{margin:4px 0}
-footer.site{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:14px}
-.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:0 10px;font-size:13px;color:var(--muted);margin-right:6px}</style>
+li{margin:5px 0}
+footer.site{padding:26px 0 34px;color:var(--muted);font-size:13.5px;text-align:center}</style>
+<script>
+(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="site-title" href="/">大诚子的博客</a>
-<nav><a href="/">首页</a><a href="/about/">关于</a></nav>
+<a class="site-title" href="/">CYLater</a>
+<nav><a href="/">首页</a><a href="/about/">关于</a><button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button></nav>
 </div></header>
 <main><div class="wrap">
 
-<article>
+<article class="card">
+<figure class="cover-hero"><img src="/assets/img/free-vps-cover.jpg" alt="数据中心里一排排亮着蓝光的服务器机柜"></figure>
 <h1>2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</h1>
-<p class="meta"><time datetime="2026-12-30">2026-12-30</time> · <span class="tag">免费 VPS</span><span class="tag">服务器</span></p>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span class="tag">免费 VPS</span><span class="tag">服务器</span></p>
 
-<p>每年都有人问：有没有不要钱、不用绑信用卡的 VPS？有，但和几年前 Oracle、GCP 那种"大厂免费层"不是一回事。现在还活着的免绑卡免费 VPS，基本都是小团队或个人项目在用爱发电：配置小、库存靠抢、随时可能关停。拿来跑个监控、挂个小工具、练练手完全没问题；拿来跑正式业务，就是给自己埋雷。</p>
-<p>下面这几家是我在 2026 年 12 月底逐个打开官网核实过的状态，规格和限制都写清楚了。先说结论：<strong>没有一家是"注册即得、长期稳定"的</strong>，要么售罄等补货，要么要审核，要么只有 IPv6。心态放平，把它当羊毛薅，别当生产环境。</p>
+<p>我干运维这些年，薅免费服务器算是老毛病了。不是缺那二十块钱，就是图个乐子——白嫖来的机器跑个监控、挂个小工具，香得很。前两天又把现在还活着的几家免绑卡免费 VPS 挨个打开官网看了一遍，顺手记下来，省得你们到处翻那些互相抄来抄去的汇总帖，规格都抄过期了。</p>
+<p>先泼盆冷水：现在已经没有那种"注册完立刻给你一台、还能用好几年"的好事了。要么售罄等补货，要么要审核，要么只有 IPv6。拿来练手、跑探针、做异地备份的副本，没问题；谁要是把正式业务放上去，那纯属给自己找刺激。</p>
 
-<h2>一览表</h2>
 <table>
-<tr><th>服务商</th><th>配置</th><th>网络</th><th>地区</th><th>当前状态（2026-12-30）</th></tr>
-<tr><td>ASCS Cloud</td><td>1 vCPU / 512MB / 16GB SSD</td><td>公网 IPv6</td><td>加拿大 Onoway</td><td>售罄，等补货</td></tr>
-<tr><td>NeoHeberg</td><td>0.25 vCPU / 512MB / 5GB SSD</td><td>纯 IPv6</td><td>法国巴黎</td><td>可注册，需手动续期</td></tr>
-<tr><td>Simafri</td><td>0.5 vCPU / 512MB</td><td>公网 IPv6</td><td>—</td><td>申请审核制</td></tr>
-<tr><td>Vyce.Cloud</td><td>1 vCore / 2GB</td><td>公网 IPv6</td><td>多地区</td><td>官网当时打不开</td></tr>
+<tr><th>服务商</th><th>配置</th><th>网络</th><th>地区</th><th>我看的时候（12 月底）</th></tr>
+<tr><td>ASCS Cloud</td><td>1 vCPU / 512MB / 16GB SSD</td><td>公网 IPv6</td><td>加拿大 Onoway</td><td>售罄</td></tr>
+<tr><td>NeoHeberg</td><td>0.25 vCPU / 512MB / 5GB SSD</td><td>纯 IPv6</td><td>法国巴黎</td><td>能注册</td></tr>
+<tr><td>Simafri</td><td>0.5 vCPU / 512MB</td><td>公网 IPv6</td><td>—</td><td>申请审核</td></tr>
+<tr><td>Vyce.Cloud</td><td>1 vCore / 2GB</td><td>公网 IPv6</td><td>多地区</td><td>官网打不开</td></tr>
 </table>
 
-<h2>1. ASCS Cloud：配置最实在，但售罄</h2>
-<p>ASCS Cloud 的免费层（Free Tier）是这几家里规格写得最清楚的：1 vCPU、512MB 内存、16GB SSD、控制台访问、公网 IPv6，机房在加拿大阿尔伯塔省的 Onoway，价格 $0 / 30 天，每 30 天免费续一次。注册表单只有邮箱和密码，不要求绑卡、不要求实名，这点很干净。</p>
-<p>问题是：<strong>长期售罄</strong>。我 12 月底两次打开它的免费层页面，都是无货状态。这类免费层补货没有固定规律，只能时不时去刷，或者盯着它的公告。页面上还有共享 IPv4 NAT、IPv6 /64 子网、每日备份等付费附加项，抢的时候手别抖，别勾上。</p>
-<p>适合人群：愿意蹲补货、能接受纯 IPv6 的人。512MB 内存跑个轻量监控、状态页、小型 Docker 服务都够。</p>
+<h2>ASCS Cloud：最实在，可惜没货</h2>
+<p>这家是我最想抢到的。免费层写得明明白白：1 vCPU、512MB 内存、16GB SSD、公网 IPv6，机房在加拿大，$0 用 30 天，到期还能免费续。注册就一个邮箱加密码，不绑卡、不实名，干干净净。</p>
+<p>问题就一个：没货。我隔了几天打开两次，都是售罄。补货也没个固定时间，只能没事刷一下。哦对，它下单页有共享 IPv4、每日备份这些付费附加项，真抢到的时候手别抖，勾上了就不是免费了。</p>
 
-<h2>2. NeoHeberg：法国非营利，配置小但真免费</h2>
-<p>NeoHeberg 是法国的一个非营利托管协会，它的 VPS Free 是 0 Coins / €0，不需要银行卡，每账户一台：0.25 vCPU、512MB 内存、5GB SSD、每月 250GB 流量、1 次自动备份、root 权限、巴黎机房、隔离容器、<strong>纯公网 IPv6、没有 IPv4</strong>。系统镜像里有 Debian 13，对运维友好。</p>
-<p>几个注意事项：</p>
-<ul>
-<li><strong>需要手动续期</strong>，过期有宽限期，超时会被删除。抢到后第一件事是把续期日期记进日历。</li>
-<li><strong>明确禁止 AI/自动化代操作客户区</strong>，登录页有明文警告，违规直接永久封号。注册、续期都得自己手动点，别写脚本刷。</li>
-<li>0.25 vCPU 是真的慢，编译东西别想了，跑个小服务、做个跳板测延迟还行。</li>
-</ul>
+<h2>NeoHeberg：法国佬的免费机，配置小但真给</h2>
+<p>NeoHeberg 是法国一个非营利协会搞的，VPS Free 不要钱也不用绑卡，一个账号一台：0.25 vCPU、512MB 内存、5GB 硬盘、每月 250GB 流量，巴黎机房，纯 IPv6 没有 IPv4。有 Debian 13 镜像，这点我喜欢。</p>
+<p>0.25 核是什么概念？就是你 apt update 都得有点耐心。编译东西就别想了，跑个小服务、测测延迟还行。</p>
+<p>两个坑提前说。一是<strong>要手动续期</strong>，过期宽限几天就删机，抢到第一件事把续期日期记日历上，别回头机器没了才想起来。二是它登录页明文写着禁止用 AI 和自动化工具代操作客户区，抓到永久封号——所以续期老老实实自己点，别写脚本。</p>
 
-<h2>3. Simafri：审核制，要有域名和项目</h2>
-<p>Simafri 的免费 VPS 是 0.5 vCPU、512MB 内存、root、支持 Docker、公网 IPv6、无需信用卡、号称无到期日。听起来很好，但它不是先到先得，而是<strong>申请审核制</strong>：你要填项目域名和项目介绍，按到达顺序和空位审核；入选后会收到邮件，要求在域名上加一条 TXT 记录验证所有权，7 天内激活、选系统、加 SSH key；激活后 7 天内，你网站首页必须挂一个 "Powered by Simafri VPS" 的署名链接。申请 90 天没消息就自动结束，可以重新提交。</p>
-<p>另外表单里明确写了偏好付费域名，免费域名和子域名可能不被接受。所以这条更像抽奖：有正经小项目和自己的域名可以投一个试试，没有就别折腾了。</p>
+<figure><img src="/assets/img/free-vps-cables.jpg" alt="机柜里密密麻麻的网线" loading="lazy"><figcaption>免费机也是住这种机柜的，就是分给你的那一格小了点</figcaption></figure>
 
-<h2>4. Vyce.Cloud：规格诱人，官网当时是挂的</h2>
-<p>公开汇总里 Vyce.Cloud 的 Vps-Mini 写的是 1 vCore、2GB 内存、root SSH、公网 IPv6，用 GitHub 登录且账号需注册满 30 天、无需绑卡、需定期续期。2GB 内存是这几家里最大的。但我 12 月底多次访问它官网，返回的都是 Cloudflare 522 连接超时，根本打不开，库存情况无从核实。只能说先收藏着，等它恢复了再看，GitHub 账号注册满 30 天这个门槛倒是能挡掉一批批量注册的。</p>
+<h2>Simafri：更像抽奖</h2>
+<p>Simafri 的免费机是 0.5 vCPU、512MB 内存、能跑 Docker、公网 IPv6，号称不用信用卡、没有到期日。听着很美，但它不是先到先得，是<strong>审核制</strong>：你得填项目域名和介绍，人家看上了才给你。入选之后还要在域名上加 TXT 记录验证，7 天内激活，激活后一周内网站首页得挂个 "Powered by Simafri VPS" 的链接。</p>
+<p>而且表单里写了偏好付费域名，免费子域名可能直接被刷掉。我反正投了一份申请，就当买彩票，中了血赚，没中也不亏什么。90 天没消息申请自动作废，可以重投。</p>
 
-<h2>其他几个名字，简单提一下</h2>
-<ul>
-<li><strong>serv00</strong>：老牌免费主机，偏共享主机性质，能跑一些服务，但不是完整 VPS。</li>
-<li><strong>Weeny Cloud / GoLXC</strong>：公开汇总里出现过的小项目，规格和存活状态我还没在官网逐一核实，注册前自己先确认是否免绑卡、是否还在运营。</li>
-</ul>
-<p>提醒一句：网上很多"免费 VPS 汇总"帖子是互相抄的，规格、库存、续期规则经常过期。看到感兴趣的，一定打开官网自己确认三件事：<strong>总价是不是严格 $0、要不要绑卡、续期规则是什么</strong>。</p>
+<h2>Vyce.Cloud：规格最诱人，官网是挂的</h2>
+<p>这家公开资料写的 Vps-Mini 是 1 核 2GB，内存是几家里最大的，GitHub 登录、账号要注册满 30 天、免绑卡。结果我打开官网，Cloudflare 522，连续几天都这样。库存到底有没有我也不知道，先收藏着吧，等它活过来再说。GitHub 满 30 天这个门槛倒是挺聪明，批量注册的脚本号直接挡在门外。</p>
 
-<h2>纯 IPv6 的坑，先说清楚</h2>
-<p>上面这几家几乎都是纯 IPv6、没有公网 IPv4。这意味着：</p>
-<ul>
-<li>你本地网络如果没有 IPv6（很多家庭宽带和公司网络还是纯 IPv4），SSH 都连不上，得先解决自己的 IPv6 出口，或者用一台双栈机器当中转。</li>
-<li>对外提供服务时，纯 IPv4 的访客打不开你的站。挂状态页、博客这类要给人看的服务，前面最好套一层 CDN 或反代。</li>
-<li>有些软件和 API 只认 IPv4，装之前先确认。</li>
-</ul>
+<p>另外 serv00、Weeny、GoLXC 这些名字网上也常有人提，我还没逐个去官网核实，就不写规格了，免得误导人。你们看到感兴趣的，自己确认三件事：<strong>总价是不是严格 $0、要不要绑卡、怎么续期</strong>。</p>
 
-<h2>总结</h2>
-<p>2026 年底的免绑卡免费 VPS，现实就是：ASCS 等补货、NeoHeberg 能注册但配置小且要手动续期、Simafri 靠审核抽奖、Vyce 等官网恢复。它们适合练手、跑监控、挂小工具、做异地备份节点；<strong>不要跑正式业务，不要存唯一一份数据</strong>，免费服务说没就没，数据备份在自己手里才是真的。</p>
-<p>最后给一个我自己的抢机顺序建议：先注册 NeoHeberg 占个坑（它目前是几家里最容易真正拿到机器的），同时蹲 ASCS 的补货，有自己的域名和项目就顺手投一份 Simafri 申请，Vyce 等官网恢复后再看。抢到任何一台之后，第一件事不是装服务，而是确认三件事：续期规则和日期记进日历、SSH 密钥登录配好并关掉密码登录、数据备份方案想清楚。免费机器的生命周期完全掌握在服务商手里，今天能用不代表下个月还在，上面跑的东西要随时做好"机器没了、十分钟能在别处重建"的准备。把这点想通了，免费 VPS 就是纯赚；想不通，它就是个定时炸弹。</p>
-<p>我自己会持续盯这几家的补货和状态，有变化再更新这篇。如果你抢到了哪家，欢迎交流续期和踩坑经验。</p>
+<h2>纯 IPv6 这个坑，得提前知道</h2>
+<p>上面几家几乎全是纯 IPv6，没有公网 IPv4。这意味着你家宽带要是没 IPv6，SSH 都连不上。我自己是靠一台双栈的付费机当中转才顺手。还有就是对外挂个状态页什么的，纯 IPv4 的访客打不开，前面得套 CDN 或者反代。这些都不是大问题，就是别等机器抢到了才发现连不上，那才叫难受。</p>
+
+<h2>我自己的打法</h2>
+<p>顺序很简单：NeoHeberg 先注册占个坑，它是目前最容易真拿到机器的；ASCS 没事刷一下等补货；Simafri 有域名就投一份；Vyce 等官网恢复。</p>
+<p>最后啰嗦一句，免费机器的命捏在人家手里，今天能用不代表下个月还在。上面跑的东西，心里要有一本账：机器突然没了，我能不能十分钟在别处重建。想通这个，免费 VPS 就是纯赚；想不通，它就是个定时炸弹。数据备份放自己手里，永远。</p>
 </article>
 
 </div></main>
-<footer class="site"><div class="wrap">
-<p>© 2026 大诚子 · 运维 / 自建服务 / 服务器折腾笔记 · <a href="/about/">关于我</a></p>
-</div></footer>
+<footer class="site"><div class="wrap">© 2026 CYLater</div></footer>
 </body>
 </html>

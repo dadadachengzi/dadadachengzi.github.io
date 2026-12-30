@@ -3,70 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>关于 - 大诚子的博客</title>
-<meta name="description" content="关于大诚子：运维工程师，博客记录服务器实测、自建服务与组网折腾笔记。">
+<title>关于 | CYLater</title>
+<meta name="description" content="关于诚子：运维工程师，这里记服务器实测、自建服务和组网折腾。">
 <link rel="canonical" href="https://blog.cylater.cn/about/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="关于 - 大诚子的博客">
-<meta property="og:description" content="关于大诚子：运维工程师，博客记录服务器实测、自建服务与组网折腾笔记。">
+<meta property="og:title" content="关于 | CYLater">
+<meta property="og:description" content="关于诚子：运维工程师，这里记服务器实测、自建服务和组网折腾。">
 <meta property="og:url" content="https://blog.cylater.cn/about/">
-<meta property="og:site_name" content="大诚子的博客">
-<meta name="twitter:card" content="summary">
-<style>:root{--bg:#fdfdfd;--fg:#1a1a1a;--muted:#666;--accent:#0969da;--border:#e5e5e5;--card:#fff;--code-bg:#f6f8fa}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--border:#30363d;--card:#161b22;--code-bg:#161b22}}
+<meta property="og:site_name" content="CYLater">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#f4f5f7;--card:#fff;--fg:#1f2328;--muted:#6b7280;--accent:#2563eb;--border:#e5e7eb;--code-bg:#f3f4f6;--shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);--shadow-hover:0 12px 28px rgba(16,24,40,.12)}
+html[data-theme=dark]{--bg:#17181c;--card:#22242a;--fg:#e6e8ec;--muted:#9aa1ad;--accent:#6ea8fe;--border:#31343d;--code-bg:#2a2d34;--shadow:0 1px 3px rgba(0,0,0,.4);--shadow-hover:0 12px 28px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--border);padding:18px 0}
-header.site .wrap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.site-title{font-size:22px;font-weight:700;color:var(--fg)}
-.site-title:hover{text-decoration:none}
-nav a{margin-left:18px;color:var(--fg)}
-main{padding:32px 0 48px}
-h1{font-size:28px;line-height:1.4;margin:0 0 12px}
-h2{font-size:21px;margin:36px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
-h3{font-size:17px;margin:26px 0 8px}
-.meta{color:var(--muted);font-size:14px;margin-bottom:24px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:18px}
-.card h2{border:none;margin:0 0 6px;padding:0;font-size:20px}
-.card h2 a{color:var(--fg)}
-.card .meta{margin-bottom:8px}
-.card p{margin:0;color:var(--muted)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.site-title{font-size:19px;font-weight:700;color:var(--fg);letter-spacing:.02em}
+.site-title:hover{text-decoration:none;color:var(--accent)}
+nav{display:flex;align-items:center;gap:20px}
+nav a{color:var(--fg);font-size:15px}
+#theme-toggle{background:none;border:1px solid var(--border);border-radius:999px;width:34px;height:34px;cursor:pointer;color:var(--fg);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:36px 0 56px}
+.hero{margin:8px 0 30px}
+.hero h1{font-size:30px;margin:0 0 8px;line-height:1.35}
+.hero p{margin:0;color:var(--muted)}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:24px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.post-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.post-card .cover{display:block;aspect-ratio:16/8;overflow:hidden}
+.post-card .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.post-card:hover .cover img{transform:scale(1.03)}
+.post-card .body{padding:20px 24px 22px}
+.post-card h2{margin:0 0 8px;font-size:21px;line-height:1.45;border:none;padding:0}
+.post-card h2 a{color:var(--fg)}
+.post-card h2 a:hover{color:var(--accent);text-decoration:none}
+.post-card .summary{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.7}
+.meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);border-radius:999px;padding:1px 11px;font-size:12.5px;font-weight:500}
+article.card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:34px 40px 40px}
+@media(max-width:640px){article.card{padding:24px 20px 30px}.hero h1{font-size:25px}}
+article h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+article .meta{margin-bottom:22px}
+article h2{font-size:20px;margin:38px 0 12px;line-height:1.5}
+article h3{font-size:17px;margin:26px 0 8px}
+article p{margin:14px 0}
+figure{margin:24px 0}
+figure img{width:100%;border-radius:10px;display:block}
+figcaption{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+.cover-hero{margin:-34px -40px 26px}
+@media(max-width:640px){.cover-hero{margin:-24px -20px 22px}}
+.cover-hero img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;border-radius:14px 14px 0 0}
 code{background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;line-height:1.55}
-pre code{background:none;padding:0}
-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;white-space:nowrap}
-th{background:var(--code-bg)}
-blockquote{border-left:4px solid var(--accent);margin:16px 0;padding:4px 16px;color:var(--muted)}
+pre{background:#1e2128;color:#e6e8ec;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;white-space:nowrap}
+th{background:var(--code-bg);font-weight:600}
+blockquote{border-left:4px solid var(--accent);margin:18px 0;padding:2px 16px;color:var(--muted);background:color-mix(in srgb,var(--accent) 5%,transparent);border-radius:0 8px 8px 0}
 ul,ol{padding-left:24px}
-li{margin:4px 0}
-footer.site{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:14px}
-.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:0 10px;font-size:13px;color:var(--muted);margin-right:6px}</style>
+li{margin:5px 0}
+footer.site{padding:26px 0 34px;color:var(--muted);font-size:13.5px;text-align:center}</style>
+<script>
+(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="site-title" href="/">大诚子的博客</a>
-<nav><a href="/">首页</a><a href="/about/">关于</a></nav>
+<a class="site-title" href="/">CYLater</a>
+<nav><a href="/">首页</a><a href="/about/">关于</a><button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button></nav>
 </div></header>
 <main><div class="wrap">
 
+<article class="card">
 <h1>关于</h1>
-<p class="meta">大诚子 · 运维工程师</p>
-<p>我是大诚子，干运维的。日常和服务器、网络、自建服务打交道，喜欢把折腾过程记下来，省得下次再踩同一个坑。</p>
-<p>这个博客主要写三类东西：</p>
-<ul>
-<li><strong>服务器选购与实测</strong>：便宜好用的 VPS、免费资源盘点，只写自己真用过或官网核实过的。</li>
-<li><strong>自建服务</strong>：Docker、监控、备份、状态页，把数据掌握在自己手里。</li>
-<li><strong>组网与工具</strong>：Tailscale、内网穿透、运维小技巧。</li>
-</ul>
-<p>博客托管在 GitHub Pages，域名 blog.cylater.cn。文章都是个人经验，不构成购买建议；免费服务随时可能关停，重要数据请自己备份。</p>
+<p>我是诚子，干运维的。平时跟服务器、网络、自建服务打交道，喜欢折腾，也喜欢薅点免费资源。</p>
+<p>这里记的东西大概就三类：服务器选购和实测（只写自己真用过、或者去官网核实过的）、自建服务的玩法、组网和运维小技巧。写下来主要是给自己备忘，顺便要是能帮到路过的人，那就更好了。</p>
+<p>文章都是个人经验，不构成购买建议。免费服务说没就没，重要数据记得自己备份——这话我每篇都想说。</p>
+</article>
 
 </div></main>
-<footer class="site"><div class="wrap">
-<p>© 2026 大诚子 · 运维 / 自建服务 / 服务器折腾笔记 · <a href="/about/">关于我</a></p>
-</div></footer>
+<footer class="site"><div class="wrap">© 2026 CYLater</div></footer>
 </body>
 </html>

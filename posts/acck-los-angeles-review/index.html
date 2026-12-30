@@ -3,115 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACCK 洛杉矶服务器长期使用实测 - 大诚子的博客</title>
-<meta name="description" content="ACCK 洛杉矶 1 核 1G 服务器 ¥19.99/月长期使用实测：连续运行 135 天的稳定性、流量、自动续费体验与适合人群。">
+<title>ACCK 洛杉矶服务器用了几个月，说说真实感受 | CYLater</title>
+<meta name="description" content="ACCK 洛杉矶 1 核 1G ¥19.99/月用了几个月：135 天没重启的稳定性、自动续费体验和缺点。">
 <link rel="canonical" href="https://blog.cylater.cn/posts/acck-los-angeles-review/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ACCK 洛杉矶服务器长期使用实测 - 大诚子的博客">
-<meta property="og:description" content="ACCK 洛杉矶 1 核 1G 服务器 ¥19.99/月长期使用实测：连续运行 135 天的稳定性、流量、自动续费体验与适合人群。">
+<meta property="og:title" content="ACCK 洛杉矶服务器用了几个月，说说真实感受 | CYLater">
+<meta property="og:description" content="ACCK 洛杉矶 1 核 1G ¥19.99/月用了几个月：135 天没重启的稳定性、自动续费体验和缺点。">
 <meta property="og:url" content="https://blog.cylater.cn/posts/acck-los-angeles-review/">
-<meta property="og:site_name" content="大诚子的博客">
+<meta property="og:site_name" content="CYLater">
 <meta property="article:published_time" content="2026-12-30">
-<meta name="twitter:card" content="summary">
-<style>:root{--bg:#fdfdfd;--fg:#1a1a1a;--muted:#666;--accent:#0969da;--border:#e5e5e5;--card:#fff;--code-bg:#f6f8fa}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--border:#30363d;--card:#161b22;--code-bg:#161b22}}
+<meta property="og:image" content="https://blog.cylater.cn/assets/img/acck-la-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#f4f5f7;--card:#fff;--fg:#1f2328;--muted:#6b7280;--accent:#2563eb;--border:#e5e7eb;--code-bg:#f3f4f6;--shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);--shadow-hover:0 12px 28px rgba(16,24,40,.12)}
+html[data-theme=dark]{--bg:#17181c;--card:#22242a;--fg:#e6e8ec;--muted:#9aa1ad;--accent:#6ea8fe;--border:#31343d;--code-bg:#2a2d34;--shadow:0 1px 3px rgba(0,0,0,.4);--shadow-hover:0 12px 28px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--border);padding:18px 0}
-header.site .wrap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.site-title{font-size:22px;font-weight:700;color:var(--fg)}
-.site-title:hover{text-decoration:none}
-nav a{margin-left:18px;color:var(--fg)}
-main{padding:32px 0 48px}
-h1{font-size:28px;line-height:1.4;margin:0 0 12px}
-h2{font-size:21px;margin:36px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
-h3{font-size:17px;margin:26px 0 8px}
-.meta{color:var(--muted);font-size:14px;margin-bottom:24px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:18px}
-.card h2{border:none;margin:0 0 6px;padding:0;font-size:20px}
-.card h2 a{color:var(--fg)}
-.card .meta{margin-bottom:8px}
-.card p{margin:0;color:var(--muted)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.site-title{font-size:19px;font-weight:700;color:var(--fg);letter-spacing:.02em}
+.site-title:hover{text-decoration:none;color:var(--accent)}
+nav{display:flex;align-items:center;gap:20px}
+nav a{color:var(--fg);font-size:15px}
+#theme-toggle{background:none;border:1px solid var(--border);border-radius:999px;width:34px;height:34px;cursor:pointer;color:var(--fg);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:36px 0 56px}
+.hero{margin:8px 0 30px}
+.hero h1{font-size:30px;margin:0 0 8px;line-height:1.35}
+.hero p{margin:0;color:var(--muted)}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:24px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.post-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.post-card .cover{display:block;aspect-ratio:16/8;overflow:hidden}
+.post-card .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.post-card:hover .cover img{transform:scale(1.03)}
+.post-card .body{padding:20px 24px 22px}
+.post-card h2{margin:0 0 8px;font-size:21px;line-height:1.45;border:none;padding:0}
+.post-card h2 a{color:var(--fg)}
+.post-card h2 a:hover{color:var(--accent);text-decoration:none}
+.post-card .summary{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.7}
+.meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);border-radius:999px;padding:1px 11px;font-size:12.5px;font-weight:500}
+article.card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:34px 40px 40px}
+@media(max-width:640px){article.card{padding:24px 20px 30px}.hero h1{font-size:25px}}
+article h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+article .meta{margin-bottom:22px}
+article h2{font-size:20px;margin:38px 0 12px;line-height:1.5}
+article h3{font-size:17px;margin:26px 0 8px}
+article p{margin:14px 0}
+figure{margin:24px 0}
+figure img{width:100%;border-radius:10px;display:block}
+figcaption{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+.cover-hero{margin:-34px -40px 26px}
+@media(max-width:640px){.cover-hero{margin:-24px -20px 22px}}
+.cover-hero img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;border-radius:14px 14px 0 0}
 code{background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;line-height:1.55}
-pre code{background:none;padding:0}
-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;white-space:nowrap}
-th{background:var(--code-bg)}
-blockquote{border-left:4px solid var(--accent);margin:16px 0;padding:4px 16px;color:var(--muted)}
+pre{background:#1e2128;color:#e6e8ec;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;white-space:nowrap}
+th{background:var(--code-bg);font-weight:600}
+blockquote{border-left:4px solid var(--accent);margin:18px 0;padding:2px 16px;color:var(--muted);background:color-mix(in srgb,var(--accent) 5%,transparent);border-radius:0 8px 8px 0}
 ul,ol{padding-left:24px}
-li{margin:4px 0}
-footer.site{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:14px}
-.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:0 10px;font-size:13px;color:var(--muted);margin-right:6px}</style>
+li{margin:5px 0}
+footer.site{padding:26px 0 34px;color:var(--muted);font-size:13.5px;text-align:center}</style>
+<script>
+(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="site-title" href="/">大诚子的博客</a>
-<nav><a href="/">首页</a><a href="/about/">关于</a></nav>
+<a class="site-title" href="/">CYLater</a>
+<nav><a href="/">首页</a><a href="/about/">关于</a><button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button></nav>
 </div></header>
 <main><div class="wrap">
 
-<article>
-<h1>ACCK 洛杉矶服务器长期使用实测</h1>
-<p class="meta"><time datetime="2026-12-30">2026-12-30</time> · <span class="tag">VPS 实测</span><span class="tag">洛杉矶</span></p>
+<article class="card">
+<figure class="cover-hero"><img src="/assets/img/acck-la-cover.jpg" alt="洛杉矶夜景天际线"></figure>
+<h1>ACCK 洛杉矶服务器用了几个月，说说真实感受</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span class="tag">VPS 实测</span><span class="tag">洛杉矶</span></p>
 
-<p>这台 ACCK 洛杉矶机器我已经连续用了几个月，中间自动续费了好几次，一直没出过需要我半夜爬起来处理的问题。这篇不跑分、不贴测速图，就从一个运维日常使用的角度，聊聊它的配置、稳定性、计费方式，以及它到底适合谁、不适合谁。</p>
+<p>先交代背景：我手里长期养着一台 ACCK 的洛杉矶机器，19 块 9 一个月。免费机我也薅，但主力服务我还是习惯放付费机上，图个踏实。这台用了几个月，自动续费扣了好几次，我基本没管过它。今天登上去瞄了一眼，顺手写写感受，不跑分不测速，那些数字看看就好，我就说日常用起来怎么样。</p>
 
-<h2>配置和价格</h2>
 <table>
 <tr><th>项目</th><th>参数</th></tr>
 <tr><td>CPU / 内存</td><td>1 核 / 1GB</td></tr>
 <tr><td>硬盘</td><td>10GB SSD</td></tr>
-<tr><td>带宽</td><td>1000 Mbps</td></tr>
-<tr><td>流量</td><td>1000GB / 月</td></tr>
+<tr><td>带宽 / 流量</td><td>1000 Mbps / 每月 1000GB</td></tr>
 <tr><td>价格</td><td>¥19.99 / 月</td></tr>
-<tr><td>机房</td><td>美国洛杉矶</td></tr>
-<tr><td>系统</td><td>Debian 11（我装的版本）</td></tr>
+<tr><td>系统</td><td>Debian 11（我装的）</td></tr>
 </table>
-<p>¥19.99 一个月，1 核 1G，这个价位在洛杉矶机器里属于便宜但不离谱的区间。1000GB 月流量对个人用途非常宽裕，我日常用下来一个月也就几百 GB 出头，流量从来没成为瓶颈。带宽标的是 1000 Mbps，实际体验上跑满不满我没专门测过，日常 SSH、拉镜像、同步文件都没有明显卡顿感——这种机器的定位本来就不是大带宽下载机。</p>
 
-<h2>长期运行状态</h2>
-<p>写这篇之前我刚登上去看过一眼：机器连续运行 <strong>135 天</strong>没有重启过，负载长期在 0.07 左右，内存总共约 978MB、已用约 269MB，根分区 9.9GB 用了 33%。也就是说我上面跑的那几个轻量服务，对这台机器来说基本是闲置状态。</p>
-<p>135 天不重启、不掉线，对一台二十块钱的机器来说，这个稳定性是超出预期的。期间我没有收到过宕机通知，也没有遇到过 IP 被封、需要换 IP 的情况（当然这和我只跑正经服务有关，拿它干灰产的人不在讨论范围内）。</p>
+<h2>135 天没重启过</h2>
+<p>这是我最满意的一点。刚才上去看，uptime 135 天，负载 0.07 左右，内存用了 269MB 上下，硬盘用了三成。说白了，我上面跑那几个小服务，对它来说跟闲置没区别。</p>
+<p>二十块钱的机器，四个多月不掉线、没收到过宕机通知、IP 也没被封过，这个稳定性我挑不出毛病。当然我跑的都是正经服务，拿它干灰产的别来问我封不封 IP。</p>
+<p>流量每月 1000GB，我一个月也就用几百 GB，从来没操心过。带宽标的千兆，实际能跑多少我没测，日常 SSH、拉 Docker 镜像、同步文件都没觉得卡，这就够了。</p>
 
-<h2>计费和续费：省心是它最大的优点</h2>
-<p>ACCK 是预付费余额模式：支付宝充值到账户余额，服务器开自动续费，到期自动从余额扣 ¥19.99。我一般一次充几十块，够扣两三个月，基本不用惦记续费这件事。控制台能看到余额、到期时间、流量用量和重置时间，信息给得挺全。</p>
-<p>账号安全方面，它支持两步验证（TOTP）、Passkey 和 Telegram 绑定登录。建议把两步验证打开，密码登录时多输一个验证码，换来账号安全，值。</p>
+<figure><img src="/assets/img/acck-server-wires.jpg" alt="服务器机柜里的光纤线缆" loading="lazy"><figcaption>机房长啥样跟咱没关系，稳定就行</figcaption></figure>
+
+<h2>续费是真的省心</h2>
+<p>它家是余额制，支付宝充钱进去，开自动续费，到期自动扣 19.99。我一般一次充几十块，管两三个月，平时根本想不起来这回事。账单页每笔扣费都列得清清楚楚，几个月了没涨过价，也没莫名其妙多扣过钱。账户里我也不多留余额，充多少自己说了算。</p>
+<p>安全方面支持两步验证、Passkey，还能绑 Telegram 登录。我把两步验证开着，登录多输个验证码而已。</p>
 <!-- TODO: 推广/联盟链接占位，后续把下方链接替换为 ACCK 推广中心生成的专属链接 -->
-<p>官网地址：<a href="https://acck.io" rel="nofollow noopener" target="_blank">acck.io</a>，注册后在控制台选洛杉矶的套餐即可。</p>
+<p>想试的自己去官网看：<a href="https://acck.io" rel="nofollow noopener" target="_blank">acck.io</a>，选洛杉矶的套餐就行。</p>
 
-<h2>我拿它跑什么</h2>
-<ul>
-<li>几个轻量自建服务的落脚点，配合 Tailscale 组网，家里和云上互通（具体玩法我写了另一篇《<a href="/posts/tailscale-guide/">Tailscale 组网实战</a>》）。</li>
-<li>异地备份节点：重要配置和脚本往这边同步一份，家里设备全挂了还有一份在云上。</li>
-<li>出差在外时的 SSH 跳板和临时测试环境。</li>
-</ul>
-<p>1GB 内存跑这些绰绰有余，但如果你想跑数据库、Java 服务或者一堆 Docker 容器，1G 会很紧，要么加钱升配置，要么换别家大内存机器。</p>
+<h2>我拿它干嘛</h2>
+<p>主要三件事：几个轻量自建服务的落脚点；异地备份，重要配置和脚本往这边同步一份，家里设备全挂了云上还有；出差的时候当 SSH 跳板。它跟我家里的小主机、手机都在同一个 Tailscale 网络里，互相访问跟局域网一样，这个玩法我单独写了一篇<a href="/posts/tailscale-guide/">组网的文章</a>。</p>
+<p>1GB 内存跑这些绰绰有余。Debian 本身占用就低，系统从开通到现在我没重装过，就做做安全更新。等 Debian 11 彻底停支持了，我再找个时间升级，到时候再记一笔。</p>
 
-<h2>缺点也说清楚</h2>
-<ul>
-<li><strong>配置上限低</strong>：1 核 1G / 10GB 硬盘就是入门档，磁盘涨得快的话要勤清理日志和镜像。</li>
-<li><strong>没有 API</strong>：账号设置里没有 API 令牌功能，想用脚本自动查余额、查到期只能走网页。好在自动续费开着，平时也不用查。</li>
-<li><strong>洛杉矶延迟</strong>：物理距离摆在那，国内直连延迟肯定比香港、日本机器高。跑服务没问题，拿来打游戏或者对延迟敏感的场景不合适。</li>
-<li><strong>小厂商风险</strong>：和大厂比，ACCK 的体量小，长期存续的不确定性更高。重要数据别只放这一份，备份习惯要养成。</li>
-</ul>
+<h2>缺点也得说</h2>
+<p>配置上限就摆在那，1 核 1G、10GB 硬盘，想跑数据库、Java 或者一堆容器，紧得很。日志和镜像得勤清理，不然硬盘先满给你看。</p>
+<p>没有 API 令牌，想写脚本自动查余额查到期，门都没有，只能登网页。好在自动续费开着，平时也不用查，这点我忍了。</p>
+<p>洛杉矶延迟摆在那，国内直连肯定不如香港日本。跑服务没问题，打游戏就别想了。还有就是小厂商嘛，体量跟大厂没法比，哪天不干了也不是不可能，所以重要数据我从来不在这一份上吊死。</p>
 
 <h2>适合谁</h2>
-<p>适合：想花二十块钱有个美西落脚点的人——跑轻量自建服务、做备份节点、组网中转、练 Linux 和 Docker。自动续费 + 支付宝充值对国内用户很友好，省心程度拉满。</p>
-<p>不适合：需要大内存/大硬盘、需要 API 自动化管理、需要低延迟、或者要跑正式业务且不能接受小厂商风险的人。这类需求老老实实上大厂或者加预算。</p>
-<h2>和免费机器怎么分工</h2>
-<p>我同时也在薅各种免费 VPS，但两者的定位完全不同：免费机器跑的是"没了也不心疼"的东西，比如临时测试、监控探针、异地备份的副本；ACCK 这台付费机器跑的是"我希望它一直在"的东西。二十块钱买的其实不是那 1 核 1G，而是确定性——不用蹲补货、不用手动续期、不用担心服务商哪天跑路关停、IP 和数据都在自己掌控里。对运维来说，这种确定性往往比多一倍的配置更值钱。预算有限的话，我的建议是：主力服务放一台便宜稳定的付费机，免费机器当外围和练兵场，两条腿走路。</p>
-<p>还有一个小细节值得提：这台机器我从开通到现在没有重装过系统，Debian 11 一直用到现在，期间只做常规的安全更新。1GB 内存跑 Debian 相当从容，系统本身占用很低，剩下的资源足够几个轻量服务分。等 Debian 11 彻底结束支持，我会找个窗口升级或者重装，到时候再单独写一篇记录过程。</p>
-<p>续费价格方面，这几个月一直是 ¥19.99 没有涨过价，余额扣费记录在账单页都能查到，每一笔清清楚楚。这种透明度对小厂商来说是加分项，至少不用担心莫名其妙多扣钱。充值也不用绑卡，支付宝扫码就完事，充多少自己控制，账户里不留太多余额，风险敞口天然就小。</p>
-<p>总结一句：¥19.99/月买 135 天不掉线的省心，我觉得值。它不是性能怪兽，但作为一台"开着就不用管"的机器，合格了。后面如果配置、价格或者稳定性有变化，我会回来更新这篇，免得误导后来人。</p>
+<p>想花二十块钱在美西有个落脚点，跑轻量服务、做备份、组网中转、练 Linux 的，这台挺合适，支付宝加自动续费对国内用户太友好了。需要大内存、要 API、要低延迟、跑正式业务的，加预算上大厂，别在这纠结。</p>
+<p>我自己的分工一直是：免费机跑"没了也不心疼"的东西，付费机跑"我希望它一直在"的东西。二十块买的其实不是那 1 核 1G，是确定性。不用蹲补货，不用记着手动续期，不用担心哪天醒来机器没了。对我这种懒人来说，这钱花得值。</p>
 </article>
 
 </div></main>
-<footer class="site"><div class="wrap">
-<p>© 2026 大诚子 · 运维 / 自建服务 / 服务器折腾笔记 · <a href="/about/">关于我</a></p>
-</div></footer>
+<footer class="site"><div class="wrap">© 2026 CYLater</div></footer>
 </body>
 </html>

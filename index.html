@@ -3,80 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>大诚子的博客 - 运维 / 服务器 / 自建服务笔记</title>
-<meta name="description" content="运维工程师大诚子的博客：免费 VPS 盘点、服务器实测、Tailscale 组网与自建服务折腾笔记。">
+<title>CYLater | 运维 · 服务器 · 自建服务</title>
+<meta name="description" content="CYLater：运维折腾笔记。免费 VPS 盘点、服务器实测、Tailscale 组网与自建服务。">
 <link rel="canonical" href="https://blog.cylater.cn/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="大诚子的博客 - 运维 / 服务器 / 自建服务笔记">
-<meta property="og:description" content="运维工程师大诚子的博客：免费 VPS 盘点、服务器实测、Tailscale 组网与自建服务折腾笔记。">
+<meta property="og:title" content="CYLater | 运维 · 服务器 · 自建服务">
+<meta property="og:description" content="CYLater：运维折腾笔记。免费 VPS 盘点、服务器实测、Tailscale 组网与自建服务。">
 <meta property="og:url" content="https://blog.cylater.cn/">
-<meta property="og:site_name" content="大诚子的博客">
-<meta name="twitter:card" content="summary">
-<style>:root{--bg:#fdfdfd;--fg:#1a1a1a;--muted:#666;--accent:#0969da;--border:#e5e5e5;--card:#fff;--code-bg:#f6f8fa}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--border:#30363d;--card:#161b22;--code-bg:#161b22}}
+<meta property="og:site_name" content="CYLater">
+<meta property="og:image" content="https://blog.cylater.cn/assets/img/free-vps-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#f4f5f7;--card:#fff;--fg:#1f2328;--muted:#6b7280;--accent:#2563eb;--border:#e5e7eb;--code-bg:#f3f4f6;--shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);--shadow-hover:0 12px 28px rgba(16,24,40,.12)}
+html[data-theme=dark]{--bg:#17181c;--card:#22242a;--fg:#e6e8ec;--muted:#9aa1ad;--accent:#6ea8fe;--border:#31343d;--code-bg:#2a2d34;--shadow:0 1px 3px rgba(0,0,0,.4);--shadow-hover:0 12px 28px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--border);padding:18px 0}
-header.site .wrap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.site-title{font-size:22px;font-weight:700;color:var(--fg)}
-.site-title:hover{text-decoration:none}
-nav a{margin-left:18px;color:var(--fg)}
-main{padding:32px 0 48px}
-h1{font-size:28px;line-height:1.4;margin:0 0 12px}
-h2{font-size:21px;margin:36px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
-h3{font-size:17px;margin:26px 0 8px}
-.meta{color:var(--muted);font-size:14px;margin-bottom:24px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:18px}
-.card h2{border:none;margin:0 0 6px;padding:0;font-size:20px}
-.card h2 a{color:var(--fg)}
-.card .meta{margin-bottom:8px}
-.card p{margin:0;color:var(--muted)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.site-title{font-size:19px;font-weight:700;color:var(--fg);letter-spacing:.02em}
+.site-title:hover{text-decoration:none;color:var(--accent)}
+nav{display:flex;align-items:center;gap:20px}
+nav a{color:var(--fg);font-size:15px}
+#theme-toggle{background:none;border:1px solid var(--border);border-radius:999px;width:34px;height:34px;cursor:pointer;color:var(--fg);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:36px 0 56px}
+.hero{margin:8px 0 30px}
+.hero h1{font-size:30px;margin:0 0 8px;line-height:1.35}
+.hero p{margin:0;color:var(--muted)}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:24px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.post-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.post-card .cover{display:block;aspect-ratio:16/8;overflow:hidden}
+.post-card .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.post-card:hover .cover img{transform:scale(1.03)}
+.post-card .body{padding:20px 24px 22px}
+.post-card h2{margin:0 0 8px;font-size:21px;line-height:1.45;border:none;padding:0}
+.post-card h2 a{color:var(--fg)}
+.post-card h2 a:hover{color:var(--accent);text-decoration:none}
+.post-card .summary{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.7}
+.meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);border-radius:999px;padding:1px 11px;font-size:12.5px;font-weight:500}
+article.card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:34px 40px 40px}
+@media(max-width:640px){article.card{padding:24px 20px 30px}.hero h1{font-size:25px}}
+article h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+article .meta{margin-bottom:22px}
+article h2{font-size:20px;margin:38px 0 12px;line-height:1.5}
+article h3{font-size:17px;margin:26px 0 8px}
+article p{margin:14px 0}
+figure{margin:24px 0}
+figure img{width:100%;border-radius:10px;display:block}
+figcaption{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+.cover-hero{margin:-34px -40px 26px}
+@media(max-width:640px){.cover-hero{margin:-24px -20px 22px}}
+.cover-hero img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;border-radius:14px 14px 0 0}
 code{background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;line-height:1.55}
-pre code{background:none;padding:0}
-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;white-space:nowrap}
-th{background:var(--code-bg)}
-blockquote{border-left:4px solid var(--accent);margin:16px 0;padding:4px 16px;color:var(--muted)}
+pre{background:#1e2128;color:#e6e8ec;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;white-space:nowrap}
+th{background:var(--code-bg);font-weight:600}
+blockquote{border-left:4px solid var(--accent);margin:18px 0;padding:2px 16px;color:var(--muted);background:color-mix(in srgb,var(--accent) 5%,transparent);border-radius:0 8px 8px 0}
 ul,ol{padding-left:24px}
-li{margin:4px 0}
-footer.site{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:14px}
-.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:0 10px;font-size:13px;color:var(--muted);margin-right:6px}</style>
+li{margin:5px 0}
+footer.site{padding:26px 0 34px;color:var(--muted);font-size:13.5px;text-align:center}</style>
+<script>
+(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="site-title" href="/">大诚子的博客</a>
-<nav><a href="/">首页</a><a href="/about/">关于</a></nav>
+<a class="site-title" href="/">CYLater</a>
+<nav><a href="/">首页</a><a href="/about/">关于</a><button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button></nav>
 </div></header>
 <main><div class="wrap">
 
-<h1>大诚子的博客</h1>
-<p class="meta">运维工程师的折腾笔记：服务器、自建服务、组网与免费资源。</p>
+<div class="hero">
+<h1>CYLater</h1>
+<p>运维 · 服务器 · 自建服务。折腾完顺手记一笔，省得下次再踩同一个坑。</p>
+</div>
 
-<div class="card">
+<div class="post-card">
+<a class="cover" href="/posts/free-vps-2026/"><img src="/assets/img/free-vps-cover.jpg" alt="数据中心服务器机柜" loading="lazy"></a>
+<div class="body">
 <h2><a href="/posts/free-vps-2026/">2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</a></h2>
-<p class="meta"><time datetime="2026-12-30">2026-12-30</time></p>
-<p>ASCS Cloud、NeoHeberg、Simafri、Vyce.Cloud 逐个官网核实：规格、库存、续期规则和纯 IPv6 的坑，一次说清。</p>
+<p class="summary">ASCS、NeoHeberg、Simafri、Vyce 挨个打开官网看了一遍：谁没货、谁要审核、谁官网是挂的，还有纯 IPv6 的坑。</p>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span class="tag">免费 VPS</span><span class="tag">服务器</span></p>
+</div>
 </div>
 
-<div class="card">
-<h2><a href="/posts/acck-los-angeles-review/">ACCK 洛杉矶服务器长期使用实测</a></h2>
-<p class="meta"><time datetime="2026-12-30">2026-12-30</time></p>
-<p>¥19.99/月的 1 核 1G 洛杉矶机器，连续运行 135 天的真实体验：稳定性、自动续费、适合谁不适合谁。</p>
+<div class="post-card">
+<a class="cover" href="/posts/acck-los-angeles-review/"><img src="/assets/img/acck-la-cover.jpg" alt="洛杉矶夜景" loading="lazy"></a>
+<div class="body">
+<h2><a href="/posts/acck-los-angeles-review/">ACCK 洛杉矶服务器用了几个月，说说真实感受</a></h2>
+<p class="summary">19 块 9 一个月的 1 核 1G，135 天没重启。稳定性、自动续费、缺点，都聊聊。</p>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span class="tag">VPS 实测</span><span class="tag">洛杉矶</span></p>
+</div>
 </div>
 
-<div class="card">
-<h2><a href="/posts/tailscale-guide/">Tailscale 组网实战：把家里和云服务器连成一个内网</a></h2>
-<p class="meta"><time datetime="2026-12-30">2026-12-30</time></p>
-<p>从安装、MagicDNS 到子网路由和出口节点，把家里设备、云服务器和手机连成一个随身内网。</p>
+<div class="post-card">
+<a class="cover" href="/posts/tailscale-guide/"><img src="/assets/img/tailscale-cover.jpg" alt="路由器和网线" loading="lazy"></a>
+<div class="body">
+<h2><a href="/posts/tailscale-guide/">Tailscale 组网：把家里和云服务器连成一个内网</a></h2>
+<p class="summary">SSH 只走内网、子网路由、出口节点，还有我踩过的几个坑。出门在外跟坐家里一样。</p>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span class="tag">Tailscale</span><span class="tag">组网</span></p>
+</div>
 </div>
 
 </div></main>
-<footer class="site"><div class="wrap">
-<p>© 2026 大诚子 · 运维 / 自建服务 / 服务器折腾笔记 · <a href="/about/">关于我</a></p>
-</div></footer>
+<footer class="site"><div class="wrap">© 2026 CYLater</div></footer>
 </body>
 </html>

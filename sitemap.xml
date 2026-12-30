@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://blog.cylater.cn/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/posts/uptime-kuma-guide/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/posts/vaultwarden-guide/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/posts/free-vps-2026/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/posts/acck-los-angeles-review/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/posts/tailscale-guide/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/about/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/tags/uptime-kuma/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/tags/vaultwarden/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/tags/docker/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/tags/monitoring/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/tags/password-manager/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/free-vps/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/vps-review/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/los-angeles/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/tailscale/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/self-hosted/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/categories/self-hosting/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/categories/servers-vps/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/categories/networking/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你 | CYLater</title>
+<meta name="description" content="Uptime Kuma 自建监控教程：Docker Compose 部署、HTTP/TCP/Ping/Push 监控类型、90 多种通知渠道、公开状态页、反向代理 HTTPS 与安全加固。">
+<link rel="canonical" href="https://blog.cylater.cn/posts/uptime-kuma-guide/">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS" href="https://blog.cylater.cn/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你 | CYLater">
+<meta property="og:description" content="Uptime Kuma 自建监控教程：Docker Compose 部署、HTTP/TCP/Ping/Push 监控类型、90 多种通知渠道、公开状态页、反向代理 HTTPS 与安全加固。">
+<meta property="og:url" content="https://blog.cylater.cn/posts/uptime-kuma-guide/">
+<meta property="og:site_name" content="CYLater">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="og:image" content="https://blog.cylater.cn/assets/img/uptime-kuma-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#f3f6fa;--bg-soft:#edf2f7;--surface:#fff;--surface-2:#f8fafc;--border:#e4eaf1;--border-strong:#d3dde8;--text:#101a2c;--text-2:#47586c;--text-3:#8fa1b5;--accent:#0d9bd8;--accent-strong:#0277b6;--accent-soft:#e1f3fc;--code-bg:#1d2a3d;--shadow-sm:0 1px 2px rgba(15,35,60,.05),0 2px 8px rgba(15,35,60,.04);--shadow:0 10px 30px rgba(15,35,60,.10);--radius:14px}
+html[data-theme=dark]{--bg:#0a1220;--bg-soft:#0f1a2c;--surface:#111e33;--surface-2:#16263e;--border:#1e3049;--border-strong:#2a405e;--text:#e8eff8;--text-2:#a9bace;--text-3:#6e8299;--accent:#3cbdf5;--accent-strong:#82d4fb;--accent-soft:rgba(60,189,245,.14);--code-bg:#0c1728;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow:0 12px 34px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+img{max-width:100%}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+header.site{position:sticky;top:0;z-index:100;height:64px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--border)}
+header.site .container{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--accent),#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;box-shadow:0 4px 12px rgba(13,155,216,.35)}
+.brand:hover{color:var(--accent)}
+nav{display:flex;align-items:center;gap:2px;flex:1}
+nav a{color:var(--text-2);font-size:14px;font-weight:500;padding:7px 13px;border-radius:9px}
+nav a:hover,nav a.active{color:var(--accent);background:var(--accent-soft)}
+#theme-toggle{margin-left:auto;width:36px;height:36px;border:1px solid var(--border);background:var(--surface);border-radius:10px;cursor:pointer;color:var(--text-2);font-size:15px;display:flex;align-items:center;justify-content:center}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+main{padding:30px 0 60px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.layout.narrow{grid-template-columns:minmax(0,1fr) 280px}
+@media(max-width:960px){.layout,.layout.narrow{grid-template-columns:1fr}.sidebar{position:static!important}}
+.hero{margin:4px 0 22px}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;line-height:1.25}
+.hero p{margin:0;color:var(--text-2);font-size:14.5px}
+.post-list{display:flex;flex-direction:column;gap:16px}
+.post-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.post-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong)}
+.post-card .cover{display:block;aspect-ratio:16/10;align-self:start;border-radius:10px;overflow:hidden;background:var(--bg-soft);position:relative}
+.post-card .cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s}
+.post-card .cover img[src*="free-vps-cover2"]{object-position:center 8%}
+.post-card:hover .cover img{transform:scale(1.04)}
+.cover .cat-badge{position:absolute;top:10px;left:10px;background:rgba(2,10,24,.58);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
+.post-card .body{display:flex;flex-direction:column;min-width:0}
+.meta{color:var(--text-3);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.meta .cat{color:var(--accent-strong);font-weight:600}
+.post-card h2{margin:8px 0;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.post-card h2 a{color:var(--text)}
+.post-card h2 a:hover{color:var(--accent)}
+.post-card .summary{margin:0;color:var(--text-2);font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-card .foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.read-more{color:var(--accent);font-size:13px;font-weight:600}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:2px 11px;font-size:12px;font-weight:600}
+.sidebar{display:flex;flex-direction:column;gap:18px;position:sticky;top:88px}
+.widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px}
+.widget h3{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.widget h3::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--accent)}
+.widget p{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.75}
+.cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cat-list a{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:8px;color:var(--text-2);font-size:13.5px}
+.cat-list a:hover{background:var(--accent-soft);color:var(--accent)}
+.cat-list em{background:var(--bg-soft);color:var(--text-3);border-radius:99px;min-width:24px;text-align:center;padding:1px 7px;font-size:11.5px;font-style:normal}
+.recent-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.recent-list a{font-size:13.5px;font-weight:600;line-height:1.55;display:block}
+.recent-list time{color:var(--text-3);font-size:12px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+article.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm);padding:36px 42px 34px}
+@media(max-width:640px){article.card{padding:22px 18px}.container{padding:0 14px}header.site .container{gap:8px}.brand{font-size:17px;gap:7px;flex:none}.brand .mark{width:25px;height:25px;font-size:13px;border-radius:7px}nav{flex:1;min-width:0;flex-wrap:nowrap;gap:0;justify-content:flex-end}nav a{white-space:nowrap;padding:6px 7px;font-size:13px;flex:none}#theme-toggle{flex:none;margin-left:0;width:33px;height:33px}.post-card{grid-template-columns:1fr;gap:12px;padding:12px}.post-card .cover{aspect-ratio:auto;height:150px}.post-card h2{font-size:17px;margin:6px 0}.post-card .foot{padding-top:10px}.read-more{white-space:nowrap;flex:none}.hero h1{font-size:24px}main{padding:22px 0 44px}}
+@media(max-width:430px){.container{padding:0 10px}header.site .container{gap:5px}.brand{font-size:15.5px}.brand .mark{display:none}nav a{padding:5px 5px;font-size:12.5px}#theme-toggle{width:30px;height:30px;border-radius:8px;font-size:13px}}
+article .cat-chip{display:inline-flex;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600;margin-bottom:14px}
+article h1{font-size:clamp(25px,3vw,32px);font-weight:780;letter-spacing:-.025em;line-height:1.35;margin:0}
+article .meta{margin-top:14px;padding-bottom:20px;border-bottom:1px solid var(--border);font-size:13px;gap:8px 18px}
+.article-body{font-size:16px;line-height:1.9;color:var(--text)}
+.article-body h2{font-size:21px;font-weight:750;margin:40px 0 12px;line-height:1.45;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.article-body h3{font-size:17.5px;margin:28px 0 8px}
+.article-body p{margin:15px 0}
+.article-body a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:12px;display:block}
+figcaption{color:var(--text-3);font-size:13px;text-align:center;margin-top:9px}
+.cover-hero{margin:0 0 24px}
+.cover-hero img{aspect-ratio:21/9;object-fit:cover;object-position:center}
+.cover-hero img[src*="free-vps-cover2"]{object-position:center 8%}
+code{background:var(--bg-soft);padding:2px 6px;border-radius:5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);color:#e6eef8;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.65;font-size:13.5px}
+pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;white-space:nowrap}
+th{background:var(--surface-2);font-weight:650}
+blockquote{border-left:4px solid var(--accent);margin:20px 0;padding:4px 18px;color:var(--text-2);background:var(--accent-soft);border-radius:0 10px 10px 0}
+.article-body ul,.article-body ol{padding-left:26px}
+.article-body li{margin:6px 0}
+a.tag{transition:background .15s,color .15s}
+a.tag:hover{background:var(--accent);color:#fff}
+.tag.active{background:var(--accent);color:#fff}
+.cat-list a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.page-head{margin:4px 0 22px}
+.page-head h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.page-head p{margin:0;color:var(--text-2);font-size:14.5px}
+.tag-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tag-index a{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px;font-weight:650;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tag-index a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong);color:var(--accent)}
+.tag-index em{background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;min-width:26px;text-align:center;padding:2px 8px;font-size:12px;font-style:normal;font-weight:700}
+footer.site{border-top:1px solid var(--border);background:var(--surface);padding:22px 0;color:var(--text-2);font-size:13px;text-align:center;line-height:1.9}
+footer.site .sep{margin:0 8px;opacity:.55}</style>
+<script>
+(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
+</script>
+</head>
+<body>
+<header class="site"><div class="container">
+<a class="brand" href="/"><span class="mark">C</span>CYLater</a>
+<nav><a href="/">首页</a><a href="/posts/free-vps-2026/">免费 VPS</a><a href="/posts/tailscale-guide/">组网</a><a href="/tags/">标签</a><a href="/about/">关于</a></nav>
+<button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button>
+</div></header>
+<main><div class="container">
+<div class="layout narrow"><div>
+<article class="card">
+<span class="cat-chip">自建服务</span>
+<h1>Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">自建服务</span><a class="tag" href="/tags/uptime-kuma/">Uptime Kuma</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/monitoring/">监控</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/uptime-kuma-cover.jpg" alt="机房里显示监控面板的屏幕"></figure>
+
+<p>服务挂了最怕的不是挂，是挂了半天没人知道。网站打不开、证书过期、容器半夜退出了，等用户来问你才发现，那就晚了。Uptime Kuma 就是干这个的：自建一个监控面板，定时去戳你的网站和服务，戳不通立刻发通知到你手机上。</p>
+<p>它是开源项目（MIT 协议），截至 2026 年 12 月底 GitHub 上约 9.6 万 star，自建圈子里算是人手一个的标配。官方定位很直白：一个好用的自建监控工具，类似 UptimeRobot，但数据和控制权都在自己手里，监控数量没有免费版那种条条框框。</p>
+
+<h2>它能监控什么</h2>
+<p>按官方 README 列的功能，监控类型包括：</p>
+<ul>
+<li><strong>HTTP(s)</strong>：最常用，定时请求你的网站/API，看状态码和响应时间；还能做关键词匹配（页面里必须包含某段文字）和 JSON 查询（接口返回的字段对不对），防止那种"返回 200 但其实是错误页"的情况漏报</li>
+<li><strong>TCP 端口</strong>：SSH、数据库、游戏服务器这种没有网页的服务，看端口通不通</li>
+<li><strong>Ping / DNS 记录</strong>：机器活没活、域名解析对不对</li>
+<li><strong>Docker 容器</strong>：容器是不是在运行（需要挂载 Docker socket，安全上要注意，见后面）</li>
+<li><strong>Push</strong>：反过来，你的脚本/定时任务跑完主动来"打卡"，超时没打卡就报警。备份任务、cron 作业特别适合这个，专治"任务悄悄失败了没人知道"</li>
+<li>还有 WebSocket、Steam 游戏服务器等类型，日常用前面几个就够了</li>
+</ul>
+<p>检查间隔最短 20 秒。HTTPS 监控会显示证书信息，能提前提醒证书到期——证书过期导致网站打不开这种低级事故，提前几天收到通知就完全可以避免。</p>
+<p>通知渠道官方说支持 90 多种，Telegram、Discord、Slack、Gotify、Pushover、邮件（SMTP）都在列，国内常用的企业微信、钉钉、飞书这类也在社区支持列表里。面板本身支持多语言、双因素认证（2FA），还能生成多个公开状态页，可以绑定自己的域名——比如给你的服务挂个 status 子域名，谁都能看当前状态。</p>
+
+<h2>Docker Compose 部署</h2>
+<p>前提就一个：机器装好 Docker 和 Compose 插件。官方仓库自带的 compose.yaml 长这样，我照着官方的写：</p>
+<pre><code>services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "3001:3001"</code></pre>
+<pre><code>mkdir -p ~/uptime-kuma &amp;&amp; cd ~/uptime-kuma
+# 把上面的内容存成 compose.yaml
+docker compose up -d</code></pre>
+<p>然后浏览器打开 <code>http://你的服务器IP:3001</code>，第一次访问会让你创建管理员账号，之后添加监控、配通知都在网页里点，不用改配置文件。</p>
+<p>几个细节注意一下：</p>
+<ul>
+<li><strong>数据目录</strong> <code>./data</code> 里是它的数据库，监控配置和历史记录都在这。官方明确说<strong>不支持 NFS 这类网络文件系统</strong>，放本地磁盘或 Docker volume。</li>
+<li><strong>镜像标签</strong>用官方的 <code>:2</code>，跟随 2.x 稳定线；升级前先备份 data 目录，再 <code>docker compose pull &amp;&amp; docker compose up -d</code>。</li>
+<li>资源占用很轻，单容器跑在一台 1 核 1G 的小 VPS 上没什么压力，跟其他小服务共存也行。</li>
+</ul>
+
+<h2>别把 3001 端口裸奔到公网</h2>
+<p>上面这样写，3001 是对所有网卡开放的。临时试一下可以，长期用建议二选一：</p>
+<p><strong>方案一：反向代理 + HTTPS。</strong>把端口绑定到本机回环，前面用 Caddy 之类的反代套上域名和证书：</p>
+<pre><code>    ports:
+      - "127.0.0.1:3001:3001"</code></pre>
+<pre><code># Caddyfile
+status.example.com {
+    reverse_proxy 127.0.0.1:3001
+}</code></pre>
+<p>Caddy 会自动申请和续期 Let's Encrypt 证书。注意 Uptime Kuma 界面走 WebSocket，Caddy 反代默认就支持，不用额外配置；用 Nginx 的话记得加 WebSocket 的 Upgrade 头，官方 wiki 有现成示例。</p>
+<p><strong>方案二：只走内网。</strong>面板只给自己看的话，根本不用公开：绑 Tailscale 的虚拟 IP，或者干脆只绑 127.0.0.1、SSH 隧道转发进来。公开状态页和管理员面板是两回事——状态页可以公开，登录入口越少人知道越好。再把 2FA 打开，管理员密码设长一点。</p>
+
+<h2>监控放哪台机器，有个讲究</h2>
+<p>监控和被监控的服务放在同一台机器上，机器一挂，监控也跟着挂，通知自然发不出来——等于没装。靠谱的做法是<strong>监控单独放一台便宜的小机器</strong>，跟主力服务分开：主力挂了它能报警，它自己挂了……那就认了，毕竟只是监控。家里有常开小主机的，也可以放家里监控云上，或者反过来。</p>
+<p>手头没有闲置机器的，买台便宜小鸡专门跑监控和状态页也划算，我自己用的服务器选择写在<a href="/posts/acck-los-angeles-review/">这篇里</a>，月付二十元上下跑 Uptime Kuma 绰绰有余。免费机器也能跑，但免费的说没就没，拿它当"报警器"本身就不太靠谱。</p>
+
+<h2>通知怎么配才不漏</h2>
+<ul>
+<li>至少配<strong>两个渠道</strong>：比如 Telegram + 邮件，一个渠道抽风时另一个能顶上</li>
+<li>新建监控时记得勾上通知渠道，面板里可以把某个通知设为默认启用，省得以后加监控忘了挂通知</li>
+<li>配完先点一下测试发送，确认手机真的能收到，再去忙别的</li>
+<li>间隔别一上来就拉到 20 秒最密，个人服务 60 秒足够，太密了误报和日志都多；重试次数也给个 2~3 次，网络抖一下不至于半夜把你叫醒</li>
+</ul>
+
+<h2>常见问题</h2>
+<p><strong>和 Prometheus、Zabbix 是什么关系？</strong>不是一类东西。那些是指标监控，盯 CPU、内存、磁盘曲线；Uptime Kuma 是可用性监控，只回答"服务活没活、响应快不快"。个人和小团队先把可用性监控做好，收益最大。</p>
+<p><strong>监控 Docker 容器要挂 socket，安全吗？</strong>挂载 <code>/var/run/docker.sock</code> 等于给了容器很高的宿主机权限，只读挂载也只是相对好一点。不放心的话就别用容器监控类型，改用 HTTP/TCP 监控容器暴露的服务，效果差不多。</p>
+<p><strong>数据怎么备份？</strong>停容器或直接打包 <code>./data</code> 目录，定期拷到别处。监控配置丢了重建不难，但历史可用率曲线丢了可惜。</p>
+<p><strong>官方提醒一句</strong>：README 里特意说了，搜索结果里排前面的 uptimekuma.co 不是官网，安装请认准 GitHub 仓库 louislam/uptime-kuma，别下到来路不明的镜像。</p>
+
+<h2>小结</h2>
+<p>一个容器、一个端口、几分钟部署，换来的是服务挂了第一时间知道。手里只要有两台以上的机器或者几个在跑的服务，Uptime Kuma 都值得装上。装好之后记得：监控和主力分开、面板别裸奔、通知配双渠道。这三点做到，它就是个省心的守夜人。</p>
+</div>
+</article>
+</div>
+<aside class="sidebar">
+<div class="widget"><h3>分类</h3><ul class="cat-list"><li><a href="/categories/self-hosting/">自建服务<em>2</em></a></li><li><a href="/categories/servers-vps/">服务器与 VPS<em>2</em></a></li><li><a href="/categories/networking/">网络与组网<em>1</em></a></li></ul></div>
+<div class="widget"><h3>最近文章</h3><ul class="recent-list"><li><a href="/posts/uptime-kuma-guide/">Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你</a><time>2026-12-30</time></li><li><a href="/posts/vaultwarden-guide/">Vaultwarden 教程：Docker 自建 Bitwarden 密码管理器</a><time>2026-12-30</time></li><li><a href="/posts/free-vps-2026/">2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</a><time>2026-12-30</time></li><li><a href="/posts/acck-los-angeles-review/">支持支付宝的美国服务器：ACCK 洛杉矶 19.99 元/月起，135 天没重启实测</a><time>2026-12-30</time></li><li><a href="/posts/tailscale-guide/">Tailscale 组网：把家里和云服务器连成一个内网</a><time>2026-12-30</time></li></ul></div>
+<div class="widget"><h3>标签</h3><div class="tag-cloud"><a class="tag" href="/tags/uptime-kuma/">Uptime Kuma</a><a class="tag" href="/tags/vaultwarden/">Vaultwarden</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/monitoring/">监控</a><a class="tag" href="/tags/password-manager/">密码管理</a><a class="tag" href="/tags/free-vps/">免费 VPS</a><a class="tag" href="/tags/vps-review/">VPS 实测</a><a class="tag" href="/tags/los-angeles/">洛杉矶</a><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/self-hosted/">自建服务</a></div></div>
+</aside>
+</div>
+</div></main>
+<footer class="site"><div class="container">
+<div>© 2026 CYLater<span class="sep">·</span><a href="/feed.xml">RSS</a><span class="sep">·</span><span id="run-time">已运行 1 天</span></div>
+<div><span id="visitor-ip">你的 IP：获取中…</span><span class="sep">·</span>总访问量 <span id="busuanzi_value_site_pv">--</span> 次<span class="sep">·</span>访客 <span id="busuanzi_value_site_uv">--</span> 人</div>
+</div></footer>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+  var start=new Date('2026-12-30T00:00:00+08:00').getTime();
+  var el=document.getElementById('run-time');
+  function tick(){var d=Math.max(0,Date.now()-start);var days=Math.floor(d/864e5)+1;
+    var h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;
+    function p(n){return (n<10?'0':'')+n;}
+    el.textContent='已运行 '+days+' 天 '+p(h)+':'+p(m)+':'+p(sec);}
+  tick();setInterval(tick,1000);
+  var ipEl=document.getElementById('visitor-ip');
+  function show(ip,loc){ipEl.textContent='你的 IP：'+ip+(loc?'（'+loc+'）':'');}
+  function get(url){var c=new AbortController();var t=setTimeout(function(){c.abort();},4000);
+    return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
+  function locOf(d){var parts=[d.country_name||d.country,d.region,d.city].filter(Boolean);
+    return parts.filter(function(v,i){return parts.indexOf(v)===i;}).join(' ');}
+  get('https://api.ip.sb/geoip').then(function(d){show(d.ip,locOf(d));})
+  .catch(function(){return get('https://ipapi.co/json/').then(function(d){show(d.ip,locOf(d));});})
+  .catch(function(){return get('https://api.ipify.org?format=json').then(function(d){show(d.ip,'');});})
+  .catch(function(){ipEl.style.display='none';});
+})();
+</script>
+
+</body>
+</html>

@@ -6,6 +6,22 @@
   <description>运维 · 服务器 · 自建服务。服务器实测、免费 VPS、组网折腾笔记。</description>
   <language>zh-CN</language>
   <item>
+    <title>Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你</title>
+    <link>https://blog.cylater.cn/posts/uptime-kuma-guide/</link>
+    <guid isPermaLink="true">https://blog.cylater.cn/posts/uptime-kuma-guide/</guid>
+    <description>开源自建监控 Uptime Kuma 部署教程：Docker Compose 一键起、HTTP/TCP/Ping/Push 监控、90 多种通知渠道、状态页，以及别把面板裸奔到公网的安全做法。</description>
+    <category>自建服务</category>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
+    <title>Vaultwarden 教程：Docker 自建 Bitwarden 密码管理器</title>
+    <link>https://blog.cylater.cn/posts/vaultwarden-guide/</link>
+    <guid isPermaLink="true">https://blog.cylater.cn/posts/vaultwarden-guide/</guid>
+    <description>用 Vaultwarden 自建密码管理器：单容器兼容 Bitwarden 官方客户端，HTTPS 反代、关开放注册、ADMIN_TOKEN 哈希、备份与恢复，一篇讲清。</description>
+    <category>自建服务</category>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</title>
     <link>https://blog.cylater.cn/posts/free-vps-2026/</link>
     <guid isPermaLink="true">https://blog.cylater.cn/posts/free-vps-2026/</guid>

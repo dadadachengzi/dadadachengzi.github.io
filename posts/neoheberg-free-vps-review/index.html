@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法国免费 VPS NeoHeberg 实测：0 元、纯 IPv6，我拿它跑监控 | CYLater</title>
+<meta name="description" content="NeoHeberg 法国免费 VPS 实测：0 元免绑卡、巴黎 0.25 核/512MB/5GB、250GB 月流量、纯 IPv6，申请流程、Tailscale 解法、官方 MCP 与手动续期全记录。">
+<link rel="canonical" href="https://blog.cylater.cn/posts/neoheberg-free-vps-review/">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS" href="https://blog.cylater.cn/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="法国免费 VPS NeoHeberg 实测：0 元、纯 IPv6，我拿它跑监控 | CYLater">
+<meta property="og:description" content="NeoHeberg 法国免费 VPS 实测：0 元免绑卡、巴黎 0.25 核/512MB/5GB、250GB 月流量、纯 IPv6，申请流程、Tailscale 解法、官方 MCP 与手动续期全记录。">
+<meta property="og:url" content="https://blog.cylater.cn/posts/neoheberg-free-vps-review/">
+<meta property="og:site_name" content="CYLater">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="og:image" content="https://blog.cylater.cn/assets/img/neoheberg-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#f3f6fa;--bg-soft:#edf2f7;--surface:#fff;--surface-2:#f8fafc;--border:#e4eaf1;--border-strong:#d3dde8;--text:#101a2c;--text-2:#47586c;--text-3:#8fa1b5;--accent:#0d9bd8;--accent-strong:#0277b6;--accent-soft:#e1f3fc;--code-bg:#1d2a3d;--shadow-sm:0 1px 2px rgba(15,35,60,.05),0 2px 8px rgba(15,35,60,.04);--shadow:0 10px 30px rgba(15,35,60,.10);--radius:14px}
+html[data-theme=dark]{--bg:#0a1220;--bg-soft:#0f1a2c;--surface:#111e33;--surface-2:#16263e;--border:#1e3049;--border-strong:#2a405e;--text:#e8eff8;--text-2:#a9bace;--text-3:#6e8299;--accent:#3cbdf5;--accent-strong:#82d4fb;--accent-soft:rgba(60,189,245,.14);--code-bg:#0c1728;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow:0 12px 34px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+img{max-width:100%}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+header.site{position:sticky;top:0;z-index:100;height:64px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--border)}
+header.site .container{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--accent),#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;box-shadow:0 4px 12px rgba(13,155,216,.35)}
+.brand:hover{color:var(--accent)}
+nav{display:flex;align-items:center;gap:2px;flex:1}
+nav a{color:var(--text-2);font-size:14px;font-weight:500;padding:7px 13px;border-radius:9px}
+nav a:hover,nav a.active{color:var(--accent);background:var(--accent-soft)}
+#theme-toggle{margin-left:auto;width:36px;height:36px;border:1px solid var(--border);background:var(--surface);border-radius:10px;cursor:pointer;color:var(--text-2);font-size:15px;display:flex;align-items:center;justify-content:center}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+main{padding:30px 0 60px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.layout.narrow{grid-template-columns:minmax(0,1fr) 280px}
+@media(max-width:960px){.layout,.layout.narrow{grid-template-columns:1fr}.sidebar{position:static!important}}
+.hero{margin:4px 0 22px}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;line-height:1.25}
+.hero p{margin:0;color:var(--text-2);font-size:14.5px}
+.post-list{display:flex;flex-direction:column;gap:16px}
+.post-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.post-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong)}
+.post-card .cover{display:block;aspect-ratio:16/10;align-self:start;border-radius:10px;overflow:hidden;background:var(--bg-soft);position:relative}
+.post-card .cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s}
+.post-card .cover img[src*="free-vps-cover2"]{object-position:center 8%}
+.post-card:hover .cover img{transform:scale(1.04)}
+.cover .cat-badge{position:absolute;top:10px;left:10px;background:rgba(2,10,24,.58);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
+.post-card .body{display:flex;flex-direction:column;min-width:0}
+.meta{color:var(--text-3);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.meta .cat{color:var(--accent-strong);font-weight:600}
+.post-card h2{margin:8px 0;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.post-card h2 a{color:var(--text)}
+.post-card h2 a:hover{color:var(--accent)}
+.post-card .summary{margin:0;color:var(--text-2);font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-card .foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.read-more{color:var(--accent);font-size:13px;font-weight:600}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:2px 11px;font-size:12px;font-weight:600}
+.sidebar{display:flex;flex-direction:column;gap:18px;position:sticky;top:88px}
+.widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px}
+.widget h3{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.widget h3::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--accent)}
+.widget p{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.75}
+.cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cat-list a{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:8px;color:var(--text-2);font-size:13.5px}
+.cat-list a:hover{background:var(--accent-soft);color:var(--accent)}
+.cat-list em{background:var(--bg-soft);color:var(--text-3);border-radius:99px;min-width:24px;text-align:center;padding:1px 7px;font-size:11.5px;font-style:normal}
+.recent-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.recent-list a{font-size:13.5px;font-weight:600;line-height:1.55;display:block}
+.recent-list time{color:var(--text-3);font-size:12px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+article.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm);padding:36px 42px 34px}
+@media(max-width:640px){article.card{padding:22px 18px}.container{padding:0 14px}header.site .container{gap:8px}.brand{font-size:17px;gap:7px;flex:none}.brand .mark{width:25px;height:25px;font-size:13px;border-radius:7px}nav{flex:1;min-width:0;flex-wrap:nowrap;gap:0;justify-content:flex-end}nav a{white-space:nowrap;padding:6px 7px;font-size:13px;flex:none}#theme-toggle{flex:none;margin-left:0;width:33px;height:33px}.post-card{grid-template-columns:1fr;gap:12px;padding:12px}.post-card .cover{aspect-ratio:auto;height:150px}.post-card h2{font-size:17px;margin:6px 0}.post-card .foot{padding-top:10px}.read-more{white-space:nowrap;flex:none}.hero h1{font-size:24px}main{padding:22px 0 44px}}
+@media(max-width:430px){.container{padding:0 10px}header.site .container{gap:4px}.brand{font-size:15px}.brand .mark{display:none}nav a{padding:5px 4px;font-size:12px}#theme-toggle{width:30px;height:30px;border-radius:8px;font-size:13px}}
+article .cat-chip{display:inline-flex;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600;margin-bottom:14px}
+article h1{font-size:clamp(25px,3vw,32px);font-weight:780;letter-spacing:-.025em;line-height:1.35;margin:0}
+article .meta{margin-top:14px;padding-bottom:20px;border-bottom:1px solid var(--border);font-size:13px;gap:8px 18px}
+.article-body{font-size:16px;line-height:1.9;color:var(--text)}
+.article-body h2{font-size:21px;font-weight:750;margin:40px 0 12px;line-height:1.45;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.article-body h3{font-size:17.5px;margin:28px 0 8px}
+.article-body p{margin:15px 0}
+.article-body a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:12px;display:block}
+figcaption{color:var(--text-3);font-size:13px;text-align:center;margin-top:9px}
+.cover-hero{margin:0 0 24px}
+.cover-hero img{aspect-ratio:21/9;object-fit:cover;object-position:center}
+.cover-hero img[src*="free-vps-cover2"]{object-position:center 8%}
+code{background:var(--bg-soft);padding:2px 6px;border-radius:5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);color:#e6eef8;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.65;font-size:13.5px}
+pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;white-space:nowrap}
+th{background:var(--surface-2);font-weight:650}
+blockquote{border-left:4px solid var(--accent);margin:20px 0;padding:4px 18px;color:var(--text-2);background:var(--accent-soft);border-radius:0 10px 10px 0}
+.article-body ul,.article-body ol{padding-left:26px}
+.article-body li{margin:6px 0}
+a.tag{transition:background .15s,color .15s}
+a.tag:hover{background:var(--accent);color:#fff}
+.tag.active{background:var(--accent);color:#fff}
+.cat-list a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.page-head{margin:4px 0 22px}
+.page-head h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.page-head p{margin:0;color:var(--text-2);font-size:14.5px}
+.tag-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tag-index a{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px;font-weight:650;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tag-index a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong);color:var(--accent)}
+.tag-index em{background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;min-width:26px;text-align:center;padding:2px 8px;font-size:12px;font-style:normal;font-weight:700}
+/* mobile overflow guards */
+html,body{max-width:100%;overflow-x:clip}
+.layout>*,.post-list,.post-card,.sidebar,.widget{min-width:0;max-width:100%}
+article.card{min-width:0;max-width:100%}
+.article-body{min-width:0;overflow-wrap:break-word}
+.article-body a,.article-body code{overflow-wrap:anywhere;word-break:break-word}
+img,video,iframe{max-width:100%;height:auto}
+figure{max-width:100%}
+figure img{height:auto}
+pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre code{overflow-wrap:normal;word-break:normal}
+table{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+article h1,.article-body h2,.article-body h3{overflow-wrap:break-word}
+.post-card .foot{flex-wrap:wrap;gap:8px}
+footer.site{overflow-wrap:anywhere}
+footer.site{border-top:1px solid var(--border);background:var(--surface);padding:22px 0;color:var(--text-2);font-size:13px;text-align:center;line-height:1.9}
+footer.site .sep{margin:0 8px;opacity:.55}
+
+.rank-meta{color:var(--text-2);font-size:13.5px;margin:0 0 18px}
+.rank-meta strong{color:var(--accent-strong)}
+.rank-list{display:flex;flex-direction:column;gap:10px;margin:0 0 34px}
+.rank-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px 16px}
+.rank-num{font-size:20px;font-weight:800;color:var(--text-3);text-align:center;line-height:1.3}
+.rank-row.top3 .rank-num{color:var(--accent)}
+.rank-main{min-width:0}
+.rank-name{font-size:15.5px;font-weight:700;overflow-wrap:anywhere}
+.rank-name a{color:var(--accent-strong)}
+.rank-desc{margin:3px 0 7px;color:var(--text-2);font-size:13.5px;line-height:1.65;overflow-wrap:break-word}
+.rank-desc-en{margin:-4px 0 7px;color:var(--text-3);font-size:12px;line-height:1.55;overflow-wrap:break-word}
+.rank-tags{display:flex;flex-wrap:wrap;gap:6px}
+.rank-tags span{background:var(--bg-soft);color:var(--text-2);border-radius:99px;padding:1px 9px;font-size:11.5px}
+.rank-stats{text-align:right;white-space:nowrap;font-size:13px;color:var(--text-2);line-height:1.8}
+.rank-stats .stars{font-size:15px;font-weight:800;color:var(--text)}
+.rank-stats .gain{color:#0a9d58;font-weight:700}
+.rank-h2{font-size:21px;font-weight:750;margin:34px 0 6px}
+.rank-sub{color:var(--text-3);font-size:13px;margin:0 0 16px}
+@media(max-width:640px){.rank-row{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px}.rank-stats{grid-column:2;text-align:left;display:flex;gap:14px;flex-wrap:wrap;line-height:1.5}.rank-num{font-size:17px}}
+.lang-switch{display:flex;gap:2px;border:1px solid var(--border);border-radius:10px;padding:2px;background:var(--surface);flex:none}
+.lang-switch button{border:0;background:transparent;color:var(--text-2);font-size:12px;font-weight:600;padding:4px 7px;border-radius:7px;cursor:pointer;line-height:1.4}
+.lang-switch button:hover{color:var(--accent)}
+.lang-switch button.active{background:var(--accent);color:#fff}
+header.site .container{gap:18px}
+nav{overflow-x:auto;scrollbar-width:none;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap}
+#theme-toggle{margin-left:0;flex:none}
+@media(max-width:640px){header.site{height:auto}header.site .container{gap:6px;padding:8px 10px;flex-wrap:wrap;height:auto}.brand{margin-right:auto}nav{order:3;flex-basis:100%;justify-content:flex-start}nav a{padding:6px 7px;font-size:13px}.lang-switch button{padding:3px 5px;font-size:11.5px}#theme-toggle{width:30px;height:30px}}
+
+
+/* archive */
+.archive-year{font-size:22px;font-weight:800;margin:30px 0 4px}
+.archive-month{font-size:15px;font-weight:700;color:var(--accent-strong);margin:18px 0 8px}
+.archive-list{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--border)}
+.archive-list li{position:relative;padding:7px 0;display:flex;gap:14px;align-items:baseline}
+.archive-list li::before{content:"";position:absolute;left:-24px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.archive-list time{color:var(--text-3);font-size:12.5px;flex:none;font-variant-numeric:tabular-nums}
+.archive-list a{font-weight:600;font-size:14.5px}
+/* mobile bottom tabbar (tendcode-style layout) */
+.mobile-tabbar{display:none}
+@media(max-width:720px){
+  header.site{height:56px}
+  header.site .container{height:56px;gap:8px;padding:0 16px;flex-wrap:nowrap}
+  header.site nav{display:none}
+  .brand{margin-right:auto;font-size:18px}
+  .container{padding:0 16px}
+  main{padding:18px 0 40px}
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  .mobile-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:210;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 88%,transparent);border-top:1px solid var(--border);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
+  .mobile-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;border-radius:12px;color:var(--text-3);font-size:10.5px;font-weight:600;line-height:1.2;white-space:nowrap}
+  .mobile-tabbar a svg{width:20px;height:20px}
+  .mobile-tabbar a.active{color:var(--accent-strong);background:var(--accent-soft)}
+  .post-card{grid-template-columns:128px minmax(0,1fr);gap:12px;padding:12px}
+  .post-card .cover{aspect-ratio:auto;height:100%;min-height:86px;border-radius:8px}
+  .post-card h2{font-size:16px;margin:6px 0}
+  .post-card .summary{display:none}
+  .post-card .foot{display:none}
+  article.card{padding:22px 18px;border-radius:16px}
+  .archive-list{border-left:0;padding-left:0}
+  .archive-list li::before{display:none}
+}
+@media(max-width:520px){
+  .post-card{grid-template-columns:1fr}
+  .post-card .cover{aspect-ratio:5/3;height:auto;min-height:0}
+  .post-card .summary{display:-webkit-box}
+  .post-card .foot{display:flex}
+  article h1{font-size:23px}
+  .lang-switch button{padding:3px 4px;font-size:11px}
+}</style>
+<script>
+(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="fb0fc59c-bad9-45f8-9807-0996ac0b1da1" data-domains="blog.cylater.cn"></script>
+</head>
+<body>
+<header class="site"><div class="container">
+<a class="brand" href="/"><span class="mark">C</span>CYLater</a>
+<nav><a href="/" data-i18n="home">首页</a><a href="/posts/acck-los-angeles-review/">VPS</a><a href="/github-trending/" data-i18n="trending">GitHub 热榜</a><a href="/tags/" data-i18n="tags">专题</a><a href="/archive/" data-i18n="archive">归档</a><a href="/about/" data-i18n="about">关于</a></nav>
+<div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="zh" onclick="__setLang('zh')">中</button><button type="button" data-lang="en" onclick="__setLang('en')">EN</button><button type="button" data-lang="ko" onclick="__setLang('ko')">한</button><button type="button" data-lang="ja" onclick="__setLang('ja')">日</button><button type="button" data-lang="ru" onclick="__setLang('ru')">Рус</button></div>
+<button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button>
+</div></header>
+<main><div class="container" id="page-body">
+<div class="layout narrow"><div>
+<article class="card">
+<span class="cat-chip">服务器与 VPS</span>
+<h1>法国免费 VPS NeoHeberg 实测：0 元、纯 IPv6，我拿它跑监控</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span>·</span><span class="cat">服务器与 VPS</span><a class="tag" href="/tags/free-vps/">免费 VPS</a><a class="tag" href="/tags/vps-review/">VPS 实测</a><a class="tag" href="/tags/neoheberg/">NeoHeberg</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/neoheberg-cover.jpg" alt="黄昏时分的巴黎与埃菲尔铁塔"></figure>
+
+<p>免费 VPS 我盘过一圈（见<a href="/posts/free-vps-2026/">这篇盘点</a>），真正能 0 元、免绑卡开出来的不多。NeoHeberg 是其中一台我实际开成功、并且已经在跑服务的：法国非营利协会运营，机器在巴黎，注册不用绑卡，开机不花一分钱。代价也写在明面上——配置小、纯 IPv6、每月要手动续期。这篇把申请流程、坑和我的真实部署一次讲清。</p>
+
+<h2>配置：免费档给多少</h2>
+<table>
+<tr><th>项目</th><th>VPS Free</th></tr>
+<tr><td>价格</td><td>0 Coins / 0 欧元，免绑卡</td></tr>
+<tr><td>CPU</td><td>0.25 vCPU</td></tr>
+<tr><td>内存</td><td>512MB</td></tr>
+<tr><td>硬盘</td><td>5GB SSD</td></tr>
+<tr><td>流量</td><td>250GB/月</td></tr>
+<tr><td>网络</td><td>公网 IPv6 一个，无 IPv4、无 IPv4 NAT 出口</td></tr>
+<tr><td>系统</td><td>Debian 13，root SSH，22 端口</td></tr>
+<tr><td>其他</td><td>容器（非完整虚拟机）、1 个自动备份、每账号限一台</td></tr>
+</table>
+<p>想要 IPv4 可以加钱：公开资料显示独立 IPv4 是 1.5 欧元/月。一加钱它就不是免费机了，512MB 容器值不值得每月掏这个钱，见仁见智，我没加。</p>
+
+<h2>申请流程：十分钟的事</h2>
+<ol>
+<li>官网注册：用户名、邮箱、密码，不用绑卡</li>
+<li>邮箱验证：确认链接 24 小时内有效，过期要重发，先点掉再说</li>
+<li>登录客户中心 dash.neoheberg.fr，手动创建 VPS Free，确认是 0 Coins</li>
+<li><strong>别勾付费 IPv4 选项</strong>，勾了就开始花钱</li>
+<li>开机后拿到 IPv6 地址和 root 密码，SSH 22 端口登录</li>
+</ol>
+<p>有个规矩要特别提醒：<strong>客户中心禁止 AI 助手和脚本自动化操作</strong>，官网明文警告违规永久封号。自动化只能走他们官方的 MCP 接口（下文细说），注册、开机、续期这些动作必须本人手动点。</p>
+
+<h2>最大的坑：纯 IPv6</h2>
+<p>这台机器没有 IPv4，也没有 IPv4 NAT 出口，意味着两件事：你的网络没有 IPv6，就没法直连 SSH；它访问纯 IPv4 的网站和服务也会失败。国内宽带现在大多有 IPv6，但手机流量、公司网络不一定。</p>
+<p>我的解法是装 <a href="/posts/tailscale-guide/">Tailscale</a> 组网：机器加入自己的尾网后，管理走尾网 IP，不依赖公网 IPv6。要注意容器里没有 TUN 设备，Tailscale 只能跑 userspace 模式，系统层路由不到尾网地址，但配合 <code>tailscale serve</code> 把服务只暴露给尾网完全够用。</p>
+<p>如果想对外提供网页服务，前面套 Cloudflare 是标准解法：域名解析到它的 IPv6，Cloudflare 帮你把 IPv4 访客接进来。</p>
+
+<h2>官方 MCP：给 AI 的正规通道</h2>
+<p>NeoHeberg 有个挺有意思的设计：官方提供 MCP 接口（15 个工具），在设置里生成令牌后，AI 助手可以查账户、列服务、看到期时间，甚至开关机。但续期、付款、删除这些动作 MCP 里没有，必须本人去面板操作——等于把「自动化」和「花钱」严格分开了。免费档令牌每小时 60 次调用，查状态绰绰有余。</p>
+<p>我就是用 MCP 查到的自己机器状态：VPS Free、运行中、续期价 0 Coins、到期日一目了然。令牌等于账户钥匙，别发聊天、别进 Git 仓库，泄露了立刻在面板撤销重发。</p>
+
+<h2>实测：拿它跑 Uptime Kuma 监控</h2>
+<figure><img src="/assets/img/neoheberg-terminal.jpg" alt="NeoHeberg 免费机终端实测：Debian 13、内存 224/512MB、磁盘 44%、Kuma 容器 118MiB" loading="lazy"><figcaption>真实机器数据：整机内存用了 224/512MB，磁盘 44%（IPv6 已打码）</figcaption></figure>
+<p>这台机器现在的活儿是跑 <a href="/posts/uptime-kuma-guide/">Uptime Kuma</a>，监控本站、ACCK 控制台和 NeoHeberg 面板，三个监控全部正常。实测数据：</p>
+<ul>
+<li>Kuma 容器内存约 118MiB，整机 224/512MB，磁盘用了 2.0/4.9GB</li>
+<li>Docker 能跑（容器里套容器），但拉镜像解压很慢，0.25 核要耐心</li>
+<li>机器 load 长期十几，看着吓人，那是宿主机邻居超售抢 CPU，你自己的进程其实很闲；SSH 偶尔会连不上，重试即可</li>
+<li>纯 IPv6 的连带影响：只能监控有 IPv6 的目标，纯 IPv4 服务它够不着</li>
+</ul>
+<figure><img src="/assets/img/kuma-dashboard.jpg" alt="跑在 NeoHeberg 免费机上的 Uptime Kuma 仪表盘，三个监控全部正常" loading="lazy"><figcaption>跑在这台免费机上的监控面板：三个目标全部正常</figcaption></figure>
+
+<h2>限制和续期：免费的代价</h2>
+<ul>
+<li><strong>每月手动续期</strong>：我的这台 2027 年 1 月 30 日到期，到期前本人去面板点续期（0 Coins）。不续会暂停，过宽限期删数据，所以我给自己设了提前三天的提醒</li>
+<li><strong>容器不是虚拟机</strong>：共享内核，不能换内核、不能嵌套虚拟化，Docker 能跑但看配置</li>
+<li><strong>闲置可能被回收</strong>：免费资源给真正用的人，空转的机器别指望长期留着，最好让它跑个小服务</li>
+<li><strong>性能别有期待</strong>：0.25 核加超售宿主机，适合轻量任务，不适合吃 CPU 的活儿</li>
+</ul>
+
+<h2>适合谁，不适合谁</h2>
+<p><strong>适合</strong>：跑监控探针、Telegram 机器人、定时脚本、静态小站（套 Cloudflare）、IPv6 学习测试、Tailscale 出口节点（需要法国 IP 时）。250GB 月流量对这些用途绰绰有余。</p>
+<p><strong>不适合</strong>：生产业务、数据库、游戏服、需要 IPv4 直连的服务、忘了续期就会丢数据的用途。主力服务还是放付费机器上，比如我用的<a href="/posts/acck-los-angeles-review/"> ACCK 洛杉矶</a>，免费机当配角最合适。</p>
+
+<h2>常见问题</h2>
+<p><strong>真的不用绑卡？</strong>真的。注册只要邮箱验证，开机 0 Coins，我全程没掏过卡，余额一直是 0。</p>
+<p><strong>能长期用吗？</strong>每月手动续期就能一直用，但免费政策说变就变，重要数据自己备份，别把唯一副本放这儿。</p>
+<p><strong>连不上 SSH 怎么办？</strong>先确认你的网络有 IPv6；没有就先用面板网页终端装 Tailscale，之后走尾网管理。</p>
+
+<h2>小结</h2>
+<p>NeoHeberg 是少有的真免费：0 元、免绑卡、给 root。短板也明确：配置小、纯 IPv6、每月手动续期。把它定位成「巴黎的免费小配角」——跑监控、机器人、脚本——它非常称职；想拿它当主力，那是为难它，也为难自己。</p>
+</div>
+</article>
+</div>
+<aside class="sidebar">
+<div class="widget"><h3>分类</h3><ul class="cat-list"><li><a href="/categories/self-hosting/">自建服务<em>4</em></a></li><li><a href="/categories/servers-vps/">服务器与 VPS<em>3</em></a></li><li><a href="/categories/networking/">网络与组网<em>1</em></a></li></ul></div>
+<div class="widget"><h3>最近文章</h3><ul class="recent-list"><li><a href="/posts/neoheberg-free-vps-review/">法国免费 VPS NeoHeberg 实测：0 元、纯 IPv6，我拿它跑监控</a><time>2026-12-30</time></li><li><a href="/posts/cowrie-honeypot-guide/">Cowrie 蜜罐教程：Docker 搭一个 SSH 蜜罐，看攻击者都敲了什么</a><time>2026-12-30</time></li><li><a href="/posts/ddns-go-guide/">ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上</a><time>2026-12-30</time></li><li><a href="/posts/uptime-kuma-guide/">Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你</a><time>2026-12-30</time></li><li><a href="/posts/vaultwarden-guide/">Vaultwarden 教程：Docker 自建 Bitwarden 密码管理器</a><time>2026-12-30</time></li><li><a href="/posts/free-vps-2026/">2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</a><time>2026-12-30</time></li><li><a href="/posts/acck-los-angeles-review/">支持支付宝的美国服务器：ACCK 洛杉矶 19.99 元/月起，135 天没重启实测</a><time>2026-12-30</time></li><li><a href="/posts/tailscale-guide/">Tailscale 组网：把家里和云服务器连成一个内网</a><time>2026-12-30</time></li></ul></div>
+<div class="widget"><h3>专题</h3><div class="tag-cloud"><a class="tag" href="/tags/cowrie/">Cowrie</a><a class="tag" href="/tags/security/">安全</a><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag" href="/tags/dns/">DNS</a><a class="tag" href="/tags/uptime-kuma/">Uptime Kuma</a><a class="tag" href="/tags/vaultwarden/">Vaultwarden</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/monitoring/">监控</a><a class="tag" href="/tags/password-manager/">密码管理</a><a class="tag" href="/tags/free-vps/">免费 VPS</a><a class="tag" href="/tags/vps-review/">VPS 实测</a><a class="tag" href="/tags/los-angeles/">洛杉矶</a><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/self-hosted/">自建服务</a><a class="tag" href="/tags/neoheberg/">NeoHeberg</a></div></div>
+</aside>
+</div>
+</div></main>
+<footer class="site"><div class="container">
+<div>© 2026 CYLater<span class="sep">·</span><a href="/feed.xml">RSS</a><span class="sep">·</span><span id="run-time">已运行 1 天</span></div>
+<div><span id="visitor-ip" data-i18n="ip_loading">你的 IP：获取中…</span><span class="sep">·</span><span data-i18n="views">总访问量</span> <span id="busuanzi_value_site_pv">--</span> <span data-i18n="views_unit">次</span><span class="sep">·</span><span data-i18n="visitors">访客</span> <span id="busuanzi_value_site_uv">--</span> <span data-i18n="visitors_unit">人</span></div>
+</div></footer>
+<nav class="mobile-tabbar" aria-label="Mobile"><a href="/" data-tab="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span data-i18n="home">首页</span></a><a href="/posts/acck-los-angeles-review/" data-tab="/posts/acck-los-angeles-review/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>VPS</span></a><a href="/github-trending/" data-tab="/github-trending/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span data-i18n="trending">GitHub 热榜</span></a><a href="/tags/" data-tab="/tags/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9z"/><path d="M8 8h.01"/></svg><span data-i18n="tags">专题</span></a><a href="/archive/" data-tab="/archive/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9"/><path d="M10 13h4"/></svg><span data-i18n="archive">归档</span></a><a href="/about/" data-tab="/about/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="about">关于</span></a></nav>
+<script>(function(){var p=location.pathname;document.querySelectorAll('.mobile-tabbar a').forEach(function(a){var t=a.getAttribute('data-tab');if(p===t||(t!=='/'&&p.indexOf(t)===0))a.classList.add('active');});})();</script>
+<script>window.__I18N__={"titles": {"en": "NeoHeberg Free VPS in France, Hands-On: $0, IPv6-Only, and I Use It for Monitoring | CYLater", "ko": "프랑스 무료 VPS NeoHeberg 실측: 0원, 순수 IPv6, 나는 여기에 모니터링을 돌린다 | CYLater", "ja": "フランスの無料VPS NeoHeberg実測：0円・IPv6のみ、監視用途で運用中 | CYLater", "ru": "Французский бесплатный VPS NeoHeberg на практике: 0 евро, только IPv6, я использую его для мониторинга | CYLater"}, "bodies": {"en": "<div class=\"layout narrow\"><div><article class=\"card\">\n<span class=\"cat-chip\">Servers &amp; VPS<\/span>\n<h1>NeoHeberg Free VPS in France, Hands-On: $0, IPv6-Only, and I Use It for Monitoring<\/h1>\n<p class=\"meta\"><time datetime=\"2026-12-30\">2026-12-30<\/time><span>·<\/span><span class=\"cat\">Servers &amp; VPS<\/span><a class=\"tag\" href=\"/tags/free-vps/\">Free VPS<\/a><a class=\"tag\" href=\"/tags/vps-review/\">VPS Review<\/a><a class=\"tag\" href=\"/tags/neoheberg/\">NeoHeberg<\/a><\/p>\n<div class=\"article-body\">\n<figure class=\"cover-hero\"><img src=\"/assets/img/neoheberg-cover.jpg\" alt=\"Paris and the Eiffel Tower at dusk\"><\/figure>\n\n<p>I've gone through a whole round of free VPS options (see <a href=\"/posts/free-vps-2026/\">this roundup<\/a>), and there aren't many you can actually spin up for $0 without linking a card. NeoHeberg is one I successfully provisioned and already have services running on: it's operated by a French nonprofit association, the machines are in Paris, you don't need to link a card to sign up, and booting one up doesn't cost a cent. The trade-offs are right out in the open, too — small specs, IPv6-only, and a manual renewal every month. This post covers the sign-up process, the pitfalls, and my real deployment in one go.<\/p>\n\n<h2>Specs: What the Free Tier Gets You<\/h2>\n<table>\n<tr><th>Item<\/th><th>VPS Free<\/th><\/tr>\n<tr><td>Price<\/td><td>0 Coins / 0 euros, no card required<\/td><\/tr>\n<tr><td>CPU<\/td><td>0.25 vCPU<\/td><\/tr>\n<tr><td>Memory<\/td><td>512MB<\/td><\/tr>\n<tr><td>Storage<\/td><td>5GB SSD<\/td><\/tr>\n<tr><td>Traffic<\/td><td>250GB/month<\/td><\/tr>\n<tr><td>Network<\/td><td>One public IPv6 address, no IPv4 and no IPv4 NAT egress<\/td><\/tr>\n<tr><td>System<\/td><td>Debian 13, root SSH, port 22<\/td><\/tr>\n<tr><td>Other<\/td><td>Container (not a full virtual machine), 1 automatic backup, one per account<\/td><\/tr>\n<\/table>\n<p>If you want IPv4, you can pay extra: public listings put a dedicated IPv4 address at 1.5 euros/month. Once you start paying, though, it's no longer a free machine, and whether a 512MB container is worth that money every month is a matter of opinion. I didn't add it.<\/p>\n\n<h2>Sign-Up Process: A Ten-Minute Job<\/h2>\n<ol>\n<li>Register on the official site: username, email, and password — no card required<\/li>\n<li>Verify your email: the confirmation link is valid for 24 hours, and you'll need to request a new one if it expires, so click it first<\/li>\n<li>Log in to the client area at dash.neoheberg.fr, manually create a VPS Free, and confirm it shows 0 Coins<\/li>\n<li><strong>Don't check the paid IPv4 option<\/strong> — checking it means you start spending money<\/li>\n<li>Once it's up, you'll get an IPv6 address and a root password; log in over SSH on port 22<\/li>\n<\/ol>\n<p>One rule deserves a special warning: <strong>AI assistants and scripted automation are prohibited in the client area<\/strong>, and the official site explicitly warns that violations mean a permanent ban. Automation is only allowed through their official MCP interface (more on that below); actions like registering, provisioning, and renewing must be clicked through by you personally.<\/p>\n\n<h2>The Biggest Pitfall: IPv6-Only<\/h2>\n<p>This machine has no IPv4 and no IPv4 NAT egress, which means two things: if your network has no IPv6, you can't connect to SSH directly; and it will fail to reach IPv4-only websites and services. Most home broadband in China has IPv6 these days, but mobile data and office networks don't always.<\/p>\n<p>My solution is to install <a href=\"/posts/tailscale-guide/\">Tailscale<\/a> and put it on my own mesh network: once the machine joins my tailnet, management goes over the tailnet IP and no longer depends on public IPv6. Note that there's no TUN device inside the container, so Tailscale can only run in userspace mode — the system can't route to tailnet addresses at the OS level, but combined with <code>tailscale serve<\/code> to expose services only to the tailnet, it's more than enough.<\/p>\n<p>If you want to serve a public website, putting Cloudflare in front is the standard approach: point your domain at its IPv6 address, and Cloudflare brings in your IPv4 visitors.<\/p>\n\n<h2>The Official MCP: The Proper Channel for AI<\/h2>\n<p>NeoHeberg has a rather interesting design: it officially offers an MCP interface (15 tools). After generating a token in the settings, an AI assistant can check your account, list your services, see expiry dates, and even power machines on and off. But actions like renewing, paying, and deleting aren't in the MCP — those have to be done by you personally in the panel. In effect, \"automation\" and \"spending money\" are strictly separated. The free tier allows 60 token calls per hour, which is plenty for checking status.<\/p>\n<p>That's how I checked my own machine's status: VPS Free, running, renewal price 0 Coins, expiry date at a glance. The token is effectively the key to your account, so don't paste it into chats or commit it to a Git repository; if it leaks, revoke and reissue it in the panel immediately.<\/p>\n\n<h2>Hands-On: Running Uptime Kuma Monitoring on It<\/h2>\n<figure><img src=\"/assets/img/neoheberg-terminal.jpg\" alt=\"Terminal test on the NeoHeberg free machine: Debian 13, memory 224/512MB, disk 44%, Kuma container 118MiB\" loading=\"lazy\"><figcaption>Real data from the machine: total memory usage 224/512MB, disk at 44% (IPv6 masked)<\/figcaption><\/figure>\n<p>This machine's current job is running <a href=\"/posts/uptime-kuma-guide/\">Uptime Kuma<\/a>, monitoring this site, the ACCK console, and the NeoHeberg panel — all three monitors are healthy. Measured data:<\/p>\n<ul>\n<li>The Kuma container uses about 118MiB of memory; the whole machine sits at 224/512MB, with disk usage at 2.0/4.9GB<\/li>\n<li>Docker works (a container inside a container), but pulling and extracting images is slow — 0.25 of a core calls for patience<\/li>\n<li>The machine's load sits in the teens long-term, which looks alarming, but that's noisy neighbors on the oversold host fighting for CPU; your own processes are actually mostly idle. SSH occasionally fails to connect — just retry<\/li>\n<li>A side effect of IPv6-only: it can only monitor targets that have IPv6; IPv4-only services are out of its reach<\/li>\n<\/ul>\n<figure><img src=\"/assets/img/kuma-dashboard.jpg\" alt=\"The Uptime Kuma dashboard running on the NeoHeberg free machine, with all three monitors healthy\" loading=\"lazy\"><figcaption>The monitoring dashboard running on this free machine: all three targets healthy<\/figcaption><\/figure>\n\n<h2>Limits and Renewal: The Price of Free<\/h2>\n<ul>\n<li><strong>Manual renewal every month<\/strong>: mine expires on January 30, 2027, and before then I need to go to the panel myself and click renew (0 Coins). If you don't renew, it gets suspended, and after the grace period the data is deleted — so I've set myself a reminder three days ahead<\/li>\n<li><strong>A container is not a virtual machine<\/strong>: shared kernel, no swapping kernels, no nested virtualization; Docker works, but it depends on the configuration<\/li>\n<li><strong>Idle machines may be reclaimed<\/strong>: free resources are for people who actually use them, so don't count on an idle machine staying around long-term — best to give it a small service to run<\/li>\n<li><strong>Don't expect performance<\/strong>: 0.25 of a core on an oversold host suits lightweight tasks, not CPU-hungry work<\/li>\n<\/ul>\n\n<h2>Who It's For, and Who It Isn't<\/h2>\n<p><strong>Good for<\/strong>: monitoring probes, Telegram bots, scheduled scripts, small static sites (behind Cloudflare), IPv6 learning and testing, and a Tailscale exit node (when you need a French IP). 250GB of monthly traffic is more than enough for these uses.<\/p>\n<p><strong>Not good for<\/strong>: production workloads, databases, game servers, services that need direct IPv4 connectivity, or anything where forgetting to renew would mean losing data. Keep your main services on a paid machine — like the <a href=\"/posts/acck-los-angeles-review/\">ACCK Los Angeles<\/a> box I use — and let the free machine play a supporting role.<\/p>\n\n<h2>FAQ<\/h2>\n<p><strong>Do you really not need to link a card?<\/strong> Really. Registration only needs email verification, provisioning is 0 Coins, I never pulled out a card through the whole process, and my balance has stayed at 0.<\/p>\n<p><strong>Can you use it long-term?<\/strong> As long as you renew manually every month, you can keep using it — but free policies can change at any time, so back up important data yourself and don't keep the only copy here.<\/p>\n<p><strong>What if you can't connect over SSH?<\/strong> First check whether your network has IPv6; if not, use the panel's web terminal to install Tailscale first, then manage it over the tailnet.<\/p>\n\n<h2>Summary<\/h2>\n<p>NeoHeberg is one of the rare truly free options: $0, no card required, and you get root. Its weaknesses are just as clear: small specs, IPv6-only, and manual renewal every month. Position it as \"a free little supporting act in Paris\" — running monitoring, bots, and scripts — and it does the job admirably; try to make it your main machine, and you're asking too much of it and of yourself.<\/p>\n<\/div>\n<\/article>\n<\/div>\n<aside class=\"sidebar\">\n<div class=\"widget\"><h3>Categories<\/h3><ul class=\"cat-list\"><li><a href=\"/categories/self-hosting/\">Self-Hosting<em>4<\/em><\/a><\/li><li><a href=\"/categories/servers-vps/\">Servers & VPS<em>3<\/em><\/a><\/li><li><a href=\"/categories/networking/\">Networking<em>1<\/em><\/a><\/li><\/ul><\/div>\n<div class=\"widget\"><h3>Recent posts<\/h3><ul class=\"recent-list\"><li><a href=\"/posts/neoheberg-free-vps-review/\">NeoHeberg Free VPS in France, Hands-On: $0, IPv6-Only, and I Use It for Monitoring<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/cowrie-honeypot-guide/\">Cowrie Honeypot Guide: Run an SSH Honeypot in Docker and See What Attackers Type<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/ddns-go-guide/\">ddns-go Guide: Dynamic DNS with Docker, So Your Domain Follows Your Home IP<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/uptime-kuma-guide/\">Uptime Kuma Guide: Self-Hosted Service Monitoring in Docker That Alerts You the Moment Something Breaks<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/vaultwarden-guide/\">Vaultwarden Guide: Self-Host a Bitwarden Password Manager in Docker<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/free-vps-2026/\">Truly Free VPS in 2026: Which Providers You Can Actually Use Without a Card<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/acck-los-angeles-review/\">A US Server You Can Pay for with Alipay: ACCK Los Angeles from 19.99 yuan/month, 135 Days Without a Reboot<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/tailscale-guide/\">Tailscale Networking: Tie Your Home and Cloud Servers into One Private Network<\/a><time>2026-12-30<\/time><\/li><\/ul><\/div>\n<div class=\"widget\"><h3>Topics<\/h3><div class=\"tag-cloud\"><a class=\"tag\" href=\"/tags/cowrie/\">Cowrie<\/a><a class=\"tag\" href=\"/tags/security/\">Security<\/a><a class=\"tag\" href=\"/tags/ddns-go/\">ddns-go<\/a><a class=\"tag\" href=\"/tags/dns/\">DNS<\/a><a class=\"tag\" href=\"/tags/uptime-kuma/\">Uptime Kuma<\/a><a class=\"tag\" href=\"/tags/vaultwarden/\">Vaultwarden<\/a><a class=\"tag\" href=\"/tags/docker/\">Docker<\/a><a class=\"tag\" href=\"/tags/monitoring/\">Monitoring<\/a><a class=\"tag\" href=\"/tags/password-manager/\">Password Management<\/a><a class=\"tag\" href=\"/tags/free-vps/\">Free VPS<\/a><a class=\"tag\" href=\"/tags/vps-review/\">VPS Review<\/a><a class=\"tag\" href=\"/tags/los-angeles/\">Los Angeles<\/a><a class=\"tag\" href=\"/tags/tailscale/\">Tailscale<\/a><a class=\"tag\" href=\"/tags/self-hosted/\">Self-Hosting<\/a><a class=\"tag\" href=\"/tags/neoheberg/\">NeoHeberg<\/a><\/div><\/div>\n<\/aside>\n<\/div>", "ko": "<div class=\"layout narrow\"><div><article class=\"card\">\n<span class=\"cat-chip\">서버와 VPS<\/span>\n<h1>프랑스 무료 VPS NeoHeberg 실측: 0원, 순수 IPv6, 나는 여기에 모니터링을 돌린다<\/h1>\n<p class=\"meta\"><time datetime=\"2026-12-30\">2026-12-30<\/time><span>·<\/span><span class=\"cat\">서버와 VPS<\/span><a class=\"tag\" href=\"/tags/free-vps/\">무료 VPS<\/a><a class=\"tag\" href=\"/tags/vps-review/\">VPS 실측<\/a><a class=\"tag\" href=\"/tags/neoheberg/\">NeoHeberg<\/a><\/p>\n<div class=\"article-body\">\n<figure class=\"cover-hero\"><img src=\"/assets/img/neoheberg-cover.jpg\" alt=\"황혼 무렵의 파리와 에펠탑\"><\/figure>\n\n<p>무료 VPS를 한 바퀴 훑어봤는데(<a href=\"/posts/free-vps-2026/\">이 정리 글<\/a> 참고), 정말 0원에 카드 등록 없이 개설할 수 있는 곳은 많지 않다. NeoHeberg는 그중 내가 실제로 개설에 성공해서 이미 서비스를 돌리고 있는 한 대다. 프랑스 비영리 협회가 운영하고, 머신은 파리에 있으며, 가입할 때 카드를 등록할 필요가 없고, 개설에도 한 푼도 들지 않는다. 대가도 대놓고 적혀 있다——사양이 작고, 순수 IPv6이며, 매달 수동으로 갱신해야 한다. 이 글에서는 신청 과정, 함정, 그리고 내 실제 배포까지 한 번에 정리한다.<\/p>\n\n<h2>사양: 무료 요금제는 얼마나 주는가<\/h2>\n<table>\n<tr><th>항목<\/th><th>VPS Free<\/th><\/tr>\n<tr><td>가격<\/td><td>0 Coins / 0유로, 카드 등록 불필요<\/td><\/tr>\n<tr><td>CPU<\/td><td>0.25 vCPU<\/td><\/tr>\n<tr><td>메모리<\/td><td>512MB<\/td><\/tr>\n<tr><td>디스크<\/td><td>5GB SSD<\/td><\/tr>\n<tr><td>트래픽<\/td><td>월 250GB<\/td><\/tr>\n<tr><td>네트워크<\/td><td>공인 IPv6 1개, IPv4 없음, IPv4 NAT 출구 없음<\/td><\/tr>\n<tr><td>운영체제<\/td><td>Debian 13, root SSH, 22번 포트<\/td><\/tr>\n<tr><td>기타<\/td><td>컨테이너(완전한 가상머신 아님), 자동 백업 1개, 계정당 1대 제한<\/td><\/tr>\n<\/table>\n<p>IPv4를 원하면 돈을 더 내면 된다. 공개 자료에 따르면 전용 IPv4는 월 1.5유로다. 돈을 내는 순간 더 이상 무료 머신이 아니게 되는데, 512MB 컨테이너에 매달 그 돈을 낼 가치가 있는지는 사람마다 생각이 다를 것이다. 나는 추가하지 않았다.<\/p>\n\n<h2>신청 과정: 10분이면 된다<\/h2>\n<ol>\n<li>공식 사이트에서 가입: 사용자명, 이메일, 비밀번호, 카드 등록 불필요<\/li>\n<li>이메일 인증: 확인 링크는 24시간 동안 유효하고, 만료되면 다시 보내야 하니 먼저 눌러두자<\/li>\n<li>고객 센터 dash.neoheberg.fr에 로그인해 VPS Free를 수동으로 생성하고, 0 Coins인지 확인한다<\/li>\n<li><strong>유료 IPv4 옵션을 체크하지 말 것<\/strong>, 체크하면 그때부터 돈이 나간다<\/li>\n<li>개설 후 IPv6 주소와 root 비밀번호를 받아 SSH 22번 포트로 로그인한다<\/li>\n<\/ol>\n<p>특별히 주의할 규칙이 하나 있다. <strong>고객 센터에서는 AI 어시스턴트와 스크립트 자동화 조작이 금지<\/strong>되어 있으며, 공식 사이트에 위반 시 영구 정지라고 명시되어 있다. 자동화는 공식 MCP 인터페이스로만 해야 하고(아래에서 자세히 다룬다), 가입, 개설, 갱신 같은 동작은 본인이 직접 클릭해야 한다.<\/p>\n\n<h2>가장 큰 함정: 순수 IPv6<\/h2>\n<p>이 머신에는 IPv4도, IPv4 NAT 출구도 없다. 즉 두 가지를 의미한다. 내 네트워크에 IPv6가 없으면 SSH로 직접 연결할 수 없고, 이 머신이 순수 IPv4 웹사이트와 서비스에 접속하는 것도 실패한다. 중국 내 광대역 인터넷은 요즘 대부분 IPv6를 제공하지만, 모바일 데이터나 회사 네트워크는 그렇지 않을 수 있다.<\/p>\n<p>내 해법은 <a href=\"/posts/tailscale-guide/\">Tailscale<\/a>을 설치해 네트워크를 구성하는 것이다. 머신이 내 테일넷에 가입하면 관리는 테일넷 IP로 이루어져 공인 IPv6에 의존하지 않는다. 컨테이너 안에는 TUN 장치가 없어서 Tailscale은 userspace 모드로만 돌릴 수 있고, 시스템 레벨에서는 테일넷 주소로 라우팅할 수 없지만, <code>tailscale serve<\/code>와 함께 서비스를 테일넷에만 노출하기에는 충분하다.<\/p>\n<p>외부에 웹 서비스를 제공하려면 앞에 Cloudflare를 씌우는 것이 표준 해법이다. 도메인을 이 머신의 IPv6로 연결하면 Cloudflare가 IPv4 방문자를 받아준다.<\/p>\n\n<h2>공식 MCP: AI를 위한 정식 통로<\/h2>\n<p>NeoHeberg에는 꽤 흥미로운 설계가 있다. 공식 MCP 인터페이스(도구 15개)를 제공하는데, 설정에서 토큰을 생성하면 AI 어시스턴트가 계정을 조회하고, 서비스를 나열하고, 만료 시간을 확인하고, 심지어 전원을 켜고 끌 수도 있다. 하지만 갱신, 결제, 삭제 같은 동작은 MCP에 없어서 본인이 직접 패널에서 조작해야 한다——「자동화」와 「돈 쓰기」를 엄격히 분리한 셈이다. 무료 요금제 토큰은 시간당 60회 호출할 수 있어 상태 확인에는 차고 넘친다.<\/p>\n<p>나도 MCP로 내 머신 상태를 확인했다. VPS Free, 실행 중, 갱신 가격 0 Coins, 만료일이 한눈에 보였다. 토큰은 계정 열쇠와 같으니 채팅에 보내거나 Git 저장소에 넣지 말고, 유출되면 즉시 패널에서 폐기하고 재발급하자.<\/p>\n\n<h2>실측: 여기에 Uptime Kuma 모니터링 돌리기<\/h2>\n<figure><img src=\"/assets/img/neoheberg-terminal.jpg\" alt=\"NeoHeberg 무료 머신 터미널 실측: Debian 13, 메모리 224/512MB, 디스크 44%, Kuma 컨테이너 118MiB\" loading=\"lazy\"><figcaption>실제 머신 데이터: 전체 메모리 사용량 224/512MB, 디스크 44% (IPv6는 가림 처리)<\/figcaption><\/figure>\n<p>이 머신이 지금 맡은 일은 <a href=\"/posts/uptime-kuma-guide/\">Uptime Kuma<\/a>를 돌려 이 사이트, ACCK 콘솔, NeoHeberg 패널을 모니터링하는 것이며, 세 모니터링 모두 정상이다. 실측 데이터는 다음과 같다.<\/p>\n<ul>\n<li>Kuma 컨테이너 메모리 약 118MiB, 전체 224/512MB, 디스크 사용량 2.0/4.9GB<\/li>\n<li>Docker를 돌릴 수 있지만(컨테이너 안에 컨테이너), 이미지를 받아 압축을 푸는 속도가 느리다. 0.25코어이니 인내심이 필요하다<\/li>\n<li>머신 load가 오랫동안 십몇으로 나와서 무섭게 보이지만, 이는 호스트 이웃들이 오버셀링으로 CPU를 다투는 것이고 내 프로세스는 사실 한가하다. SSH가 가끔 연결되지 않을 수 있는데, 다시 시도하면 된다<\/li>\n<li>순수 IPv6의 연쇄 영향: IPv6가 있는 대상만 모니터링할 수 있고, 순수 IPv4 서비스에는 닿지 못한다<\/li>\n<\/ul>\n<figure><img src=\"/assets/img/kuma-dashboard.jpg\" alt=\"NeoHeberg 무료 머신에서 돌고 있는 Uptime Kuma 대시보드, 세 모니터링 모두 정상\" loading=\"lazy\"><figcaption>이 무료 머신에서 돌고 있는 모니터링 패널: 세 대상 모두 정상<\/figcaption><\/figure>\n\n<h2>제한과 갱신: 무료의 대가<\/h2>\n<ul>\n<li><strong>매달 수동 갱신<\/strong>: 내 머신은 2027년 1월 30일에 만료되며, 만료 전에 본인이 패널에서 갱신을 클릭해야 한다(0 Coins). 갱신하지 않으면 일시 중지되고, 유예 기간이 지나면 데이터가 삭제되므로, 나는 3일 전에 알림을 설정해 두었다<\/li>\n<li><strong>컨테이너는 가상머신이 아니다<\/strong>: 커널을 공유하므로 커널 교체나 중첩 가상화를 할 수 없고, Docker는 설정에 따라 돌릴 수 있다<\/li>\n<li><strong>유휴 상태면 회수될 수 있다<\/strong>: 무료 자원은 실제로 쓰는 사람을 위한 것이니, 놀고 있는 머신이 오래 남아 있을 거라고 기대하지 말자. 작은 서비스라도 돌리는 것이 좋다<\/li>\n<li><strong>성능은 기대하지 말 것<\/strong>: 0.25코어에 오버셀링된 호스트라 가벼운 작업에 적합하고, CPU를 많이 먹는 일에는 적합하지 않다<\/li>\n<\/ul>\n\n<h2>누구에게 맞고, 누구에게 맞지 않는가<\/h2>\n<p><strong>맞는 경우<\/strong>: 모니터링 프로브, Telegram 봇, 예약 스크립트, 정적 소규모 사이트(Cloudflare 적용), IPv6 학습·테스트, Tailscale 출구 노드(프랑스 IP가 필요할 때). 월 250GB 트래픽이면 이런 용도에는 차고 넘친다.<\/p>\n<p><strong>맞지 않는 경우<\/strong>: 프로덕션 업무, 데이터베이스, 게임 서버, IPv4 직접 연결이 필요한 서비스, 갱신을 잊으면 데이터를 잃는 용도. 주력 서비스는 유료 머신에 두는 것이 좋으며, 예를 들어 내가 쓰는<a href=\"/posts/acck-los-angeles-review/\"> ACCK 로스앤젤레스<\/a>처럼, 무료 머신은 조연으로 쓰는 것이 가장 적합하다.<\/p>\n\n<h2>자주 묻는 질문<\/h2>\n<p><strong>정말 카드 등록이 필요 없나요?<\/strong> 정말이다. 가입에는 이메일 인증만 필요하고, 개설은 0 Coins이며, 나는 전 과정에서 카드를 꺼낸 적이 없고 잔액도 계속 0이었다.<\/p>\n<p><strong>오래 쓸 수 있나요?<\/strong> 매달 수동으로 갱신하면 계속 쓸 수 있지만, 무료 정책은 언제든 바뀔 수 있으니 중요한 데이터는 직접 백업하고, 유일한 사본을 여기에 두지 말자.<\/p>\n<p><strong>SSH에 연결되지 않으면 어떻게 하나요?<\/strong> 먼저 내 네트워크에 IPv6가 있는지 확인하자. 없다면 먼저 패널의 웹 터미널로 Tailscale을 설치한 뒤, 이후에는 테일넷으로 관리하면 된다.<\/p>\n\n<h2>요약<\/h2>\n<p>NeoHeberg는 드문 진짜 무료다. 0원, 카드 등록 불필요, root 제공. 단점도 분명하다. 사양이 작고, 순수 IPv6이며, 매달 수동 갱신이 필요하다. 이를 「파리의 무료 조연」으로 자리매김하면——모니터링, 봇, 스크립트 돌리기——매우 제 역할을 한다. 주력으로 쓰려 하면 머신도 힘들고 본인도 힘들 것이다.<\/p>\n<\/div>\n<\/article>\n<\/div>\n<aside class=\"sidebar\">\n<div class=\"widget\"><h3>카테고리<\/h3><ul class=\"cat-list\"><li><a href=\"/categories/self-hosting/\">셀프 호스팅<em>4<\/em><\/a><\/li><li><a href=\"/categories/servers-vps/\">서버와 VPS<em>3<\/em><\/a><\/li><li><a href=\"/categories/networking/\">네트워크<em>1<\/em><\/a><\/li><\/ul><\/div>\n<div class=\"widget\"><h3>최근 글<\/h3><ul class=\"recent-list\"><li><a href=\"/posts/neoheberg-free-vps-review/\">프랑스 무료 VPS NeoHeberg 실측: 0원, 순수 IPv6, 나는 여기에 모니터링을 돌린다<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/cowrie-honeypot-guide/\">Cowrie 허니팟 가이드: Docker로 SSH 허니팟을 띄워 공격자가 뭘 입력하는지 보기<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/ddns-go-guide/\">ddns-go 가이드: Docker 동적 DNS로 집 인터넷 IP가 바뀌어도 도메인이 자동으로 따라갑니다<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/uptime-kuma-guide/\">Uptime Kuma 가이드: Docker 셀프 호스팅 서비스 모니터링, 죽으면 바로 알려줍니다<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/vaultwarden-guide/\">Vaultwarden 가이드: Docker로 Bitwarden 비밀번호 관리자 셀프 호스팅하기<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/free-vps-2026/\">2026년 진짜 무료 VPS 총정리: 카드 등록 없이 쓸 수 있는 곳은 어디인가<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/acck-los-angeles-review/\">알리페이로 결제되는 미국 서버: ACCK 로스앤젤레스 월 19.99위안부터, 135일 무재부팅 실사용<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/tailscale-guide/\">Tailscale 네트워킹: 집과 클라우드 서버를 하나의 내부망으로 연결하기<\/a><time>2026-12-30<\/time><\/li><\/ul><\/div>\n<div class=\"widget\"><h3>주제<\/h3><div class=\"tag-cloud\"><a class=\"tag\" href=\"/tags/cowrie/\">Cowrie<\/a><a class=\"tag\" href=\"/tags/security/\">보안<\/a><a class=\"tag\" href=\"/tags/ddns-go/\">ddns-go<\/a><a class=\"tag\" href=\"/tags/dns/\">DNS<\/a><a class=\"tag\" href=\"/tags/uptime-kuma/\">Uptime Kuma<\/a><a class=\"tag\" href=\"/tags/vaultwarden/\">Vaultwarden<\/a><a class=\"tag\" href=\"/tags/docker/\">Docker<\/a><a class=\"tag\" href=\"/tags/monitoring/\">모니터링<\/a><a class=\"tag\" href=\"/tags/password-manager/\">비밀번호 관리<\/a><a class=\"tag\" href=\"/tags/free-vps/\">무료 VPS<\/a><a class=\"tag\" href=\"/tags/vps-review/\">VPS 실사용 리뷰<\/a><a class=\"tag\" href=\"/tags/los-angeles/\">로스앤젤레스<\/a><a class=\"tag\" href=\"/tags/tailscale/\">Tailscale<\/a><a class=\"tag\" href=\"/tags/self-hosted/\">셀프 호스팅<\/a><a class=\"tag\" href=\"/tags/neoheberg/\">NeoHeberg<\/a><\/div><\/div>\n<\/aside>\n<\/div>", "ja": "<div class=\"layout narrow\"><div><article class=\"card\">\n<span class=\"cat-chip\">サーバーとVPS<\/span>\n<h1>フランスの無料VPS NeoHeberg実測：0円・IPv6のみ、監視用途で運用中<\/h1>\n<p class=\"meta\"><time datetime=\"2026-12-30\">2026-12-30<\/time><span>·<\/span><span class=\"cat\">サーバーとVPS<\/span><a class=\"tag\" href=\"/tags/free-vps/\">無料VPS<\/a><a class=\"tag\" href=\"/tags/vps-review/\">VPS実測<\/a><a class=\"tag\" href=\"/tags/neoheberg/\">NeoHeberg<\/a><\/p>\n<div class=\"article-body\">\n<figure class=\"cover-hero\"><img src=\"/assets/img/neoheberg-cover.jpg\" alt=\"夕暮れのパリとエッフェル塔\"><\/figure>\n\n<p>無料VPSを一通り調べた（<a href=\"/posts/free-vps-2026/\">こちらのまとめ<\/a>を参照）が、本当に0円で、カード登録なしに開通できるものは多くない。NeoHebergは、私が実際に開通に成功し、すでにサービスを稼働させている一台だ。フランスの非営利団体が運営し、マシンはパリにあり、登録にカードは不要で、起動にも一銭もかからない。その代償もはっきりしている——スペックは小さく、IPv6のみで、毎月手動で更新が必要だ。この記事では、申請手順、落とし穴、そして私の実際のデプロイを一度に解説する。<\/p>\n\n<h2>スペック：無料プランで何が使えるか<\/h2>\n<table>\n<tr><th>項目<\/th><th>VPS Free<\/th><\/tr>\n<tr><td>価格<\/td><td>0 Coins / 0ユーロ、カード登録不要<\/td><\/tr>\n<tr><td>CPU<\/td><td>0.25 vCPU<\/td><\/tr>\n<tr><td>メモリ<\/td><td>512MB<\/td><\/tr>\n<tr><td>ストレージ<\/td><td>5GB SSD<\/td><\/tr>\n<tr><td>転送量<\/td><td>250GB/月<\/td><\/tr>\n<tr><td>ネットワーク<\/td><td>グローバルIPv6アドレス1つ、IPv4なし、IPv4 NAT出口もなし<\/td><\/tr>\n<tr><td>OS<\/td><td>Debian 13、root SSH、ポート22<\/td><\/tr>\n<tr><td>その他<\/td><td>コンテナ（完全な仮想マシンではない）、自動バックアップ1つ、1アカウントにつき1台まで<\/td><\/tr>\n<\/table>\n<p>IPv4が欲しければ追加料金で付けられる。公開情報によると、専用IPv4は月額1.5ユーロだ。お金を払った時点でそれはもう無料マシンではない。512MBのコンテナに毎月その金額を払う価値があるかどうかは人それぞれで、私は付けていない。<\/p>\n\n<h2>申請手順：10分で終わる作業<\/h2>\n<ol>\n<li>公式サイトで登録：ユーザー名、メールアドレス、パスワード。カード登録は不要<\/li>\n<li>メール認証：確認リンクは24時間有効で、期限が切れたら再送が必要。まずクリックしておくこと<\/li>\n<li>顧客センター dash.neoheberg.fr にログインし、VPS Freeを手動で作成。0 Coinsであることを確認する<\/li>\n<li><strong>有料IPv4オプションにチェックを入れないこと<\/strong>。チェックすると課金が始まる<\/li>\n<li>起動後、IPv6アドレスとrootパスワードが発行される。SSHポート22でログインする<\/li>\n<\/ol>\n<p>特に注意すべきルールがある。<strong>顧客センターではAIアシスタントやスクリプトによる自動操作が禁止されており<\/strong>、公式サイトでは違反すると永久凍結すると明記されている。自動化は公式のMCPインターフェース経由のみ可能で（後述）、登録、起動、更新といった操作は本人が手動で行わなければならない。<\/p>\n\n<h2>最大の落とし穴：IPv6のみ<\/h2>\n<p>このマシンにはIPv4がなく、IPv4 NAT出口もない。つまり二つのことを意味する。あなたのネットワークにIPv6がなければSSHで直接接続できず、このマシンからIPv4のみのWebサイトやサービスへのアクセスも失敗する。中国のブロードバンドは今では大半がIPv6に対応しているが、モバイル回線や会社のネットワークではそうとは限らない。<\/p>\n<p>私の解決策は、<a href=\"/posts/tailscale-guide/\">Tailscale<\/a>をインストールしてネットワークを組むことだ。マシンを自分のtailnetに参加させれば、管理はtailnetのIP経由で行え、グローバルIPv6に依存しなくなる。ただし、コンテナ内にはTUNデバイスがないため、Tailscaleはuserspaceモードでしか動作せず、システムレベルではtailnetアドレスへのルーティングはできない。それでも、<code>tailscale serve<\/code>と組み合わせてサービスをtailnet内にだけ公開するには十分だ。<\/p>\n<p>Webサービスを外部に公開したい場合は、前にCloudflareを置くのが定番の解法だ。ドメインをそのIPv6に解決させれば、CloudflareがIPv4の訪問者を取り次いでくれる。<\/p>\n\n<h2>公式MCP：AI向けの正規チャネル<\/h2>\n<p>NeoHebergにはなかなか面白い設計がある。公式にMCPインターフェース（15個のツール）を提供しており、設定でトークンを生成すれば、AIアシスタントがアカウントの確認、サービスの列挙、有効期限の確認、さらには起動・停止まで行える。ただし、更新、支払い、削除といった操作はMCPにはなく、本人がパネルで操作しなければならない——つまり「自動化」と「課金」を厳密に分けているわけだ。無料プランのトークンは1時間あたり60回まで呼び出せ、状態確認には十分すぎるほどだ。<\/p>\n<p>私もMCPで自分のマシンの状態を確認した。VPS Free、稼働中、更新価格0 Coins、有効期限も一目瞭然だった。トークンはアカウントの鍵そのものなので、チャットに貼ったりGitリポジトリに入れたりしないこと。漏れたらすぐにパネルで失効させて再発行しよう。<\/p>\n\n<h2>実測：Uptime Kumaによる監視を運用中<\/h2>\n<figure><img src=\"/assets/img/neoheberg-terminal.jpg\" alt=\"NeoHeberg無料マシンのターミナル実測：Debian 13、メモリ224/512MB、ディスク44%、Kumaコンテナ118MiB\" loading=\"lazy\"><figcaption>実機のデータ：マシン全体のメモリ使用量は224/512MB、ディスクは44%（IPv6はマスク済み）<\/figcaption><\/figure>\n<p>このマシンの現在の仕事は、<a href=\"/posts/uptime-kuma-guide/\">Uptime Kuma<\/a>を稼働させて、当サイト、ACCKのコンソール、NeoHebergのパネルを監視することだ。3つの監視対象はすべて正常である。実測データは次の通り。<\/p>\n<ul>\n<li>Kumaコンテナのメモリは約118MiB、マシン全体では224/512MB、ディスク使用量は2.0/4.9GB<\/li>\n<li>Dockerは動作する（コンテナの中のコンテナ）が、イメージの取得と展開は遅い。0.25コアなので忍耐が必要だ<\/li>\n<li>マシンのloadは長時間十数台で、見た目は恐ろしいが、これはホスト側の隣人がオーバーセルでCPUを奪い合っているためで、自分のプロセスは実際にはとても暇だ。SSHに時々接続できないこともあるが、再試行すればよい<\/li>\n<li>IPv6のみであることの副作用として、監視できるのはIPv6を持つ対象だけであり、IPv4のみのサービスには届かない<\/li>\n<\/ul>\n<figure><img src=\"/assets/img/kuma-dashboard.jpg\" alt=\"NeoHeberg無料マシン上で稼働するUptime Kumaのダッシュボード、3つの監視対象がすべて正常\" loading=\"lazy\"><figcaption>この無料マシン上で稼働する監視パネル：3つの対象がすべて正常<\/figcaption><\/figure>\n\n<h2>制限と更新：無料の代償<\/h2>\n<ul>\n<li><strong>毎月の手動更新<\/strong>：私のマシンは2027年1月30日に期限切れとなる。期限前に本人がパネルで更新をクリックする（0 Coins）。更新しなければ停止され、猶予期間を過ぎるとデータが削除されるため、私は3日前にリマインダーを設定している<\/li>\n<li><strong>コンテナであって仮想マシンではない<\/strong>：カーネルを共有するため、カーネルの交換やネストした仮想化はできない。Dockerは動作するが設定次第だ<\/li>\n<li><strong>アイドル状態だと回収される可能性がある<\/strong>：無料リソースは実際に使う人のためのものだ。何もしていないマシンが長く残ることは期待せず、小さなサービスでも稼働させておくのがよい<\/li>\n<li><strong>性能には期待しないこと<\/strong>：0.25コアにオーバーセルされたホストでは、軽量なタスクには向くが、CPUを食う作業には向かない<\/li>\n<\/ul>\n\n<h2>向いている人、向いていない人<\/h2>\n<p><strong>向いている<\/strong>：監視プローブ、Telegramボット、定期スクリプト、静的な小さなサイト（Cloudflare経由）、IPv6の学習・テスト、Tailscaleの出口ノード（フランスのIPが必要な場合）。月250GBの転送量は、これらの用途には十分すぎるほどだ。<\/p>\n<p><strong>向いていない<\/strong>：本番業務、データベース、ゲームサーバー、IPv4の直接接続が必要なサービス、更新を忘れるとデータを失う用途。メインのサービスはやはり有料マシンに置くべきで、たとえば私が使っている<a href=\"/posts/acck-los-angeles-review/\"> ACCKロサンゼルス<\/a>のようにし、無料マシンは脇役に徹するのが最も適している。<\/p>\n\n<h2>よくある質問<\/h2>\n<p><strong>本当にカード登録は不要なのか？<\/strong>本当だ。登録にはメール認証だけでよく、起動は0 Coinsで、私は全過程でカードを一度も出しておらず、残高はずっと0だ。<\/p>\n<p><strong>長く使えるのか？<\/strong>毎月手動で更新すればずっと使えるが、無料ポリシーは変わる可能性がある。重要なデータは自分でバックアップし、唯一のコピーをここに置かないこと。<\/p>\n<p><strong>SSHに接続できない場合はどうすればよいか？<\/strong>まず自分のネットワークにIPv6があるか確認しよう。なければ、まずパネルのWebターミナルでTailscaleをインストールし、その後はtailnet経由で管理すればよい。<\/p>\n\n<h2>まとめ<\/h2>\n<p>NeoHebergは数少ない本物の無料サービスだ。0円、カード登録不要、root権限付き。短所も明確で、スペックは小さく、IPv6のみで、毎月の手動更新が必要だ。これを「パリの無料の脇役」と位置づけ——監視、ボット、スクリプトを任せる——なら、非常に頼もしい。メインとして使おうとするのは、マシンにとっても自分にとっても無理な話だ。<\/p>\n<\/div>\n<\/article>\n<\/div>\n<aside class=\"sidebar\">\n<div class=\"widget\"><h3>カテゴリ<\/h3><ul class=\"cat-list\"><li><a href=\"/categories/self-hosting/\">セルフホスティング<em>4<\/em><\/a><\/li><li><a href=\"/categories/servers-vps/\">サーバーとVPS<em>3<\/em><\/a><\/li><li><a href=\"/categories/networking/\">ネットワーク<em>1<\/em><\/a><\/li><\/ul><\/div>\n<div class=\"widget\"><h3>最近の記事<\/h3><ul class=\"recent-list\"><li><a href=\"/posts/neoheberg-free-vps-review/\">フランスの無料VPS NeoHeberg実測：0円・IPv6のみ、監視用途で運用中<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/cowrie-honeypot-guide/\">Cowrie ハニーポット ガイド：Docker で SSH ハニーポットを立て、攻撃者が何を打つか観察する<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/ddns-go-guide/\">ddns-go ガイド：Docker で動的 DNS、自宅回線の IP が変わってもドメインが自動で追従<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/uptime-kuma-guide/\">Uptime Kuma ガイド：Docker でセルフホスト監視、落ちたら即座に通知<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/vaultwarden-guide/\">Vaultwarden ガイド：Docker で Bitwarden パスワードマネージャーをセルフホスト<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/free-vps-2026/\">2026年の本当に無料な VPS まとめ：カード登録なしで使えるのはどこか<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/acck-los-angeles-review/\">Alipay で払えるアメリカのサーバー：ACCK ロサンゼルス 月19.99元から、135日無再起動の実測<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/tailscale-guide/\">Tailscale ネットワーク：自宅とクラウドサーバーを一つのプライベートネットワークに<\/a><time>2026-12-30<\/time><\/li><\/ul><\/div>\n<div class=\"widget\"><h3>特集<\/h3><div class=\"tag-cloud\"><a class=\"tag\" href=\"/tags/cowrie/\">Cowrie<\/a><a class=\"tag\" href=\"/tags/security/\">セキュリティ<\/a><a class=\"tag\" href=\"/tags/ddns-go/\">ddns-go<\/a><a class=\"tag\" href=\"/tags/dns/\">DNS<\/a><a class=\"tag\" href=\"/tags/uptime-kuma/\">Uptime Kuma<\/a><a class=\"tag\" href=\"/tags/vaultwarden/\">Vaultwarden<\/a><a class=\"tag\" href=\"/tags/docker/\">Docker<\/a><a class=\"tag\" href=\"/tags/monitoring/\">監視<\/a><a class=\"tag\" href=\"/tags/password-manager/\">パスワード管理<\/a><a class=\"tag\" href=\"/tags/free-vps/\">無料VPS<\/a><a class=\"tag\" href=\"/tags/vps-review/\">VPS レビュー<\/a><a class=\"tag\" href=\"/tags/los-angeles/\">ロサンゼルス<\/a><a class=\"tag\" href=\"/tags/tailscale/\">Tailscale<\/a><a class=\"tag\" href=\"/tags/self-hosted/\">セルフホスティング<\/a><a class=\"tag\" href=\"/tags/neoheberg/\">NeoHeberg<\/a><\/div><\/div>\n<\/aside>\n<\/div>", "ru": "<div class=\"layout narrow\"><div><article class=\"card\">\n<span class=\"cat-chip\">Серверы и VPS<\/span>\n<h1>Французский бесплатный VPS NeoHeberg на практике: 0 евро, только IPv6, я использую его для мониторинга<\/h1>\n<p class=\"meta\"><time datetime=\"2026-12-30\">2026-12-30<\/time><span>·<\/span><span class=\"cat\">Серверы и VPS<\/span><a class=\"tag\" href=\"/tags/free-vps/\">Бесплатный VPS<\/a><a class=\"tag\" href=\"/tags/vps-review/\">Тест VPS<\/a><a class=\"tag\" href=\"/tags/neoheberg/\">NeoHeberg<\/a><\/p>\n<div class=\"article-body\">\n<figure class=\"cover-hero\"><img src=\"/assets/img/neoheberg-cover.jpg\" alt=\"Париж и Эйфелева башня в сумерках\"><\/figure>\n\n<p>Я перебрал бесплатные VPS (см. <a href=\"/posts/free-vps-2026/\">эту подборку<\/a>), и тех, которые действительно можно получить за 0 евро без привязки карты, немного. NeoHeberg — одна из тех машин, которые мне удалось реально запустить и на которой уже работают сервисы: ею управляет французская некоммерческая ассоциация, сервер находится в Париже, при регистрации карта не нужна, а запуск не стоит ни цента. Цена тоже указана открыто — скромная конфигурация, только IPv6 и необходимость вручную продлевать каждый месяц. В этой статье я подробно расскажу о процессе подачи заявки, подводных камнях и о том, как я реально её использую.<\/p>\n\n<h2>Конфигурация: что даёт бесплатный тариф<\/h2>\n<table>\n<tr><th>Параметр<\/th><th>VPS Free<\/th><\/tr>\n<tr><td>Цена<\/td><td>0 Coins / 0 евро, без привязки карты<\/td><\/tr>\n<tr><td>CPU<\/td><td>0,25 vCPU<\/td><\/tr>\n<tr><td>Память<\/td><td>512 МБ<\/td><\/tr>\n<tr><td>Диск<\/td><td>5 ГБ SSD<\/td><\/tr>\n<tr><td>Трафик<\/td><td>250 ГБ/мес.<\/td><\/tr>\n<tr><td>Сеть<\/td><td>Один публичный IPv6, без IPv4 и без NAT-выхода IPv4<\/td><\/tr>\n<tr><td>Система<\/td><td>Debian 13, root по SSH, порт 22<\/td><\/tr>\n<tr><td>Прочее<\/td><td>Контейнер (не полноценная виртуальная машина), 1 автоматическая резервная копия, одна машина на аккаунт<\/td><\/tr>\n<\/table>\n<p>Если нужен IPv4, его можно добавить за деньги: по открытым данным, выделенный IPv4 стоит 1,5 евро в месяц. Как только вы платите, это уже не бесплатная машина, и стоит ли контейнер с 512 МБ памяти таких ежемесячных расходов — вопрос спорный. Я не добавлял.<\/p>\n\n<h2>Как получить: дело на десять минут<\/h2>\n<ol>\n<li>Регистрация на официальном сайте: имя пользователя, адрес электронной почты и пароль, карта не нужна<\/li>\n<li>Подтверждение электронной почты: ссылка для подтверждения действительна 24 часа, по истечении срока её придётся отправлять заново, так что нажмите её сразу<\/li>\n<li>Войдите в клиентский центр dash.neoheberg.fr и вручную создайте VPS Free, убедившись, что цена составляет 0 Coins<\/li>\n<li><strong>Не отмечайте платную опцию IPv4<\/strong> — если отметите, начнёте платить<\/li>\n<li>После запуска вы получите адрес IPv6 и пароль root, вход по SSH через порт 22<\/li>\n<\/ol>\n<p>Есть одно правило, о котором стоит предупредить отдельно: <strong>в клиентском центре запрещены ИИ-ассистенты и автоматизация с помощью скриптов<\/strong>, на официальном сайте прямо предупреждают, что за нарушение аккаунт блокируют навсегда. Автоматизация возможна только через их официальный интерфейс MCP (подробнее ниже), а регистрацию, запуск и продление нужно выполнять вручную лично.<\/p>\n\n<h2>Главная ловушка: только IPv6<\/h2>\n<p>У этой машины нет IPv4 и нет NAT-выхода IPv4, а это означает две вещи: если в вашей сети нет IPv6, вы не сможете напрямую подключиться по SSH; а её попытки обратиться к сайтам и сервисам, доступным только по IPv4, будут завершаться ошибкой. У домашнего широкополосного интернета в Китае сейчас в основном есть IPv6, но у мобильного интернета и корпоративных сетей — не обязательно.<\/p>\n<p>Моё решение — установить <a href=\"/posts/tailscale-guide/\">Tailscale<\/a> и объединить устройства в сеть: после того как машина присоединится к вашему собственному tailnet, управление идёт через IP tailnet и не зависит от публичного IPv6. Учтите, что в контейнере нет устройства TUN, поэтому Tailscale может работать только в режиме userspace, и на уровне системы маршрутизировать трафик на адреса tailnet не получится, но в сочетании с <code>tailscale serve<\/code>, чтобы открывать сервисы только для tailnet, этого вполне достаточно.<\/p>\n<p>Если вы хотите предоставлять веб-сервис внешнему миру, стандартное решение — поставить перед ним Cloudflare: домен разрешается в его IPv6, а Cloudflare принимает посетителей с IPv4 за вас.<\/p>\n\n<h2>Официальный MCP: легальный канал для ИИ<\/h2>\n<p>У NeoHeberg есть довольно интересное решение: официально предоставляется интерфейс MCP (15 инструментов). После генерации токена в настройках ИИ-ассистент может проверять аккаунт, выводить список сервисов, видеть срок действия и даже включать и выключать машину. Но таких действий, как продление, оплата и удаление, в MCP нет — их нужно выполнять лично в панели. То есть «автоматизация» и «трата денег» строго разделены. На бесплатном тарифе токен позволяет делать 60 вызовов в час, чего для проверки состояния более чем достаточно.<\/p>\n<p>Именно через MCP я и проверил состояние своей машины: VPS Free, работает, цена продления 0 Coins, дата окончания видна с первого взгляда. Токен — это ключ от аккаунта: не отправляйте его в чаты, не кладите в репозитории Git, а если он утечёт, сразу отзовите его в панели и выпустите новый.<\/p>\n\n<h2>Тест на практике: запускаю мониторинг Uptime Kuma<\/h2>\n<figure><img src=\"/assets/img/neoheberg-terminal.jpg\" alt=\"Тест бесплатной машины NeoHeberg в терминале: Debian 13, память 224/512 МБ, диск 44%, контейнер Kuma 118 МиБ\" loading=\"lazy\"><figcaption>Данные с реальной машины: всего использовано 224/512 МБ памяти, диск заполнен на 44% (IPv6 скрыт)<\/figcaption><\/figure>\n<p>Сейчас задача этой машины — запускать <a href=\"/posts/uptime-kuma-guide/\">Uptime Kuma<\/a> и следить за этим сайтом, консолью ACCK и панелью NeoHeberg; все три монитора работают нормально. Данные теста:<\/p>\n<ul>\n<li>Контейнер Kuma занимает около 118 МиБ памяти, вся машина — 224/512 МБ, на диске использовано 2,0/4,9 ГБ<\/li>\n<li>Docker работает (контейнер внутри контейнера), но загрузка и распаковка образов идёт медленно — с 0,25 ядра нужно терпение<\/li>\n<li>Load машины долгое время держится на уровне десятка с лишним, что выглядит пугающе, но это соседи по хосту с оверселлингом борются за CPU, а ваши собственные процессы на самом деле почти бездействуют; SSH иногда не подключается, просто повторите попытку<\/li>\n<li>Побочный эффект только IPv6: следить можно только за целями с IPv6, до сервисов, доступных только по IPv4, она не дотягивается<\/li>\n<\/ul>\n<figure><img src=\"/assets/img/kuma-dashboard.jpg\" alt=\"Панель Uptime Kuma, работающая на бесплатной машине NeoHeberg, все три монитора в норме\" loading=\"lazy\"><figcaption>Панель мониторинга на этой бесплатной машине: все три цели в норме<\/figcaption><\/figure>\n\n<h2>Ограничения и продление: цена бесплатного<\/h2>\n<ul>\n<li><strong>Ручное продление каждый месяц<\/strong>: срок действия моей машины истекает 30 января 2027 года, до этого нужно лично нажать продление в панели (0 Coins). Если не продлить, её приостановят, а после льготного периода данные удалят, поэтому я поставил себе напоминание за три дня<\/li>\n<li><strong>Контейнер — не виртуальная машина<\/strong>: общее ядро, нельзя сменить ядро, нельзя вложенную виртуализацию, Docker работает, но зависит от конфигурации<\/li>\n<li><strong>Простаивающую машину могут забрать<\/strong>: бесплатные ресурсы предназначены для тех, кто реально ими пользуется, не рассчитывайте, что бездействующая машина останется надолго, — лучше пусть на ней работает какой-нибудь небольшой сервис<\/li>\n<li><strong>Не ждите производительности<\/strong>: 0,25 ядра плюс хост с оверселлингом подходят для лёгких задач, а не для работы, нагружающей CPU<\/li>\n<\/ul>\n\n<h2>Кому подойдёт, а кому нет<\/h2>\n<p><strong>Подойдёт<\/strong>: для мониторинговых зондов, ботов Telegram, задач по расписанию, небольших статических сайтов (за Cloudflare), изучения и тестирования IPv6, выходного узла Tailscale (когда нужен французский IP). 250 ГБ трафика в месяц для таких задач более чем достаточно.<\/p>\n<p><strong>Не подойдёт<\/strong>: для продакшен-сервисов, баз данных, игровых серверов, сервисов, которым нужно прямое подключение по IPv4, и задач, где забытое продление означает потерю данных. Основные сервисы лучше держать на платных машинах, например на моём <a href=\"/posts/acck-los-angeles-review/\"> ACCK в Лос-Анджелесе<\/a>, а бесплатная машина лучше всего подходит на роль второго плана.<\/p>\n\n<h2>Частые вопросы<\/h2>\n<p><strong>Правда не нужно привязывать карту?<\/strong> Правда. Для регистрации нужно только подтверждение электронной почты, запуск стоит 0 Coins, я ни разу не доставал карту, а баланс всё время равен 0.<\/p>\n<p><strong>Можно ли пользоваться долго?<\/strong> Если вручную продлевать каждый месяц, можно пользоваться постоянно, но бесплатная политика может измениться в любой момент, поэтому делайте резервные копии важных данных и не храните здесь единственную копию.<\/p>\n<p><strong>Что делать, если не удаётся подключиться по SSH?<\/strong> Сначала проверьте, есть ли IPv6 в вашей сети; если нет, сначала установите Tailscale через веб-терминал в панели, а затем управляйте машиной через tailnet.<\/p>\n\n<h2>Итог<\/h2>\n<p>NeoHeberg — редкий случай по-настоящему бесплатного сервиса: 0 евро, без привязки карты, с доступом root. Недостатки тоже очевидны: скромная конфигурация, только IPv6, ручное продление каждый месяц. Если отвести ей роль «бесплатного парижского помощника второго плана» — мониторинг, боты, скрипты, — она справляется отлично; пытаться сделать её основной машиной — значит мучить и её, и себя.<\/p>\n<\/div>\n<\/article>\n<\/div>\n<aside class=\"sidebar\">\n<div class=\"widget\"><h3>Категории<\/h3><ul class=\"cat-list\"><li><a href=\"/categories/self-hosting/\">Свой хостинг<em>4<\/em><\/a><\/li><li><a href=\"/categories/servers-vps/\">Серверы и VPS<em>3<\/em><\/a><\/li><li><a href=\"/categories/networking/\">Сети<em>1<\/em><\/a><\/li><\/ul><\/div>\n<div class=\"widget\"><h3>Недавние статьи<\/h3><ul class=\"recent-list\"><li><a href=\"/posts/neoheberg-free-vps-review/\">Французский бесплатный VPS NeoHeberg на практике: 0 евро, только IPv6, я использую его для мониторинга<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/cowrie-honeypot-guide/\">Гайд по ханипоту Cowrie: SSH-ханипот в Docker — смотрим, что печатают атакующие<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/ddns-go-guide/\">Гайд по ddns-go: динамический DNS в Docker — домен сам следует за IP домашнего интернета<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/uptime-kuma-guide/\">Гайд по Uptime Kuma: свой мониторинг сервисов в Docker, который сразу сообщит о падении<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/vaultwarden-guide/\">Гайд по Vaultwarden: свой менеджер паролей Bitwarden в Docker<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/free-vps-2026/\">По-настоящему бесплатные VPS в 2026 году: где реально можно обойтись без карты<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/acck-los-angeles-review/\">Американский сервер с оплатой через Alipay: ACCK Лос-Анджелес от 19,99 юаня в месяц, 135 дней без перезагрузки<\/a><time>2026-12-30<\/time><\/li><li><a href=\"/posts/tailscale-guide/\">Сеть на Tailscale: объединяем дом и облачные серверы в одну частную сеть<\/a><time>2026-12-30<\/time><\/li><\/ul><\/div>\n<div class=\"widget\"><h3>Темы<\/h3><div class=\"tag-cloud\"><a class=\"tag\" href=\"/tags/cowrie/\">Cowrie<\/a><a class=\"tag\" href=\"/tags/security/\">Безопасность<\/a><a class=\"tag\" href=\"/tags/ddns-go/\">ddns-go<\/a><a class=\"tag\" href=\"/tags/dns/\">DNS<\/a><a class=\"tag\" href=\"/tags/uptime-kuma/\">Uptime Kuma<\/a><a class=\"tag\" href=\"/tags/vaultwarden/\">Vaultwarden<\/a><a class=\"tag\" href=\"/tags/docker/\">Docker<\/a><a class=\"tag\" href=\"/tags/monitoring/\">Мониторинг<\/a><a class=\"tag\" href=\"/tags/password-manager/\">Управление паролями<\/a><a class=\"tag\" href=\"/tags/free-vps/\">Бесплатные VPS<\/a><a class=\"tag\" href=\"/tags/vps-review/\">Обзор VPS<\/a><a class=\"tag\" href=\"/tags/los-angeles/\">Лос-Анджелес<\/a><a class=\"tag\" href=\"/tags/tailscale/\">Tailscale<\/a><a class=\"tag\" href=\"/tags/self-hosted/\">Свой хостинг<\/a><a class=\"tag\" href=\"/tags/neoheberg/\">NeoHeberg<\/a><\/div><\/div>\n<\/aside>\n<\/div>"}, "ui": {"zh": {"home": "首页", "network": "组网", "trending": "GitHub 热榜", "tags": "专题", "archive": "归档", "about": "关于", "archive_sub": "按年月归档的全部文章。", "year_suffix": "年", "month_suffix": "月", "read_more": "阅读全文 →", "categories": "分类", "recent": "最近文章", "hero": "运维 · 服务器 · 自建服务。折腾完顺手记一笔，省得下次再踩同一个坑。", "tag_prefix": "标签：", "cat_prefix": "分类：", "total_posts": "共 {n} 篇文章", "tags_sub": "按专题找文章，一共 {n} 个专题。", "views": "总访问量", "views_unit": "次", "visitors": "访客", "visitors_unit": "人", "run": "已运行", "day": "天", "ip": "你的 IP：", "ip_loading": "你的 IP：获取中…", "theme": "切换深色模式"}, "en": {"home": "Home", "network": "Network", "trending": "GitHub Trending", "tags": "Topics", "archive": "Archive", "about": "About", "archive_sub": "All posts, grouped by year and month.", "year_suffix": "", "month_suffix": "", "read_more": "Read more →", "categories": "Categories", "recent": "Recent posts", "hero": "Ops · Servers · Self-hosting. Notes from tinkering, so I don't fall into the same pit twice.", "tag_prefix": "Tag: ", "cat_prefix": "Category: ", "total_posts": "{n} posts", "tags_sub": "Browse by tag — {n} tags in total.", "views": "Page views", "views_unit": "", "visitors": "Visitors", "visitors_unit": "", "run": "Running for", "day": "days", "ip": "Your IP: ", "ip_loading": "Your IP: loading…", "theme": "Toggle dark mode"}, "ko": {"home": "홈", "network": "네트워킹", "trending": "GitHub 트렌딩", "tags": "주제", "archive": "아카이브", "about": "소개", "archive_sub": "연월별로 정리한 전체 글입니다.", "year_suffix": "년", "month_suffix": "월", "read_more": "전체 읽기 →", "categories": "카테고리", "recent": "최근 글", "hero": "운영 · 서버 · 셀프호스팅. 삽질 기록을 남겨 같은 함정에 두 번 빠지지 않기 위해.", "tag_prefix": "태그: ", "cat_prefix": "카테고리: ", "total_posts": "총 {n}개 글", "tags_sub": "태그로 글 찾기 — 총 {n}개 태그.", "views": "총 조회수", "views_unit": "회", "visitors": "방문자", "visitors_unit": "명", "run": "운영", "day": "일째", "ip": "내 IP: ", "ip_loading": "내 IP: 불러오는 중…", "theme": "다크 모드 전환"}, "ja": {"home": "ホーム", "network": "ネットワーク", "trending": "GitHubトレンド", "tags": "特集", "archive": "アーカイブ", "about": "概要", "archive_sub": "年月ごとにまとめた全記事です。", "year_suffix": "年", "month_suffix": "月", "read_more": "続きを読む →", "categories": "カテゴリ", "recent": "最近の記事", "hero": "運用 · サーバー · セルフホスト。同じ落とし穴に二度落ちないための作業メモ。", "tag_prefix": "タグ：", "cat_prefix": "カテゴリ：", "total_posts": "全 {n} 記事", "tags_sub": "タグで記事を探す — 全 {n} タグ。", "views": "総アクセス数", "views_unit": "回", "visitors": "訪問者", "visitors_unit": "人", "run": "稼働", "day": "日目", "ip": "あなたのIP：", "ip_loading": "あなたのIP：取得中…", "theme": "ダークモード切替"}, "ru": {"home": "Главная", "network": "Сеть", "trending": "GitHub тренды", "tags": "Темы", "archive": "Архив", "about": "О блоге", "archive_sub": "Все статьи по годам и месяцам.", "year_suffix": "", "month_suffix": "", "read_more": "Читать далее →", "categories": "Категории", "recent": "Недавние статьи", "hero": "Эксплуатация · Серверы · Self-hosted. Заметки о возне с серверами, чтобы не наступать на те же грабли.", "tag_prefix": "Тег: ", "cat_prefix": "Категория: ", "total_posts": "Статей: {n}", "tags_sub": "Статьи по тегам — всего тегов: {n}.", "views": "Просмотров", "views_unit": "", "visitors": "Посетителей", "visitors_unit": "", "run": "Работает", "day": "дн.", "ip": "Ваш IP: ", "ip_loading": "Ваш IP: загрузка…", "theme": "Переключить тёмную тему"}}};</script>
+<script>
+(function(){
+var LANGS=['zh','en','ko','ja','ru'];
+var HTML_LANG={zh:'zh-CN',en:'en',ko:'ko',ja:'ja',ru:'ru'};
+var payload=window.__I18N__||{titles:{},bodies:{},ui:{}};
+var zhTitle=document.title, zhBody=null;
+function mapLang(tag){if(!tag)return null;tag=String(tag).toLowerCase();
+  if(tag.indexOf('zh')===0)return 'zh';if(tag.indexOf('en')===0)return 'en';
+  if(tag.indexOf('ko')===0)return 'ko';if(tag.indexOf('ja')===0)return 'ja';
+  if(tag.indexOf('ru')===0)return 'ru';return null;}
+function tzLang(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+  if(tz==='Asia/Tokyo')return 'ja';
+  if(tz==='Asia/Seoul')return 'ko';
+  if(/^(Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Taipei|Hong_Kong|Macau))$/.test(tz))return 'zh';
+  if(/^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Astrakhan|Kirov|Ulyanovsk)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/.test(tz))return 'ru';
+  if(/^(America\/|Europe\/(London|Dublin)|Australia\/|Pacific\/Auckland)/.test(tz))return 'en';
+ }catch(e){}return null;}
+function countryLang(cc){if(!cc)return null;cc=String(cc).toUpperCase();
+  if(cc==='JP')return 'ja';if(cc==='KR')return 'ko';
+  if(['RU','BY','KZ','KG','TJ','UZ'].indexOf(cc)>=0)return 'ru';
+  if(['CN','TW','HK','MO','SG','MY'].indexOf(cc)>=0)return 'zh';
+  if(['US','GB','CA','AU','NZ','IE'].indexOf(cc)>=0)return 'en';
+  return null;}
+var scores={zh:0,en:0,ko:0,ja:0,ru:0};
+var navLangs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];
+navLangs.forEach(function(tag,i){var l=mapLang(tag);if(l)scores[l]+=i===0?3:1;});
+var tz=tzLang();if(tz)scores[tz]+=2;
+function winner(){var best=null,bestScore=0,tie=false;
+  LANGS.forEach(function(l){if(scores[l]>bestScore){best=l;bestScore=scores[l];tie=false;}
+    else if(scores[l]===bestScore&&bestScore>0){tie=true;}});
+  return (best&&bestScore>=2&&!tie)?best:null;}
+window.__ui=function(){return (payload.ui||{})[window.__lang]||(payload.ui||{}).zh||{};};
+function apply(lang){
+  if(LANGS.indexOf(lang)<0)lang='zh';
+  window.__lang=lang;
+  document.documentElement.setAttribute('lang',HTML_LANG[lang]);
+  var bodyEl=document.getElementById('page-body');
+  if(bodyEl){if(zhBody===null)zhBody=bodyEl.innerHTML;
+    bodyEl.innerHTML=lang==='zh'?zhBody:(payload.bodies[lang]||zhBody);}
+  document.title=lang==='zh'?zhTitle:(payload.titles[lang]||zhTitle);
+  var ui=window.__ui();
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');if(ui[k])el.textContent=ui[k];});
+  var tt=document.getElementById('theme-toggle');
+  if(tt&&ui.theme)tt.setAttribute('aria-label',ui.theme);
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.classList.toggle('active',b.getAttribute('data-lang')===lang);});
+  document.dispatchEvent(new CustomEvent('langchange',{detail:{lang:lang}}));
+}
+window.__setLang=function(lang){try{localStorage.setItem('cylater-lang',lang);}catch(e){}apply(lang);
+  try{if(window.umami&&umami.track)umami.track('language-switch',{lang:lang});}catch(e){}};
+var manual=null;try{manual=localStorage.getItem('cylater-lang');}catch(e){}
+if(manual&&LANGS.indexOf(manual)>=0){apply(manual);return;}
+apply(winner()||'zh');
+/* IP geolocation as a third signal; only overrides when it makes a clear winner */
+function ipCheck(cc){var l=countryLang(cc);if(!l)return;scores[l]+=2;
+  var w=winner();if(w&&w!==window.__lang)apply(w);}
+try{var cached=sessionStorage.getItem('cylater-cc');
+  if(cached){ipCheck(cached);}
+  else{
+    var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},4000);
+    fetch('https://api.ip.sb/geoip',{signal:ctrl.signal})
+    .then(function(r){clearTimeout(timer);if(!r.ok)throw 0;return r.json();})
+    .then(function(d){var cc=d.country_code||'';try{sessionStorage.setItem('cylater-cc',cc);}catch(e){}ipCheck(cc);})
+    .catch(function(){return fetch('https://ipapi.co/json/').then(function(r){return r.json();})
+      .then(function(d){ipCheck(d.country_code||'');});})
+    .catch(function(){});
+  }}catch(e){}
+})();
+</script>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+  var start=new Date('2026-12-30T00:00:00+08:00').getTime();
+  var el=document.getElementById('run-time');
+  var ipData=null;
+  function ui(){return window.__ui?window.__ui():{};}
+  function tick(){var d=Math.max(0,Date.now()-start);var days=Math.floor(d/864e5)+1;
+    var h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;
+    function p(n){return (n<10?'0':'')+n;}
+    var u=ui();
+    el.textContent=(u.run||'已运行')+' '+days+' '+(u.day||'天')+' '+p(h)+':'+p(m)+':'+p(sec);}
+  tick();setInterval(tick,1000);
+  var ipEl=document.getElementById('visitor-ip');
+  function renderIp(){if(!ipData)return;var u=ui();
+    ipEl.textContent=(u.ip||'你的 IP：')+ipData.ip+(ipData.loc?'（'+ipData.loc+'）':'');}
+  function show(ip,loc){ipData={ip:ip,loc:loc};renderIp();}
+  document.addEventListener('langchange',function(){tick();renderIp();});
+  function get(url){var c=new AbortController();var t=setTimeout(function(){c.abort();},4000);
+    return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
+  function locOf(d){var parts=[d.country_name||d.country,d.region,d.city].filter(Boolean);
+    return parts.filter(function(v,i){return parts.indexOf(v)===i;}).join(' ');}
+  get('https://api.ip.sb/geoip').then(function(d){show(d.ip,locOf(d));})
+  .catch(function(){return get('https://ipapi.co/json/').then(function(d){show(d.ip,locOf(d));});})
+  .catch(function(){return get('https://api.ipify.org?format=json').then(function(d){show(d.ip,'');});})
+  .catch(function(){ipEl.style.display='none';});
+})();
+</script>
+
+<script>
+(function(){
+  var m=location.pathname.match(/^\/posts\/([^\/]+)\/?$/);
+  if(!m)return;
+  var slug=decodeURIComponent(m[1]);
+  var engagedMs=0, visibleSince=document.visibilityState==='visible'?Date.now():null;
+  var maxScroll=0, sentFinal=false, sent60=false;
+  function engagedSeconds(){
+    var ms=engagedMs+(visibleSince?Date.now()-visibleSince:0);
+    return Math.round(ms/1000);
+  }
+  function scrollDepth(){
+    var doc=document.documentElement;
+    var h=Math.max(doc.scrollHeight,document.body?document.body.scrollHeight:0);
+    if(!h)return 100;
+    var pct=Math.round((window.scrollY+window.innerHeight)/h*100);
+    return Math.max(0,Math.min(100,pct));
+  }
+  function noteScroll(){var p=scrollDepth();if(p>maxScroll)maxScroll=p;}
+  noteScroll();
+  window.addEventListener('scroll',noteScroll,{passive:true});
+  window.addEventListener('resize',noteScroll,{passive:true});
+  function track(name,extra){
+    try{
+      if(!window.umami||!umami.track)return false;
+      var data={slug:slug,seconds:engagedSeconds(),
+                scroll_depth_percent:maxScroll,lang:window.__lang||'zh'};
+      if(extra)for(var k in extra)data[k]=extra[k];
+      umami.track(name,data);
+      return true;
+    }catch(e){return false;}
+  }
+  var timer=setInterval(function(){
+    if(!sent60&&engagedSeconds()>=60){sent60=true;track('article-read-60s');}
+  },5000);
+  function sendFinal(reason){
+    if(sentFinal)return;
+    if(engagedSeconds()<3)return; /* ignore accidental opens */
+    if(track('article-read',{reason:reason})){sentFinal=true;clearInterval(timer);}
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden'){
+      if(visibleSince){engagedMs+=Date.now()-visibleSince;visibleSince=null;}
+      noteScroll();sendFinal('hidden');
+    }else if(!visibleSince){visibleSince=Date.now();}
+  });
+  window.addEventListener('pagehide',function(){noteScroll();sendFinal('pagehide');});
+})();
+</script>
+</body>
+</html>

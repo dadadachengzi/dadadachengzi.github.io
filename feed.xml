@@ -6,6 +6,14 @@
   <description>运维 · 服务器 · 自建服务。服务器实测、免费 VPS、组网折腾笔记。</description>
   <language>zh-CN</language>
   <item>
+    <title>法国免费 VPS NeoHeberg 实测：0 元、纯 IPv6，我拿它跑监控</title>
+    <link>https://blog.cylater.cn/posts/neoheberg-free-vps-review/</link>
+    <guid isPermaLink="true">https://blog.cylater.cn/posts/neoheberg-free-vps-review/</guid>
+    <description>法国非营利 NeoHeberg 免费 VPS 实测：0 元免绑卡、巴黎节点、0.25 核/512MB/250GB 流量，纯 IPv6 的坑与 Tailscale 解法、官方 MCP、每月手动续期全记录。</description>
+    <category>服务器与 VPS</category>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>Cowrie 蜜罐教程：Docker 搭一个 SSH 蜜罐，看攻击者都敲了什么</title>
     <link>https://blog.cylater.cn/posts/cowrie-honeypot-guide/</link>
     <guid isPermaLink="true">https://blog.cylater.cn/posts/cowrie-honeypot-guide/</guid>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://blog.cylater.cn/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/posts/neoheberg-free-vps-review/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/posts/cowrie-honeypot-guide/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/posts/ddns-go-guide/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/posts/uptime-kuma-guide/</loc><lastmod>2026-12-30</lastmod></url>
@@ -26,6 +27,7 @@
   <url><loc>https://blog.cylater.cn/tags/los-angeles/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/tailscale/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/tags/self-hosted/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog.cylater.cn/tags/neoheberg/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/categories/self-hosting/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/categories/servers-vps/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.cylater.cn/categories/networking/</loc><lastmod>2026-12-30</lastmod></url>

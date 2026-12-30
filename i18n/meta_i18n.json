@@ -173,6 +173,28 @@
     "summary": "Свой менеджер паролей на Vaultwarden: один контейнер, совместимый с официальными клиентами Bitwarden, обратный прокси с HTTPS, закрытие открытой регистрации, хэширование ADMIN_TOKEN, бэкап и восстановление — всё в одной статье.",
     "title": "Гайд по Vaultwarden: свой менеджер паролей Bitwarden в Docker"
    }
+  },
+  "neoheberg-free-vps-review": {
+   "en": {
+    "title": "NeoHeberg Free VPS in France, Hands-On: $0, IPv6-Only, and I Use It for Monitoring",
+    "summary": "NeoHeberg offers a genuinely free VPS in Paris — $0, no card, root access — with small specs, IPv6-only networking and manual monthly renewal. I run Uptime Kuma monitoring on mine via Tailscale; sign-up, IPv6 pitfalls, official MCP and real measurements inside.",
+    "alt": "Paris and the Eiffel Tower at dusk"
+   },
+   "ko": {
+    "title": "프랑스 무료 VPS NeoHeberg 실측: 0원, 순수 IPv6, 나는 여기에 모니터링을 돌린다",
+    "summary": "프랑스 비영리 NeoHeberg 무료 VPS 실측: 0원·카드 불필요, 파리 노드 0.25코어/512MB/월 250GB, 순수 IPv6의 함정과 Tailscale 해법, 공식 MCP, 매월 수동 갱신까지 전 기록.",
+    "alt": "황혼의 파리와 에펠탑"
+   },
+   "ja": {
+    "title": "フランスの無料VPS NeoHeberg実測：0円・IPv6のみ、監視用途で運用中",
+    "summary": "フランス非営利NeoHebergの無料VPS実測：0円・カード不要、パリ拠点0.25コア/512MB/月250GB、IPv6のみの落とし穴とTailscaleでの回避策、公式MCP、毎月の手動更新まで全記録。",
+    "alt": "夕暮れのパリとエッフェル塔"
+   },
+   "ru": {
+    "title": "Французский бесплатный VPS NeoHeberg на практике: 0 евро, только IPv6, я использую его для мониторинга",
+    "summary": "Тест бесплатного VPS NeoHeberg: 0 евро без карты, Париж, 0.25 ядра/512 МБ/250 ГБ в месяц, подводные камни чистого IPv6 и решение через Tailscale, официальный MCP и ручное продление каждый месяц.",
+    "alt": "Париж и Эйфелева башня в сумерках"
+   }
   }
  },
  "tags": {
@@ -259,6 +281,12 @@
    "ja": "VPS レビュー",
    "ko": "VPS 실사용 리뷰",
    "ru": "Обзор VPS"
+  },
+  "neoheberg": {
+   "en": "NeoHeberg",
+   "ko": "NeoHeberg",
+   "ja": "NeoHeberg",
+   "ru": "NeoHeberg"
   }
  }
 }

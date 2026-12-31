@@ -70,6 +70,31 @@ def fetch(query, per_page, page=1):
     raise RuntimeError(f"GitHub API failed for query: {query}")
 
 
+# Grey-area exclusion (user decision 2026-12-31): account-registration
+# automation and AI restriction-bypass ("解缚/破限") projects are kept
+# off both leaderboards. Patterns are deliberately narrow -- generic
+# security research terms (reverse engineering, penetration testing,
+# exploit research) are NOT blocked.
+BLOCKED_REPOS = {"awesdfr/gpt-automation", "youywef/workbuddy-unbound"}
+BLOCKED_PATTERNS = [re.compile(p, re.I) for p in (
+    r"注册机", r"批量注册", r"自动注册.{0,6}(账号|帐号|账户)",
+    r"解缚", r"破限", r"破甲", r"越狱提示", r"绕过.{0,8}(风控|内容限制|安全限制)",
+    r"\bunbound\b", r"jailbreak\s*(prompt|prompts|tool|kit)?\b.{0,30}\b(prompt|llm|gpt|chatgpt|claude|ai)\b",
+    r"\b(prompt|llm|gpt|chatgpt|claude)\b.{0,30}\bjailbreak",
+    r"account\s*(generator|creator|registration)\s*(bot|automation|tool)?",
+    r"(auto|mass|bulk)[-\s]?(register|registration|signup|sign-up)",
+    r"(registration|signup|sign-up)\s*bot",
+)]
+
+
+def is_blocked(item):
+    if item["full_name"].lower() in BLOCKED_REPOS:
+        return True
+    text = " ".join([item["full_name"], item.get("description") or "",
+                     " ".join(item.get("topics") or [])])
+    return any(p.search(text) for p in BLOCKED_PATTERNS)
+
+
 def slim(item, prev_stars):
     stars = item["stargazers_count"]
     gain = stars - prev_stars[item["full_name"]] if item["full_name"] in prev_stars else None
@@ -174,7 +199,7 @@ def main():
                 items = fetch(f"{kw} in:description {extra} stars:>{min_stars}",
                               100, page=page)
                 for item in items:
-                    if is_chinese(item):
+                    if is_chinese(item) and not is_blocked(item):
                         merged[item["full_name"]] = item
                 if len(items) < 100:
                     break
@@ -189,8 +214,10 @@ def main():
         ranked = sorted(merged.values(), key=lambda i: -i["stargazers_count"])
         return ranked[:limit]
     try:
-        weekly = fetch(f"created:>{week_ago} stars:>50", 20)
-        top = fetch("stars:>1000", 50)
+        weekly = [i for i in fetch(f"created:>{week_ago} stars:>50", 100)
+                  if not is_blocked(i)][:20]
+        top = [i for i in fetch("stars:>1000", 100)
+               if not is_blocked(i)][:50]
         zh_weekly = fetch_chinese(f"created:>{week_ago}", 10, 20, pages=2)
         zh_top = fetch_chinese("", 1000, 50, pages=3)
     except Exception as e:

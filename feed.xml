@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>CYLater</title>
   <link>https://blog.cylater.cn/</link>
   <description>运维 · 服务器 · 自建服务。服务器实测、免费 VPS、组网折腾笔记。</description>
   <language>zh-CN</language>
+  <atom:link href="https://blog.cylater.cn/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>法国免费 VPS NeoHeberg 实测：0 元、纯 IPv6，我拿它跑监控</title>
     <link>https://blog.cylater.cn/posts/neoheberg-free-vps-review/</link>

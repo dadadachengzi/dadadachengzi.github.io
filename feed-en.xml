@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>CYLater</title>
   <link>https://blog.cylater.cn/?lang=en</link>
   <description>Ops · Servers · Self-hosting. Server reviews, free VPS notes and networking tinkering.</description>
   <language>en</language>
+  <atom:link href="https://blog.cylater.cn/feed-en.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>NeoHeberg Free VPS in France, Hands-On: $0, IPv6-Only, and I Use It for Monitoring</title>
     <link>https://blog.cylater.cn/posts/neoheberg-free-vps-review/?lang=en</link>

@@ -1013,5 +1013,103 @@
   "ko": "리버스 엔지니어링, 승인된 침투 테스트, 보안 연구를 위한 스킬 라우터 팩으로, AI 자동 라우팅, 필요 시 툴체인 부트스트래핑, 자기 진화 지식 베이스를 여러 AI 코딩 클라이언트에서 지원합니다.",
   "ru": "Пакет маршрутизации навыков для реверс-инжиниринга, авторизованного пентеста и исследований безопасности с ИИ-маршрутизацией, подгрузкой тулчейна по требованию и саморазвивающейся базой знаний для нескольких ИИ-клиентов программирования.",
   "zh": "一个面向逆向工程、授权渗透测试和安全研究的技能路由包，支持AI自动路由、按需自举工具链和自进化经验库，可用于多种AI编程客户端。"
+ },
+ "paipiange2/easygame": {
+  "zh": "AI 小游戏多平台一键发布与可视化工作台，简介称含 400 多个 OpenGame 模板，可发布到 17 个平台。",
+  "en": "Visual workspace for publishing AI mini-games to multiple platforms in one click; its description mentions 400+ OpenGame templates and 17 platforms.",
+  "ko": "AI 미니게임을 여러 플랫폼에 한 번에 배포하는 시각적 작업 공간으로, 소개에는 OpenGame 템플릿 400개 이상과 17개 플랫폼이 언급됩니다.",
+  "ja": "AIミニゲームを複数プラットフォームへ一括公開する可視化ワークスペース。説明では400以上のOpenGameテンプレートと17プラットフォームに触れています。",
+  "ru": "Визуальная среда для публикации ИИ-мини-игр на нескольких платформах в один клик; в описании упомянуты 400+ шаблонов OpenGame и 17 платформ."
+ },
+ "LiteLoaderCC/claude-risk-control-report": {
+  "zh": "关于 Claude Code 客户端风控上报的披露报告。",
+  "en": "A disclosure report on risk-control reporting in the Claude Code client.",
+  "ko": "Claude Code 클라이언트의 리스크 관리 보고에 관한 공개 보고서입니다.",
+  "ja": "Claude Codeクライアントのリスク管理報告に関する開示レポートです。",
+  "ru": "Отчёт-раскрытие о передаче данных риск-контроля в клиенте Claude Code."
+ },
+ "lishanglong90/koubou-video-edit": {
+  "zh": "竖屏口播视频 AI 剪辑 skill，简介称公开李尚龙一人公司的剪辑方法。",
+  "en": "An AI editing skill for vertical talking-head videos; its description says it shares Li Shanglong's one-person-company editing approach.",
+  "ko": "세로형 토킹헤드 영상을 위한 AI 편집 skill로, 소개에는 리상룽의 1인 회사 편집 방식 공개가 언급됩니다.",
+  "ja": "縦型トーク動画向けのAI編集skill。説明では李尚龍氏の一人会社の編集手法の公開に触れています。",
+  "ru": "ИИ-навык монтажа вертикальных видео с говорящей головой; в описании говорится о методах монтажа компании одного человека Ли Шанлуна."
+ },
+ "huami1314/Awe": {
+  "zh": "第三方抖音客户端，适配 iPhone Duo 与普通 iPhone。",
+  "en": "A third-party Douyin client for iPhone Duo and regular iPhones.",
+  "ko": "iPhone Duo와 일반 iPhone을 지원하는 서드파티 Douyin 클라이언트입니다.",
+  "ja": "iPhone Duoと通常のiPhoneに対応するサードパーティ製Douyinクライアントです。",
+  "ru": "Сторонний клиент Douyin для iPhone Duo и обычных iPhone."
+ },
+ "EKKOLearnAI/inch-away": {
+  "zh": "《一寸远方》Three.js 微缩旅行游戏的独立重构工程。",
+  "en": "An independent rebuild of Inch Away, a miniature travel game made with Three.js.",
+  "ko": "Three.js 미니어처 여행 게임 《일촌원방》의 독립 재구축 프로젝트입니다.",
+  "ja": "Three.jsのミニチュア旅行ゲーム『一寸遠方』の独立再構築プロジェクトです。",
+  "ru": "Независимая переработка миниатюрной туристической игры «Inch Away» на Three.js."
+ },
+ "XllmAPP1/ai-model-access-guide": {
+  "zh": "AI 模型限制与破限失败排障指南，涉及提示词无效、模型拒答、上下文截断和 API 429 等问题。",
+  "en": "A troubleshooting guide for AI model limits and failed jailbreaks, covering ineffective prompts, refusals, context truncation and API 429 errors.",
+  "ko": "프롬프트 무효, 모델 거부, 컨텍스트 절단, API 429 등 AI 모델 제한과 탈옥 실패 문제 해결 가이드입니다.",
+  "ja": "プロンプト無効、モデル拒否、コンテキスト切断、API 429など、AIモデルの制限と脱獄失敗のトラブルシューティングガイドです。",
+  "ru": "Руководство по устранению проблем с ограничениями ИИ-моделей и неудачными джейлбрейками: неэффективные промпты, отказы, обрезка контекста и ошибки API 429."
+ },
+ "Snailclimb/JavaGuide": {
+  "zh": "从 Java 面试到后端与 AI 全栈开发的学习指南，覆盖计算机基础、数据库、分布式、高并发、系统设计和 AI 应用开发等。",
+  "en": "A learning guide from Java interviews to backend and AI full-stack development, covering computer science basics, databases, distributed systems, high concurrency, system design and AI applications.",
+  "ko": "Java 면접부터 백엔드와 AI 풀스택 개발까지 다루는 학습 가이드로, 컴퓨터 기초, 데이터베이스, 분산 시스템, 고동시성, 시스템 설계, AI 앱 개발 등을 포함합니다.",
+  "ja": "Java面接からバックエンドとAIフルスタック開発までを扱う学習ガイド。コンピュータ基礎、データベース、分散システム、高並行性、システム設計、AIアプリ開発などを含みます。",
+  "ru": "Учебное руководство от собеседований по Java до бэкенда и ИИ-фулстека: основы CS, базы данных, распределённые системы, высокая нагрузка, проектирование систем и ИИ-приложения."
+ },
+ "harry0703/MoneyPrinterTurbo": {
+  "zh": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。",
+  "en": "Generates HD short videos from a topic or keyword using large AI models and an automated workflow.",
+  "ko": "AI 대형 모델과 자동화 워크플로를 이용해 주제나 키워드로 고화질 짧은 영상을 한 번에 생성합니다.",
+  "ja": "AI大規模モデルと自動化ワークフローを使い、テーマやキーワードから高画質ショート動画を一括生成します。",
+  "ru": "Генерирует короткие видео в HD по теме или ключевому слову с помощью больших ИИ-моделей и автоматизированного рабочего процесса."
+ },
+ "eternity4719/HowToLiveBetter": {
+  "zh": "高性价比人生指南，涵盖健康、急救、理财、法律、就业、医保社保、婚育、创业合规与出国技能等，简介称每条写明成本、收益、证据等级和出处。",
+  "en": "A cost-effective life guide covering health, first aid, money, law, work, insurance, family, business compliance and going abroad; its description says each item lists cost, benefit, evidence level and sources.",
+  "ko": "건강, 응급처치, 재정, 법률, 취업, 보험, 결혼·육아, 창업 규정, 해외 진출 등을 다루는 가성비 인생 가이드로, 소개에는 각 항목의 비용·이익·근거 수준·출처 표기가 언급됩니다.",
+  "ja": "健康、救急、お金、法律、仕事、保険、結婚・育児、起業コンプライアンス、海外進出などを扱うコスパ重視の人生ガイド。説明では各項目にコスト、利益、根拠レベル、出典を示すとされています。",
+  "ru": "Практичное руководство по жизни: здоровье, первая помощь, деньги, право, работа, страхование, семья, бизнес и переезд за границу; в описании сказано, что у каждого пункта указаны стоимость, польза, уровень доказательств и источники."
+ },
+ "doocs/advanced-java": {
+  "zh": "互联网 Java 工程师进阶知识整理，涵盖高并发、分布式、高可用、微服务和海量数据处理等领域。",
+  "en": "Advanced knowledge for Java engineers, covering high concurrency, distributed systems, high availability, microservices and large-scale data processing.",
+  "ko": "고동시성, 분산 시스템, 고가용성, 마이크로서비스, 대용량 데이터 처리 등을 다루는 Java 엔지니어 심화 지식 정리입니다.",
+  "ja": "高並行性、分散システム、高可用性、マイクロサービス、大量データ処理などを扱うJavaエンジニア向けの上級知識まとめです。",
+  "ru": "Продвинутые знания для Java-инженеров: высокая нагрузка, распределённые системы, высокая доступность, микросервисы и обработка больших данных."
+ },
+ "PKUFlyingPig/cs-self-learning": {
+  "zh": "计算机自学指南。",
+  "en": "A self-learning guide for computer science.",
+  "ko": "컴퓨터 과학 독학 가이드입니다.",
+  "ja": "コンピュータサイエンスの独学ガイドです。",
+  "ru": "Руководство по самостоятельному изучению computer science."
+ },
+ "xingshaocheng/architect-awesome": {
+  "zh": "后端架构师技术图谱。",
+  "en": "A technology map for backend architects.",
+  "ko": "백엔드 아키텍트를 위한 기술 지도입니다.",
+  "ja": "バックエンドアーキテクト向けの技術マップです。",
+  "ru": "Карта технологий для бэкенд-архитекторов."
+ },
+ "chinese-poetry/chinese-poetry": {
+  "zh": "中华古诗词数据库，简介称收录唐宋两朝近一万四千位诗人、接近 5.5 万首唐诗和 26 万首宋诗，以及两宋词人词作。",
+  "en": "A database of classical Chinese poetry; its description mentions nearly 14,000 Tang and Song poets, about 55,000 Tang poems and 260,000 Song poems, plus Song ci poets and works.",
+  "ko": "중국 고전 시 데이터베이스로, 소개에는 당·송 시대 시인 약 1만 4천 명, 당시 약 5만 5천 수, 송시 26만 수와 송사 시인·작품이 언급됩니다.",
+  "ja": "中国古典詩のデータベース。説明では唐宋の詩人約1万4千人、唐詩約5.5万首、宋詩26万首、両宋の詞人と詞作に触れています。",
+  "ru": "База данных классической китайской поэзии; в описании упомянуты почти 14 000 поэтов Тан и Сун, около 55 000 стихов Тан и 260 000 стихов Сун, а также поэты цы и их произведения."
+ },
+ "chatanywhere/GPT_API_free": {
+  "zh": "大模型 API 项目，简介称支持调用 GPT、DeepSeek 等主流模型，并提供免费额度。",
+  "en": "A large-model API project whose description says it supports calling GPT, DeepSeek and other mainstream models with a free quota.",
+  "ko": "GPT, DeepSeek 등 주요 모델 호출과 무료 할당량을 제공한다고 소개된 대형 모델 API 프로젝트입니다.",
+  "ja": "GPTやDeepSeekなど主要モデルの呼び出しと無料枠を提供すると説明されている大規模モデルAPIプロジェクトです。",
+  "ru": "Проект API больших моделей; в описании говорится о поддержке GPT, DeepSeek и других основных моделей с бесплатной квотой."
  }
 }

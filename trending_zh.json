@@ -143,5 +143,19 @@
  "mynya/jingjing-voice": "二创角色鲸鲸鲸鱼娘（deepseek娘）的中文声音模型项目，欢迎共同优化音色、情绪、清晰度与断句。",
  "sansan0/TrendRadar": "一个AI驱动的舆情与热点监控工具，聚合多平台热点和RSS，支持联网搜索、智能筛选、分析简报推送与MCP接入。",
  "scutan90/DeepLearning-500-questions": "《深度学习500问》以问答形式讲解概率、线性代数、机器学习、深度学习和计算机视觉等常见问题，共18章。",
- "zhaoxuya520/reverse-skill": "一个面向逆向工程、授权渗透测试和安全研究的技能路由包，支持AI自动路由、按需自举工具链和自进化经验库，可用于多种AI编程客户端。"
+ "zhaoxuya520/reverse-skill": "一个面向逆向工程、授权渗透测试和安全研究的技能路由包，支持AI自动路由、按需自举工具链和自进化经验库，可用于多种AI编程客户端。",
+ "paipiange2/easygame": "AI 小游戏多平台一键发布与可视化工作台，简介称含 400 多个 OpenGame 模板，可发布到 17 个平台。",
+ "LiteLoaderCC/claude-risk-control-report": "关于 Claude Code 客户端风控上报的披露报告。",
+ "lishanglong90/koubou-video-edit": "竖屏口播视频 AI 剪辑 skill，简介称公开李尚龙一人公司的剪辑方法。",
+ "huami1314/Awe": "第三方抖音客户端，适配 iPhone Duo 与普通 iPhone。",
+ "EKKOLearnAI/inch-away": "《一寸远方》Three.js 微缩旅行游戏的独立重构工程。",
+ "XllmAPP1/ai-model-access-guide": "AI 模型限制与破限失败排障指南，涉及提示词无效、模型拒答、上下文截断和 API 429 等问题。",
+ "Snailclimb/JavaGuide": "从 Java 面试到后端与 AI 全栈开发的学习指南，覆盖计算机基础、数据库、分布式、高并发、系统设计和 AI 应用开发等。",
+ "harry0703/MoneyPrinterTurbo": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。",
+ "eternity4719/HowToLiveBetter": "高性价比人生指南，涵盖健康、急救、理财、法律、就业、医保社保、婚育、创业合规与出国技能等，简介称每条写明成本、收益、证据等级和出处。",
+ "doocs/advanced-java": "互联网 Java 工程师进阶知识整理，涵盖高并发、分布式、高可用、微服务和海量数据处理等领域。",
+ "PKUFlyingPig/cs-self-learning": "计算机自学指南。",
+ "xingshaocheng/architect-awesome": "后端架构师技术图谱。",
+ "chinese-poetry/chinese-poetry": "中华古诗词数据库，简介称收录唐宋两朝近一万四千位诗人、接近 5.5 万首唐诗和 26 万首宋诗，以及两宋词人词作。",
+ "chatanywhere/GPT_API_free": "大模型 API 项目，简介称支持调用 GPT、DeepSeek 等主流模型，并提供免费额度。"
 }

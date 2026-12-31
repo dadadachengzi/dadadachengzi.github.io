@@ -24,7 +24,7 @@ Daily cron flow for new entries:
        python3 ~/workspace/blog/build.py
        python3 ~/workspace/custom-connectors/custom.github-blog/bin/push_blog.py "Add trending intros in 5 languages"
 """
-import json, os, subprocess, sys, urllib.parse, urllib.request, urllib.error
+import json, os, re, subprocess, sys, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -85,7 +85,7 @@ def check_missing():
     data = json.load(open(DATA, encoding="utf-8"))
     missing = []
     seen = set()
-    for section in ("weekly", "top"):
+    for section in ("weekly", "top", "zh_weekly", "zh_top"):
         for r in data.get(section, []):
             name = r["full_name"]
             if name in seen:
@@ -116,7 +116,7 @@ def main():
     if os.path.exists(DATA):
         try:
             old = json.load(open(DATA, encoding="utf-8"))
-            for section in ("weekly", "top"):
+            for section in ("weekly", "top", "zh_weekly", "zh_top"):
                 for r in old.get(section, []):
                     prev[r["full_name"]] = r["stars"]
         except Exception as e:
@@ -124,13 +124,30 @@ def main():
 
     now = datetime.now(CST)
     week_ago = (now - timedelta(days=7)).strftime("%Y-%m-%d")
+    # Chinese list definition: repo description contains >=4 CJK characters
+    # (Chinese-language project). GitHub Search has no natural-language
+    # filter, so merge several common Chinese keyword queries in:description
+    # and filter by CJK count locally, then rank by stars.
+    def is_chinese(item):
+        desc = item.get("description") or ""
+        return len(re.findall(r"[\u4e00-\u9fff]", desc)) >= 4
+    def fetch_chinese(extra, min_stars, limit):
+        merged = {}
+        for kw in ("中文", "开源", "的", "工具", "教程", "项目"):
+            for item in fetch(f"{kw} in:description {extra} stars:>{min_stars}", 100):
+                if is_chinese(item):
+                    merged[item["full_name"]] = item
+        ranked = sorted(merged.values(), key=lambda i: -i["stargazers_count"])
+        return ranked[:limit]
     try:
         weekly = fetch(f"created:>{week_ago} stars:>50", 20)
         top = fetch("stars:>1000", 50)
+        zh_weekly = fetch_chinese(f"created:>{week_ago}", 10, 20)
+        zh_top = fetch_chinese("", 1000, 50)
     except Exception as e:
         print("ERROR: fetch failed, keeping old data:", e, file=sys.stderr)
         sys.exit(1)
-    if len(weekly) < 5 or len(top) < 20:
+    if len(weekly) < 5 or len(top) < 20 or len(zh_top) < 20:
         print("ERROR: suspiciously few results, keeping old data", file=sys.stderr)
         sys.exit(1)
 
@@ -138,10 +155,12 @@ def main():
         "updated_at": now.strftime("%Y-%m-%d %H:%M"),
         "weekly": [slim(i, prev) for i in weekly],
         "top": [slim(i, prev) for i in top],
+        "zh_weekly": [slim(i, prev) for i in zh_weekly],
+        "zh_top": [slim(i, prev) for i in zh_top],
     }
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    print(f"wrote {DATA}: weekly={len(data['weekly'])} top={len(data['top'])} at {data['updated_at']}")
+    print(f"wrote {DATA}: weekly={len(data['weekly'])} top={len(data['top'])} zh_weekly={len(data['zh_weekly'])} zh_top={len(data['zh_top'])} at {data['updated_at']}")
 
     subprocess.run([sys.executable, os.path.join(BASE, "build.py")], check=True)
     subprocess.run([sys.executable, PUSH,

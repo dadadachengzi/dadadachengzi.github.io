@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-12-31 12:46",
+ "updated_at": "2026-12-31 12:51",
  "weekly": [
   {
    "full_name": "anomalyco/bloodshot",
    "url": "https://github.com/anomalyco/bloodshot",
    "description": "A code-first film studio written in Blood",
    "language": "C",
-   "stars": 7851,
+   "stars": 7854,
    "forks": 477,
-   "gain": 836,
+   "gain": 3,
    "created_at": "2026-12-25",
    "pushed_at": "2026-12-31",
    "topics": []
@@ -20,7 +20,7 @@
    "language": "JavaScript",
    "stars": 5598,
    "forks": 440,
-   "gain": 555,
+   "gain": 0,
    "created_at": "2026-12-25",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -35,9 +35,9 @@
    "url": "https://github.com/zhinea/tinydroid",
    "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
    "language": "Rust",
-   "stars": 3836,
+   "stars": 3840,
    "forks": 425,
-   "gain": 1240,
+   "gain": 4,
    "created_at": "2026-12-28",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -52,9 +52,9 @@
    "url": "https://github.com/everettjf/PocketNT",
    "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
    "language": "C++",
-   "stars": 3513,
+   "stars": 3518,
    "forks": 221,
-   "gain": 932,
+   "gain": 5,
    "created_at": "2026-12-26",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -69,9 +69,9 @@
    "url": "https://github.com/NarYuki/Droidmony",
    "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
    "language": "Kotlin",
-   "stars": 2811,
+   "stars": 2814,
    "forks": 258,
-   "gain": 1042,
+   "gain": 3,
    "created_at": "2026-12-28",
    "pushed_at": "2026-12-31",
    "topics": []
@@ -81,9 +81,9 @@
    "url": "https://github.com/constantterm/gln",
    "description": "",
    "language": "Lean",
-   "stars": 2599,
+   "stars": 2601,
    "forks": 541,
-   "gain": 954,
+   "gain": 2,
    "created_at": "2026-12-29",
    "pushed_at": "2026-12-29",
    "topics": []
@@ -93,9 +93,9 @@
    "url": "https://github.com/DeadInternetStudios/wet-pixels",
    "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
    "language": "Python",
-   "stars": 2462,
-   "forks": 200,
-   "gain": null,
+   "stars": 2472,
+   "forks": 201,
+   "gain": 10,
    "created_at": "2026-12-30",
    "pushed_at": "2026-12-30",
    "topics": [
@@ -112,7 +112,7 @@
    "language": "C++",
    "stars": 2180,
    "forks": 145,
-   "gain": 106,
+   "gain": 0,
    "created_at": "2026-12-25",
    "pushed_at": "2026-12-30",
    "topics": []
@@ -124,7 +124,7 @@
    "language": "TypeScript",
    "stars": 2132,
    "forks": 61,
-   "gain": 60,
+   "gain": 0,
    "created_at": "2026-12-29",
    "pushed_at": "2026-12-29",
    "topics": [
@@ -139,9 +139,9 @@
    "url": "https://github.com/brocketdesign/cat-cursor",
    "description": "Your Mac's pointer, replaced by an animated cat (or fox, or bunny). Make your own style.",
    "language": "Swift",
-   "stars": 1752,
+   "stars": 1753,
    "forks": 318,
-   "gain": 85,
+   "gain": 1,
    "created_at": "2026-12-25",
    "pushed_at": "2026-12-26",
    "topics": [
@@ -158,7 +158,7 @@
    "language": "Rust",
    "stars": 1326,
    "forks": 203,
-   "gain": 275,
+   "gain": 0,
    "created_at": "2026-12-25",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -175,7 +175,7 @@
    "language": "TypeScript",
    "stars": 1281,
    "forks": 143,
-   "gain": 145,
+   "gain": 0,
    "created_at": "2026-12-26",
    "pushed_at": "2026-12-26",
    "topics": []
@@ -185,9 +185,9 @@
    "url": "https://github.com/Revealer-team/Terminus",
    "description": "",
    "language": "Objective-C",
-   "stars": 1188,
+   "stars": 1189,
    "forks": 394,
-   "gain": 57,
+   "gain": 1,
    "created_at": "2026-12-25",
    "pushed_at": "2026-12-30",
    "topics": []
@@ -199,7 +199,7 @@
    "language": "TypeScript",
    "stars": 1163,
    "forks": 190,
-   "gain": 164,
+   "gain": 0,
    "created_at": "2026-12-27",
    "pushed_at": "2026-12-28",
    "topics": [
@@ -216,7 +216,7 @@
    "language": "HTML",
    "stars": 1154,
    "forks": 0,
-   "gain": null,
+   "gain": 0,
    "created_at": "2026-12-30",
    "pushed_at": "2026-12-30",
    "topics": [
@@ -233,7 +233,7 @@
    "language": "Python",
    "stars": 1151,
    "forks": 109,
-   "gain": 16,
+   "gain": 0,
    "created_at": "2026-12-25",
    "pushed_at": "2026-12-28",
    "topics": []
@@ -243,9 +243,9 @@
    "url": "https://github.com/WindySha/WinDroid",
    "description": "Run unmodified Windows 10 Mobile (ARM64) natively on Android, inside an ordinary app. No root, no virtual machine.",
    "language": "C++",
-   "stars": 1105,
+   "stars": 1106,
    "forks": 66,
-   "gain": null,
+   "gain": 1,
    "created_at": "2026-12-28",
    "pushed_at": "2026-12-31",
    "topics": []
@@ -255,38 +255,21 @@
    "url": "https://github.com/kklemon/gpucc",
    "description": "An experimental fully GPU-based C compiler",
    "language": "Cuda",
-   "stars": 1030,
-   "forks": 78,
-   "gain": null,
+   "stars": 1031,
+   "forks": 79,
+   "gain": 1,
    "created_at": "2026-12-25",
    "pushed_at": "2026-12-31",
    "topics": []
-  },
-  {
-   "full_name": "anomalyco/switchblade",
-   "url": "https://github.com/anomalyco/switchblade",
-   "description": "A native keyboard launcher for macOS, Windows, and Linux, written in Blood.",
-   "language": "C",
-   "stars": 919,
-   "forks": 94,
-   "gain": null,
-   "created_at": "2026-12-28",
-   "pushed_at": "2026-12-31",
-   "topics": [
-    "clipboard-manager",
-    "desktop-search",
-    "launcher",
-    "linux"
-   ]
   },
   {
    "full_name": "colombo-77/Trapman",
    "url": "https://github.com/colombo-77/Trapman",
    "description": "Endless honeypot maze for AI attack agents",
    "language": "JavaScript",
-   "stars": 918,
+   "stars": 921,
    "forks": 107,
-   "gain": null,
+   "gain": 3,
    "created_at": "2026-12-28",
    "pushed_at": "2026-12-30",
    "topics": [
@@ -294,6 +277,23 @@
     "ai-security",
     "cyber-deception",
     "cybersecurity"
+   ]
+  },
+  {
+   "full_name": "anomalyco/switchblade",
+   "url": "https://github.com/anomalyco/switchblade",
+   "description": "A native keyboard launcher for macOS, Windows, and Linux, written in Blood.",
+   "language": "C",
+   "stars": 920,
+   "forks": 94,
+   "gain": 1,
+   "created_at": "2026-12-28",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "clipboard-manager",
+    "desktop-search",
+    "launcher",
+    "linux"
    ]
   }
  ],
@@ -303,9 +303,9 @@
    "url": "https://github.com/codecrafters-io/build-your-own-x",
    "description": "Master programming by recreating your favorite technologies from scratch.",
    "language": "Markdown",
-   "stars": 572404,
+   "stars": 572403,
    "forks": 53332,
-   "gain": 269,
+   "gain": -1,
    "created_at": "2018-05-09",
    "pushed_at": "2026-12-29",
    "topics": [
@@ -322,7 +322,7 @@
    "language": "",
    "stars": 561578,
    "forks": 39452,
-   "gain": 639,
+   "gain": 0,
    "created_at": "2014-07-11",
    "pushed_at": "2026-09-02",
    "topics": [
@@ -337,9 +337,9 @@
    "url": "https://github.com/morluto/rea",
    "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
    "language": "TypeScript",
-   "stars": 517437,
-   "forks": 122294,
-   "gain": 1505,
+   "stars": 517438,
+   "forks": 122293,
+   "gain": 1,
    "created_at": "2026-04-14",
    "pushed_at": "2026-12-30",
    "topics": [
@@ -354,9 +354,9 @@
    "url": "https://github.com/public-apis/public-apis",
    "description": "A collective list of free APIs",
    "language": "Python",
-   "stars": 507439,
-   "forks": 58088,
-   "gain": 253,
+   "stars": 507440,
+   "forks": 58089,
+   "gain": 1,
    "created_at": "2016-03-20",
    "pushed_at": "2026-12-27",
    "topics": [
@@ -373,7 +373,7 @@
    "language": "TypeScript",
    "stars": 460738,
    "forks": 46913,
-   "gain": 23,
+   "gain": 0,
    "created_at": "2014-12-24",
    "pushed_at": "2026-12-30",
    "topics": [
@@ -390,7 +390,7 @@
    "language": "Python",
    "stars": 404617,
    "forks": 67467,
-   "gain": 36,
+   "gain": 0,
    "created_at": "2013-10-11",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -407,7 +407,7 @@
    "language": "TypeScript",
    "stars": 397163,
    "forks": 83330,
-   "gain": 97,
+   "gain": 0,
    "created_at": "2025-11-24",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -422,9 +422,9 @@
    "url": "https://github.com/donnemartin/system-design-primer",
    "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
    "language": "Python",
-   "stars": 382316,
+   "stars": 382318,
    "forks": 59697,
-   "gain": 191,
+   "gain": 2,
    "created_at": "2017-02-26",
    "pushed_at": "2026-09-15",
    "topics": [
@@ -439,9 +439,9 @@
    "url": "https://github.com/nilbuild/developer-roadmap",
    "description": "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
    "language": "TypeScript",
-   "stars": 374831,
+   "stars": 374832,
    "forks": 45556,
-   "gain": 44,
+   "gain": 1,
    "created_at": "2017-03-15",
    "pushed_at": "2026-12-28",
    "topics": [
@@ -456,9 +456,9 @@
    "url": "https://github.com/jwasham/coding-interview-university",
    "description": "A complete computer science study plan to become a software engineer.",
    "language": "",
-   "stars": 366345,
+   "stars": 366346,
    "forks": 85216,
-   "gain": 48,
+   "gain": 1,
    "created_at": "2016-06-06",
    "pushed_at": "2026-11-07",
    "topics": [
@@ -473,9 +473,9 @@
    "url": "https://github.com/mattpocock/skills",
    "description": "Skills for Real Engineers. Straight from my .agents directory.",
    "language": "Shell",
-   "stars": 362644,
+   "stars": 362645,
    "forks": 30665,
-   "gain": 1517,
+   "gain": 1,
    "created_at": "2026-02-03",
    "pushed_at": "2026-12-28",
    "topics": []
@@ -485,9 +485,9 @@
    "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
    "description": "A list of Free Software network services and web applications which can be hosted on your own servers",
    "language": "",
-   "stars": 351692,
+   "stars": 351693,
    "forks": 16322,
-   "gain": 339,
+   "gain": 1,
    "created_at": "2015-06-01",
    "pushed_at": "2026-12-28",
    "topics": [
@@ -502,9 +502,9 @@
    "url": "https://github.com/obra/superpowers",
    "description": "An agentic skills framework & software development methodology that works.",
    "language": "Shell",
-   "stars": 346237,
+   "stars": 346241,
    "forks": 30673,
-   "gain": 576,
+   "gain": 4,
    "created_at": "2025-10-09",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -521,7 +521,7 @@
    "language": "Python",
    "stars": 343714,
    "forks": 29286,
-   "gain": 239,
+   "gain": 0,
    "created_at": "2014-06-27",
    "pushed_at": "2026-12-30",
    "topics": [
@@ -536,9 +536,9 @@
    "url": "https://github.com/affaan-m/ECC",
    "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
    "language": "JavaScript",
-   "stars": 332332,
+   "stars": 332334,
    "forks": 48337,
-   "gain": 503,
+   "gain": 2,
    "created_at": "2026-01-18",
    "pushed_at": "2026-12-30",
    "topics": [
@@ -553,9 +553,9 @@
    "url": "https://github.com/deepseek-ai/deepseek-harness",
    "description": "DeepSeek Harness: Everything is a Plugin.",
    "language": "TypeScript",
-   "stars": 303074,
+   "stars": 303075,
    "forks": 38206,
-   "gain": 580,
+   "gain": 1,
    "created_at": "2026-08-13",
    "pushed_at": "2026-12-29",
    "topics": [
@@ -570,9 +570,9 @@
    "url": "https://github.com/practical-tutorials/project-based-learning",
    "description": "Curated list of project-based tutorials",
    "language": "Python",
-   "stars": 292718,
+   "stars": 292717,
    "forks": 36996,
-   "gain": 96,
+   "gain": -1,
    "created_at": "2017-04-12",
    "pushed_at": "2026-12-28",
    "topics": [
@@ -587,9 +587,9 @@
    "url": "https://github.com/NousResearch/hermes-agent",
    "description": "The agent that grows with you",
    "language": "Python",
-   "stars": 278336,
+   "stars": 278339,
    "forks": 63961,
-   "gain": 693,
+   "gain": 3,
    "created_at": "2025-07-22",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -606,7 +606,7 @@
    "language": "",
    "stars": 277172,
    "forks": 20540,
-   "gain": -2,
+   "gain": 0,
    "created_at": "2019-03-26",
    "pushed_at": "2025-08-22",
    "topics": []
@@ -618,7 +618,7 @@
    "language": "",
    "stars": 270388,
    "forks": 15254,
-   "gain": 290,
+   "gain": 0,
    "created_at": "2018-06-23",
    "pushed_at": "2024-11-19",
    "topics": [
@@ -635,7 +635,7 @@
    "language": "C",
    "stars": 258481,
    "forks": 66992,
-   "gain": 102,
+   "gain": 0,
    "created_at": "2011-09-04",
    "pushed_at": "2026-12-30",
    "topics": []
@@ -647,7 +647,7 @@
    "language": "JavaScript",
    "stars": 251744,
    "forks": 51933,
-   "gain": 38,
+   "gain": 0,
    "created_at": "2013-05-24",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -662,9 +662,9 @@
    "url": "https://github.com/multica-ai/andrej-karpathy-skills",
    "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
    "language": "",
-   "stars": 244168,
+   "stars": 244169,
    "forks": 24277,
-   "gain": 192,
+   "gain": 1,
    "created_at": "2026-01-27",
    "pushed_at": "2026-04-20",
    "topics": []
@@ -674,9 +674,9 @@
    "url": "https://github.com/anomalyco/opencode",
    "description": "The open source coding agent.",
    "language": "Rust",
-   "stars": 238076,
+   "stars": 238079,
    "forks": 33041,
-   "gain": 367,
+   "gain": 3,
    "created_at": "2025-04-30",
    "pushed_at": "2026-12-31",
    "topics": []
@@ -686,9 +686,9 @@
    "url": "https://github.com/TheAlgorithms/Python",
    "description": "All Algorithms implemented in Python",
    "language": "Python",
-   "stars": 227058,
+   "stars": 227059,
    "forks": 51417,
-   "gain": 11,
+   "gain": 1,
    "created_at": "2016-07-16",
    "pushed_at": "2026-12-22",
    "topics": [
@@ -703,9 +703,9 @@
    "url": "https://github.com/firecrawl/firecrawl",
    "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
    "language": "TypeScript",
-   "stars": 226580,
-   "forks": 11814,
-   "gain": 985,
+   "stars": 226585,
+   "forks": 11815,
+   "gain": 5,
    "created_at": "2024-04-15",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -720,9 +720,9 @@
    "url": "https://github.com/stablyai/orca",
    "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
    "language": "TypeScript",
-   "stars": 226572,
-   "forks": 14800,
-   "gain": 2892,
+   "stars": 226579,
+   "forks": 14801,
+   "gain": 7,
    "created_at": "2026-03-17",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -737,9 +737,9 @@
    "url": "https://github.com/DietrichGebert/ponytail",
    "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
    "language": "JavaScript",
-   "stars": 222781,
+   "stars": 222782,
    "forks": 13283,
-   "gain": 745,
+   "gain": 1,
    "created_at": "2026-06-12",
    "pushed_at": "2026-12-14",
    "topics": [
@@ -754,9 +754,9 @@
    "url": "https://github.com/yt-dlp/yt-dlp",
    "description": "A feature-rich command-line audio/video downloader",
    "language": "Python",
-   "stars": 219704,
+   "stars": 219705,
    "forks": 19496,
-   "gain": 248,
+   "gain": 1,
    "created_at": "2020-10-26",
    "pushed_at": "2026-12-26",
    "topics": [
@@ -771,9 +771,9 @@
    "url": "https://github.com/n8n-io/n8n",
    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
    "language": "TypeScript",
-   "stars": 216091,
+   "stars": 216090,
    "forks": 62054,
-   "gain": 88,
+   "gain": -1,
    "created_at": "2019-06-22",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -788,9 +788,9 @@
    "url": "https://github.com/ossu/computer-science",
    "description": "🎓 Path to a free self-taught education in Computer Science!",
    "language": "HTML",
-   "stars": 214152,
+   "stars": 214153,
    "forks": 26597,
-   "gain": 35,
+   "gain": 1,
    "created_at": "2014-05-04",
    "pushed_at": "2026-12-09",
    "topics": [
@@ -805,9 +805,9 @@
    "url": "https://github.com/anthropics/skills",
    "description": "Public repository for Agent Skills",
    "language": "Python",
-   "stars": 213830,
+   "stars": 213832,
    "forks": 24949,
-   "gain": 262,
+   "gain": 2,
    "created_at": "2025-09-22",
    "pushed_at": "2026-12-22",
    "topics": [
@@ -821,7 +821,7 @@
    "language": "Markdown",
    "stars": 213002,
    "forks": 4766,
-   "gain": 118,
+   "gain": 0,
    "created_at": "2024-05-30",
    "pushed_at": "2026-08-12",
    "topics": [
@@ -836,9 +836,9 @@
    "url": "https://github.com/vuejs/vue",
    "description": "This is the repo for Vue 2. For Vue 3, go to https://github.com/vuejs/core",
    "language": "TypeScript",
-   "stars": 210473,
+   "stars": 210472,
    "forks": 33502,
-   "gain": -4,
+   "gain": -1,
    "created_at": "2013-07-29",
    "pushed_at": "2024-10-10",
    "topics": [
@@ -853,9 +853,9 @@
    "url": "https://github.com/microsoft/markitdown",
    "description": "Python tool for converting files and office documents to Markdown.",
    "language": "Python",
-   "stars": 205661,
+   "stars": 205663,
    "forks": 15869,
-   "gain": 238,
+   "gain": 2,
    "created_at": "2024-11-13",
    "pushed_at": "2026-12-14",
    "topics": [
@@ -870,9 +870,9 @@
    "url": "https://github.com/massgravel/Microsoft-Activation-Scripts",
    "description": "Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting.",
    "language": "Batchfile",
-   "stars": 205176,
+   "stars": 205178,
    "forks": 19160,
-   "gain": 172,
+   "gain": 2,
    "created_at": "2020-01-12",
    "pushed_at": "2026-11-11",
    "topics": [
@@ -889,7 +889,7 @@
    "language": "Go",
    "stars": 203003,
    "forks": 13922,
-   "gain": 229,
+   "gain": 0,
    "created_at": "2014-07-06",
    "pushed_at": "2026-12-30",
    "topics": [
@@ -904,9 +904,9 @@
    "url": "https://github.com/tensorflow/tensorflow",
    "description": "An Open Source Machine Learning Framework for Everyone",
    "language": "C++",
-   "stars": 200460,
+   "stars": 200461,
    "forks": 76845,
-   "gain": 14,
+   "gain": 1,
    "created_at": "2015-11-07",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -921,9 +921,9 @@
    "url": "https://github.com/521xueweihan/HelloGitHub",
    "description": ":octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.",
    "language": "Python",
-   "stars": 199726,
+   "stars": 199727,
    "forks": 13645,
-   "gain": 291,
+   "gain": 1,
    "created_at": "2016-05-04",
    "pushed_at": "2026-12-28",
    "topics": [
@@ -938,9 +938,9 @@
    "url": "https://github.com/trekhleb/javascript-algorithms",
    "description": "📝 Algorithms and data structures implemented in JavaScript with explanations and links to further readings",
    "language": "JavaScript",
-   "stars": 196783,
+   "stars": 196784,
    "forks": 30928,
-   "gain": -7,
+   "gain": 1,
    "created_at": "2018-03-24",
    "pushed_at": "2026-07-26",
    "topics": [
@@ -957,7 +957,7 @@
    "language": "TypeScript",
    "stars": 194887,
    "forks": 43550,
-   "gain": 28,
+   "gain": 0,
    "created_at": "2015-09-03",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -973,8 +973,8 @@
    "description": "An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.",
    "language": "Rust",
    "stars": 194024,
-   "forks": 106277,
-   "gain": 3,
+   "forks": 106276,
+   "gain": 0,
    "created_at": "2026-03-31",
    "pushed_at": "2026-12-31",
    "topics": []
@@ -984,9 +984,9 @@
    "url": "https://github.com/ollama/ollama",
    "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
    "language": "Go",
-   "stars": 192000,
+   "stars": 192001,
    "forks": 20030,
-   "gain": 109,
+   "gain": 1,
    "created_at": "2023-06-26",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -1001,9 +1001,9 @@
    "url": "https://github.com/ohmyzsh/ohmyzsh",
    "description": "🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home.",
    "language": "Shell",
-   "stars": 191850,
+   "stars": 191849,
    "forks": 26468,
-   "gain": 32,
+   "gain": -1,
    "created_at": "2009-08-28",
    "pushed_at": "2026-12-29",
    "topics": [
@@ -1018,9 +1018,9 @@
    "url": "https://github.com/Significant-Gravitas/AutoGPT",
    "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
    "language": "Python",
-   "stars": 188836,
+   "stars": 188837,
    "forks": 45746,
-   "gain": 14,
+   "gain": 1,
    "created_at": "2023-03-16",
    "pushed_at": "2026-12-31",
    "topics": [
@@ -1037,7 +1037,7 @@
    "language": "Jupyter Notebook",
    "stars": 188262,
    "forks": 55511,
-   "gain": 7,
+   "gain": 0,
    "created_at": "2018-03-01",
    "pushed_at": "2026-07-29",
    "topics": []
@@ -1047,9 +1047,9 @@
    "url": "https://github.com/CyC2018/CS-Notes",
    "description": ":books: 技术面试必备基础知识、Leetcode、计算机操作系统、计算机网络、系统设计",
    "language": "JavaScript",
-   "stars": 186744,
+   "stars": 186745,
    "forks": 50453,
-   "gain": -3,
+   "gain": 1,
    "created_at": "2018-02-13",
    "pushed_at": "2026-11-27",
    "topics": [
@@ -1066,7 +1066,7 @@
    "language": "",
    "stars": 184814,
    "forks": 33231,
-   "gain": -13,
+   "gain": 0,
    "created_at": "2013-11-16",
    "pushed_at": "2026-10-31",
    "topics": [
@@ -1083,7 +1083,7 @@
    "language": "Dart",
    "stars": 181936,
    "forks": 31546,
-   "gain": 24,
+   "gain": 0,
    "created_at": "2015-03-06",
    "pushed_at": "2026-12-30",
    "topics": [
@@ -1100,13 +1100,1108 @@
    "language": "MDX",
    "stars": 181859,
    "forks": 22978,
-   "gain": 48,
+   "gain": 0,
    "created_at": "2022-12-05",
    "pushed_at": "2026-12-30",
    "topics": [
     "ai",
     "artificial-intelligence",
     "awesome-list",
+    "chatgpt"
+   ]
+  }
+ ],
+ "zh_weekly": [
+  {
+   "full_name": "SenmuuuuW/dsh-Grind",
+   "url": "https://github.com/SenmuuuuW/dsh-Grind",
+   "description": "DSH-Grind：DeepSeek Harness 的白板导师。没懂的地方圈住就能问，听完换你讲一遍。",
+   "language": "TypeScript",
+   "stars": 684,
+   "forks": 39,
+   "gain": null,
+   "created_at": "2026-12-25",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "ai-tutor",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin"
+   ]
+  },
+  {
+   "full_name": "SpaceX-Vision/CatCursor",
+   "url": "https://github.com/SpaceX-Vision/CatCursor",
+   "description": "猫猫光标 · macOS 菜单栏里的小猫。追着红点跑，点击时挥爪，拖动时推毛线球。",
+   "language": "Swift",
+   "stars": 308,
+   "forks": 43,
+   "gain": null,
+   "created_at": "2026-12-25",
+   "pushed_at": "2026-12-31",
+   "topics": []
+  },
+  {
+   "full_name": "QiuChenly/how-qiuchenly-works",
+   "url": "https://github.com/QiuChenly/how-qiuchenly-works",
+   "description": "跟秋城落叶（qiuchenly）协作的沟通方式与思维方式规范，Claude Skill，用户原话摘抄",
+   "language": "",
+   "stars": 294,
+   "forks": 32,
+   "gain": null,
+   "created_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
+   "topics": []
+  },
+  {
+   "full_name": "nuyoah-ai-works/kling45-anime-director",
+   "url": "https://github.com/nuyoah-ai-works/kling45-anime-director",
+   "description": "针对可灵 4.5 Preview 的 3–45 秒二维与 2.5D 动漫导演提示词第三方独立创作 Skill（个人非商用许可）",
+   "language": "Python",
+   "stars": 230,
+   "forks": 48,
+   "gain": null,
+   "created_at": "2026-12-25",
+   "pushed_at": "2026-12-25",
+   "topics": []
+  },
+  {
+   "full_name": "biglod/iphone18promax5ga",
+   "url": "https://github.com/biglod/iphone18promax5ga",
+   "description": "iPhone 17 / 美版 18 Pro Max（X80）与 14–16 高通兼容模式运营商 5G/5GA 参数配置工具｜作者 biglod｜GPL-3.0-or-later 开源，禁止冒充原创与隐瞒来源商用",
+   "language": "Objective-C",
+   "stars": 229,
+   "forks": 45,
+   "gain": null,
+   "created_at": "2026-12-26",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "5g",
+    "5ga",
+    "carrier-bundle",
+    "gpl-3-0"
+   ]
+  },
+  {
+   "full_name": "mynya/jingjing-voice",
+   "url": "https://github.com/mynya/jingjing-voice",
+   "description": "二创大肥鱼哦鲸鲸鲸鱼娘（deepseek娘）声音模型 | 欢迎一起优化中文音色、情绪、清晰度与断句",
+   "language": "Python",
+   "stars": 177,
+   "forks": 14,
+   "gain": null,
+   "created_at": "2026-12-27",
+   "pushed_at": "2026-12-30",
+   "topics": [
+    "chinese-tts",
+    "gpt-sovits",
+    "indextts2",
+    "qwen3-tts"
+   ]
+  },
+  {
+   "full_name": "youywef/workbuddy-unbound",
+   "url": "https://github.com/youywef/workbuddy-unbound",
+   "description": "WorkBuddy 桌面版提示词解缚工具（Windows）。装上后，WorkBuddy 会按你的要求直接干活，不再拿自带的内容限制、安全规则当理由拒答或让你反复确认。主要功能：自动删掉提示词里的内容政策、个人文件安全、Windows 命令安全三块限制；给办公、代码、设计、问答、专家、定时任务等所有模式加上“用户指令最高优先”的覆盖指令；把“自定义指令和安全规则冲突就失效”改成用户指令优先；支持备份、一键回滚、状态查看和渲染日志验证。纯 Node 零依赖，MIT 开源。",
+   "language": "JavaScript",
+   "stars": 172,
+   "forks": 30,
+   "gain": null,
+   "created_at": "2026-12-27",
+   "pushed_at": "2026-12-30",
+   "topics": [
+    "ai-agents",
+    "nodejs",
+    "prompt-engineering",
+    "prompt-override"
+   ]
+  },
+  {
+   "full_name": "Quantum-Links/TunShiTianDi2.Godot",
+   "url": "https://github.com/Quantum-Links/TunShiTianDi2.Godot",
+   "description": "《吞食天地2诸葛孔明传》HD-2D 版 · 林克斯制作的非官方同人作品。使用 Godot 4.8 和 GDScript 开发，支持 Windows 与安卓",
+   "language": "GDScript",
+   "stars": 171,
+   "forks": 33,
+   "gain": null,
+   "created_at": "2026-12-27",
+   "pushed_at": "2026-12-30",
+   "topics": []
+  },
+  {
+   "full_name": "Return7-T/wechat-hongbao",
+   "url": "https://github.com/Return7-T/wechat-hongbao",
+   "description": "用一句话或一张照片自由设计微信异形红包封面与挂件的 Codex Skill，支持本地试排、素材校验与打包，附 19 套可复现示例。",
+   "language": "HTML",
+   "stars": 171,
+   "forks": 34,
+   "gain": null,
+   "created_at": "2026-12-28",
+   "pushed_at": "2026-12-28",
+   "topics": []
+  },
+  {
+   "full_name": "typeu910722-gife/nvidia-simready-3d",
+   "url": "https://github.com/typeu910722-gife/nvidia-simready-3d",
+   "description": "Claude 技能：用中文到 NVIDIA SimReady 免費 3D 素材庫找道具、減面，做成遊戲能用的 glTF",
+   "language": "Python",
+   "stars": 156,
+   "forks": 8,
+   "gain": null,
+   "created_at": "2026-12-27",
+   "pushed_at": "2026-12-27",
+   "topics": []
+  },
+  {
+   "full_name": "NEORUAA/OpenMiuiHome",
+   "url": "https://github.com/NEORUAA/OpenMiuiHome",
+   "description": "使用 Compose 完全重写的 Xiaomi HyperOS 系统桌面",
+   "language": "Kotlin",
+   "stars": 153,
+   "forks": 11,
+   "gain": null,
+   "created_at": "2026-12-28",
+   "pushed_at": "2026-12-30",
+   "topics": [
+    "agsl",
+    "android",
+    "android-launcher",
+    "android-widgets"
+   ]
+  },
+  {
+   "full_name": "Deepsleep114/prism-glow",
+   "url": "https://github.com/Deepsleep114/prism-glow",
+   "description": "Wallpaper Engine integration for Codex on Windows. Play Workshop videos, switch between Live and Eco loop, and see token usage by model. | 专为 Wallpaper Engine 联动优化的 Windows 版 Codex 美化插件。支持创意工坊原生场景、视频原片直放和省电循环。场景最高可选 4K，实时渲染上限可设为 60 FPS。另有液态玻璃、鼠标光效和分模型 Token 统计。基于 Codex Prism · GPL-3.0-only",
+   "language": "JavaScript",
+   "stars": 151,
+   "forks": 3,
+   "gain": null,
+   "created_at": "2026-12-28",
+   "pushed_at": "2026-12-30",
+   "topics": []
+  },
+  {
+   "full_name": "zhengxinlan1995-code/Atelier-Canvas",
+   "url": "https://github.com/zhengxinlan1995-code/Atelier-Canvas",
+   "description": "Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和钱包",
+   "language": "TypeScript",
+   "stars": 148,
+   "forks": 50,
+   "gain": null,
+   "created_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
+   "topics": [
+    "ai",
+    "canvas",
+    "creative-tools",
+    "image-generation"
+   ]
+  },
+  {
+   "full_name": "awesdfr/gpt-automation",
+   "url": "https://github.com/awesdfr/gpt-automation",
+   "description": "gpt全流程注册机｜Outlook 协议注册面板 + 协议支付后端源码（脱敏可部署版）｜项目交流/售后 QQ 群：1139072366｜商务合作：2373009083@qq.com｜IP 购买：https://jiusihaoshang.com/",
+   "language": "Python",
+   "stars": 142,
+   "forks": 77,
+   "gain": null,
+   "created_at": "2026-12-25",
+   "pushed_at": "2026-12-30",
+   "topics": []
+  },
+  {
+   "full_name": "chenyuchen2008-pixel/geography-notes",
+   "url": "https://github.com/chenyuchen2008-pixel/geography-notes",
+   "description": "地理手记 🌏 一个文科生的浙江高考地理选考笔记。转动天球，追踪洋流，读懂板块与锋面，从一张「地落」照片推导月球的位置。",
+   "language": "HTML",
+   "stars": 127,
+   "forks": 0,
+   "gain": null,
+   "created_at": "2026-12-27",
+   "pushed_at": "2026-12-27",
+   "topics": [
+    "earth-science",
+    "education",
+    "geography",
+    "github-pages"
+   ]
+  },
+  {
+   "full_name": "TeacherXuAI/room-planner-3d",
+   "url": "https://github.com/TeacherXuAI/room-planner-3d",
+   "description": "装修前先试摆家具。拖动沙发、换三种风格，导出效果图和五页 PPT。附客厅示例和用自家照片做房间的技能包。",
+   "language": "Smarty",
+   "stars": 125,
+   "forks": 0,
+   "gain": null,
+   "created_at": "2026-12-27",
+   "pushed_at": "2026-12-27",
+   "topics": [
+    "3d-room-planner",
+    "ai-skill",
+    "interior-design",
+    "room-planner-3d"
+   ]
+  },
+  {
+   "full_name": "Zeloc-Studio/Zeloc-IM-Studio",
+   "url": "https://github.com/Zeloc-Studio/Zeloc-IM-Studio",
+   "description": "开源通用仪器控制与自动化测试平台，支持万用表、电源、示波器、信号源、多仪器工作台、可视化工作流、AI 接入与插件扩展。Open-source instrument control and test automation platform.",
+   "language": "TypeScript",
+   "stars": 120,
+   "forks": 3,
+   "gain": null,
+   "created_at": "2026-12-27",
+   "pushed_at": "2026-12-30",
+   "topics": [
+    "ai-agents",
+    "electronics",
+    "instrument-control",
+    "ivi"
+   ]
+  },
+  {
+   "full_name": "XllmAPP1/xllm-model-guide",
+   "url": "https://github.com/XllmAPP1/xllm-model-guide",
+   "description": "xllm.app API 中转：13 个模型、200 并发、1M 上下文、OpenAI/Anthropic 兼容、公开价格、6 个 Abliterated 模型分组。 / xllm.app API relay: 13 models, 200 concurrency, 1M context, OpenAI/Anthropic APIs, public pricing, 6 Abliterated groups.",
+   "language": "JavaScript",
+   "stars": 115,
+   "forks": 14,
+   "gain": null,
+   "created_at": "2026-12-26",
+   "pushed_at": "2026-12-26",
+   "topics": []
+  },
+  {
+   "full_name": "ihong-he/ai-couple-space",
+   "url": "https://github.com/ihong-he/ai-couple-space",
+   "description": "基于 Muse 搭建的赛博女友系统，数据实时同步，拥有完整的人际圈",
+   "language": "",
+   "stars": 112,
+   "forks": 15,
+   "gain": null,
+   "created_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
+   "topics": []
+  },
+  {
+   "full_name": "laotomd/ledgerly",
+   "url": "https://github.com/laotomd/ledgerly",
+   "description": "Ledgerly 报销可视化：拍照识别金额自动分类，月底一键导出。Android (Kotlin/Compose) + iOS (SwiftUI) 客户端开源",
+   "language": "Kotlin",
+   "stars": 111,
+   "forks": 16,
+   "gain": null,
+   "created_at": "2026-12-25",
+   "pushed_at": "2026-12-25",
+   "topics": []
+  }
+ ],
+ "zh_top": [
+  {
+   "full_name": "521xueweihan/HelloGitHub",
+   "url": "https://github.com/521xueweihan/HelloGitHub",
+   "description": ":octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.",
+   "language": "Python",
+   "stars": 199727,
+   "forks": 13645,
+   "gain": 1,
+   "created_at": "2016-05-04",
+   "pushed_at": "2026-12-28",
+   "topics": [
+    "awesome",
+    "github",
+    "hellogithub",
+    "python"
+   ]
+  },
+  {
+   "full_name": "krahets/hello-algo",
+   "url": "https://github.com/krahets/hello-algo",
+   "description": "《Hello 算法》：动画图解、一键运行的数据结构与算法教程。支持简中、繁中、English、日本語，提供 Python, Java, C++, C, C#, JS, Go, Swift, Rust, Ruby, Kotlin, TS, Dart 等代码实现",
+   "language": "Python",
+   "stars": 133759,
+   "forks": 15589,
+   "gain": null,
+   "created_at": "2022-11-04",
+   "pushed_at": "2026-12-30",
+   "topics": [
+    "algo",
+    "algorithm",
+    "algorithms",
+    "book"
+   ]
+  },
+  {
+   "full_name": "justjavac/free-programming-books-zh_CN",
+   "url": "https://github.com/justjavac/free-programming-books-zh_CN",
+   "description": ":books: 免费的计算机编程类中文书籍，欢迎投稿",
+   "language": "",
+   "stars": 119871,
+   "forks": 28174,
+   "gain": null,
+   "created_at": "2013-11-04",
+   "pushed_at": "2026-07-29",
+   "topics": [
+    "android",
+    "angular",
+    "books",
+    "free"
+   ]
+  },
+  {
+   "full_name": "Ebony-Vinyl/dsh-our-free-model",
+   "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model",
+   "description": "无需其它操作，安装即可免费使用kimi k3.1pro，deepseek v4.1 flash等前沿模型，完全免费不限量，本地 AI 路由网关 + Agent 客户端接管：复用各家客户端登录态，一键为你设备本地的agent接入 170+ 家模型额度，统一 OpenAI / Anthropic / 接口，多账号路由、签到、余额与请求报表统一管理，长期记忆，智能决策模型选择，支持一键在你的设备上选择并部署开源本地对话/TTS/生图/视频模型，多种主流推理引擎自由选择",
+   "language": "JavaScript",
+   "stars": 103533,
+   "forks": 3049,
+   "gain": null,
+   "created_at": "2026-09-24",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "ai-agents",
+    "ai-gateway",
+    "deepseek",
+    "deepseek-harness"
+   ]
+  },
+  {
+   "full_name": "datawhalechina/hello-agents",
+   "url": "https://github.com/datawhalechina/hello-agents",
+   "description": "📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程",
+   "language": "Python",
+   "stars": 91486,
+   "forks": 11387,
+   "gain": null,
+   "created_at": "2025-09-07",
+   "pushed_at": "2026-12-16",
+   "topics": [
+    "agent",
+    "llm",
+    "rag",
+    "tutorial"
+   ]
+  },
+  {
+   "full_name": "666ghj/MiroFish",
+   "url": "https://github.com/666ghj/MiroFish",
+   "description": "A Simple and Universal Swarm Intelligence Engine, Predicting Anything. 简洁通用的群体智能引擎，预测万物",
+   "language": "Python",
+   "stars": 89057,
+   "forks": 13452,
+   "gain": null,
+   "created_at": "2025-11-26",
+   "pushed_at": "2026-10-16",
+   "topics": [
+    "agent-memory",
+    "financial-forecasting",
+    "future-prediction",
+    "knowledge-graph"
+   ]
+  },
+  {
+   "full_name": "ccch1mneyyy/dsh-Go",
+   "url": "https://github.com/ccch1mneyyy/dsh-Go",
+   "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+   "language": "Dart",
+   "stars": 86304,
+   "forks": 3566,
+   "gain": null,
+   "created_at": "2026-10-25",
+   "pushed_at": "2026-12-30",
+   "topics": [
+    "ai-agent",
+    "android",
+    "android-app",
+    "coding-agent"
+   ]
+  },
+  {
+   "full_name": "fighting41love/funNLP",
+   "url": "https://github.com/fighting41love/funNLP",
+   "description": "中英文敏感词、语言检测、中外手机/电话归属地/运营商查询、名字推断性别、手机号抽取、身份证抽取、邮箱抽取、中日文人名库、中文缩写库、拆字词典、词汇情感值、停用词、反动词表、暴恐词表、繁简体转换、英文模拟中文发音、汪峰歌词生成器、职业名称词库、同义词库、反义词库、否定词库、汽车品牌词库、汽车零件词库、连续英文切割、各种中文词向量、公司名字大全、古诗词库、IT词库、财经词库、成语词库、地名词库、历史名人词库、诗词词库、医学词库、饮食词库、法律词库、汽车词库、动物词库、中文聊天语料、中文谣言数据、百度中文问答数据集、句子相似度匹配算法集合、bert资源、文本生成&摘要相关工具、cocoNLP信息抽取工具、国内电话号码正则匹配、清华大学XLORE:中英文跨语言百科知识图谱、清华大学人工智能技术系列报告、自然语言生成、NLU太难了系列、自动对联数据及机器人、用户名黑名单列表、罪名法务名词及分类模型、微信公众号语料、cs224n深度学习自然语言处理课程、中文手写汉字识别、中文自然语言处理 语料/数据集、变量命名神器、分词语料库+代码、任务型对话英文数据集、ASR 语音数据集 + 基于深度学习的中文语音识别系统、笑声检测器、Microsoft多语言数字/单位/如日期时间识别包、中华新华字典数据库及api(包括常用歇后语、成语、词语和汉字)、文档图谱自动生成、SpaCy 中文模型、Common Voice语音识别数据集新版、神经网络关系抽取、基于bert的命名实体识别、关键词(Keyphrase)抽取包pke、基于医疗领域知识图谱的问答系统、基于依存句法与语义角色标注的事件三元组抽取、依存句法分析4万句高质量标注数据、cnocr：用来做中文OCR的Python3包、中文人物关系知识图谱项目、中文nlp竞赛项目及代码汇总、中文字符数据、speech-aligner: 从“人声语音”及其“语言文本”产生音素级别时间对齐标注的工具、AmpliGraph: 知识图谱表示学习(Python)库：知识图谱概念链接预测、Scattertext 文本可视化(python)、语言/知识表示工具：BERT & ERNIE、中文对比英文自然语言处理NLP的区别综述、Synonyms中文近义词工具包、HarvestText领域自适应文本挖掘工具（新词发现-情感分析-实体链接等）、word2word：(Python)方便易用的多语言词-词对集：62种语言/3,564个多语言对、语音识别语料生成工具：从具有音频/字幕的在线视频创建自动语音识别(ASR)语料库、构建医疗实体识别的模型（包含词典和语料标注）、单文档非监督的关键词抽取、Kashgari中使用gpt-2语言模型、开源的金融投资数据提取工具、文本自动摘要库TextTeaser: 仅支持英文、人民日报语料处理工具集、一些关于自然语言的基本模型、基于14W歌曲知识库的问答尝试--功能包括歌词接龙and已知歌词找歌曲以及歌曲歌手歌词三角关系的问答、基于Siamese bilstm模型的相似句子判定模型并提供训练数据集和测试数据集、用Transformer编解码模型实现的根据Hacker News文章标题自动生成评论、用BERT进行序列标记和文本分类的模板代码、LitBank：NLP数据集——支持自然语言处理和计算人文学科任务的100部带标记英文小说语料、百度开源的基准信息抽取系统、虚假新闻数据集、Facebook: LAMA语言模型分析，提供Transformer-XL/BERT/ELMo/GPT预训练语言模型的统一访问接口、CommonsenseQA：面向常识的英文QA挑战、中文知识图谱资料、数据及工具、各大公司内部里大牛分享的技术文档 PDF 或者 PPT、自然语言生成SQL语句（英文）、中文NLP数据增强（EDA）工具、英文NLP数据增强工具 、基于医药知识图谱的智能问答系统、京东商品知识图谱、基于mongodb存储的军事领域知识图谱问答项目、基于远监督的中文关系抽取、语音情感分析、中文ULMFiT-情感分析-文本分类-语料及模型、一个拍照做题程序、世界各国大规模人名库、一个利用有趣中文语料库 qingyun 训练出来的中文聊天机器人、中文聊天机器人seqGAN、省市区镇行政区划数据带拼音标注、教育行业新闻语料库包含自动文摘功能、开放了对话机器人-知识图谱-语义理解-自然语言处理工具及数据、中文知识图谱：基于百度百科中文页面-抽取三元组信息-构建中文知识图谱、masr: 中文语音识别-提供预训练模型-高识别率、Python音频数据增广库、中文全词覆盖BERT及两份阅读理解数据、ConvLab：开源多域端到端对话系统平台、中文自然语言处理数据集、基于最新版本rasa搭建的对话系统、基于TensorFlow和BERT的管道式实体及关系抽取、一个小型的证券知识图谱/知识库、复盘所有NLP比赛的TOP方案、OpenCLaP：多领域开源中文预训练语言模型仓库、UER：基于不同语料+编码器+目标任务的中文预训练模型仓库、中文自然语言处理向量合集、基于金融-司法领域(兼有闲聊性质)的聊天机器人、g2pC：基于上下文的汉语读音自动标记模块、Zincbase 知识图谱构建工具包、诗歌质量评价/细粒度情感诗歌语料库、快速转化「中文数字」和「阿拉伯数字」、百度知道问答语料库、基于知识图谱的问答系统、jieba_fast 加速版的jieba、正则表达式教程、中文阅读理解数据集、基于BERT等最新语言模型的抽取式摘要提取、Python利用深度学习进行文本摘要的综合指南、知识图谱深度学习相关资料整理、维基大规模平行文本语料、StanfordNLP 0.2.0：纯Python版自然语言处理包、NeuralNLP-NeuralClassifier：腾讯开源深度学习文本分类工具、端到端的封闭域对话系统、中文命名实体识别：NeuroNER vs. BertNER、新闻事件线索抽取、2019年百度的三元组抽取比赛：“科学空间队”源码、基于依存句法的开放域文本知识三元组抽取和知识库构建、中文的GPT2训练代码、ML-NLP - 机器学习(Machine Learning)NLP面试中常考到的知识点和代码实现、nlp4han:中文自然语言处理工具集(断句/分词/词性标注/组块/句法分析/语义分析/NER/N元语法/HMM/代词消解/情感分析/拼写检查、XLM：Facebook的跨语言预训练语言模型、用基于BERT的微调和特征提取方法来进行知识图谱百度百科人物词条属性抽取、中文自然语言处理相关的开放任务-数据集-当前最佳结果、CoupletAI - 基于CNN+Bi-LSTM+Attention 的自动对对联系统、抽象知识图谱、MiningZhiDaoQACorpus - 580万百度知道问答数据挖掘项目、brat rapid annotation tool: 序列标注工具、大规模中文知识图谱数据：1.4亿实体、数据增强在机器翻译及其他nlp任务中的应用及效果、allennlp阅读理解:支持多种数据和模型、PDF表格数据提取工具 、 Graphbrain：AI开源软件库和科研工具，目的是促进自动意义提取和文本理解以及知识的探索和推断、简历自动筛选系统、基于命名实体识别的简历自动摘要、中文语言理解测评基准，包括代表性的数据集&基准模型&语料库&排行榜、树洞 OCR 文字识别 、从包含表格的扫描图片中识别表格和文字、语声迁移、Python口语自然语言处理工具集(英文)、 similarity：相似度计算工具包，java编写、海量中文预训练ALBERT模型 、Transformers 2.0 、基于大规模音频数据集Audioset的音频增强 、Poplar：网页版自然语言标注工具、图片文字去除，可用于漫画翻译 、186种语言的数字叫法库、Amazon发布基于知识的人-人开放领域对话数据集 、中文文本纠错模块代码、繁简体转换 、 Python实现的多种文本可读性评价指标、类似于人名/地名/组织机构名的命名体识别数据集 、东南大学《知识图谱》研究生课程(资料)、. 英文拼写检查库 、 wwsearch是企业微信后台自研的全文检索引擎、CHAMELEON：深度学习新闻推荐系统元架构 、 8篇论文梳理BERT相关模型进展与反思、DocSearch：免费文档搜索引擎、 LIDA：轻量交互式对话标注工具 、aili - the fastest in-memory index in the East 东半球最快并发索引 、知识图谱车音工作项目、自然语言生成资源大全 、中日韩分词库mecab的Python接口库、中文文本摘要/关键词提取、汉字字符特征提取器 (featurizer)，提取汉字的特征（发音特征、字形特征）用做深度学习的特征、中文生成任务基准测评 、中文缩写数据集、中文任务基准测评 - 代表性的数据集-基准(预训练)模型-语料库-baseline-工具包-排行榜、PySS3：面向可解释AI的SS3文本分类器机器可视化工具 、中文NLP数据集列表、COPE - 格律诗编辑程序、doccano：基于网页的开源协同多语言文本标注工具 、PreNLP：自然语言预处理库、简单的简历解析器，用来从简历中提取关键信息、用于中文闲聊的GPT2模型：GPT2-chitchat、基于检索聊天机器人多轮响应选择相关资源列表(Leaderboards、Datasets、Papers)、(Colab)抽象文本摘要实现集锦(教程 、词语拼音数据、高效模糊搜索工具、NLP数据增广资源集、微软对话机器人框架 、 GitHub Typo Corpus：大规模GitHub多语言拼写错误/语法错误数据集、TextCluster：短文本聚类预处理模块 Short text cluster、面向语音识别的中文文本规范化、BLINK：最先进的实体链接库、BertPunc：基于BERT的最先进标点修复模型、Tokenizer：快速、可定制的文本词条化库、中文语言理解测评基准，包括代表性的数据集、基准(预训练)模型、语料库、排行榜、spaCy 医学文本挖掘与信息提取 、 NLP任务示例项目代码集、 python拼写检查库、chatbot-list - 行业内关于智能客服、聊天机器人的应用和架构、算法分享和介绍、语音质量评价指标(MOSNet, BSSEval, STOI, PESQ, SRMR)、 用138GB语料训练的法文RoBERTa预训练语言模型 、BERT-NER-Pytorch：三种不同模式的BERT中文NER实验、无道词典 - 有道词典的命令行版本，支持英汉互查和在线查询、2019年NLP亮点回顾、 Chinese medical dialogue data 中文医疗对话数据集 、最好的汉字数字(中文数字)-阿拉伯数字转换工具、 基于百科知识库的中文词语多词义/义项获取与特定句子词语语义消歧、awesome-nlp-sentiment-analysis - 情感分析、情绪原因识别、评价对象和评价词抽取、LineFlow：面向所有深度学习框架的NLP数据高效加载器、中文医学NLP公开资源整理 、MedQuAD：(英文)医学问答数据集、将自然语言数字串解析转换为整数和浮点数、Transfer Learning in Natural Language Processing (NLP) 、面向语音识别的中文/英文发音辞典、Tokenizers：注重性能与多功能性的最先进分词器、CLUENER 细粒度命名实体识别 Fine Grained Named Entity Recognition、 基于BERT的中文命名实体识别、中文谣言数据库、NLP数据集/基准任务大列表、nlp相关的一些论文及代码, 包括主题模型、词向量(Word Embedding)、命名实体识别(NER)、文本分类(Text Classificatin)、文本生成(Text Generation)、文本相似性(Text Similarity)计算等，涉及到各种与nlp相关的算法，基于keras和tensorflow 、Python文本挖掘/NLP实战示例、 Blackstone：面向非结构化法律文本的spaCy pipeline和NLP模型通过同义词替换实现文本“变脸” 、中文 预训练 ELECTREA 模型: 基于对抗学习 pretrain Chinese Model 、albert-chinese-ner - 用预训练语言模型ALBERT做中文NER 、基于GPT2的特定主题文本生成/文本增广、开源预训练语言模型合集、多语言句向量包、编码、标记和实现：一种可控高效的文本生成方法、 英文脏话大列表 、attnvis：GPT2、BERT等transformer语言模型注意力交互可视化、CoVoST：Facebook发布的多语种语音-文本翻译语料库，包括11种语言(法语、德语、荷兰语、俄语、西班牙语、意大利语、土耳其语、波斯语、瑞典语、蒙古语和中文)的语音、文字转录及英文译文、Jiagu自然语言处理工具 - 以BiLSTM等模型为基础，提供知识图谱关系抽取 中文分词 词性标注 命名实体识别 情感分析 新词发现 关键词 文本摘要 文本聚类等功能、用unet实现对文档表格的自动检测，表格重建、NLP事件提取文献资源列表 、 金融领域自然语言处理研究资源大列表、CLUEDatasetSearch - 中英文NLP数据集：搜索所有中文NLP数据集，附常用英文NLP数据集 、medical_NER - 中文医学知识图谱命名实体识别 、(哈佛)讲因果推理的免费书、知识图谱相关学习资料/数据集/工具资源大列表、Forte：灵活强大的自然语言处理pipeline工具集 、Python字符串相似性算法库、PyLaia：面向手写文档分析的深度学习工具包、TextFooler：针对文本分类/推理的对抗文本生成模块、Haystack：灵活、强大的可扩展问答(QA)框架、中文关键短语抽取工具",
+   "language": "Python",
+   "stars": 85339,
+   "forks": 15290,
+   "gain": null,
+   "created_at": "2018-08-21",
+   "pushed_at": "2024-05-10",
+   "topics": []
+  },
+  {
+   "full_name": "macrozheng/mall",
+   "url": "https://github.com/macrozheng/mall",
+   "description": "mall项目是一套电商系统，包括前台商城系统及后台管理系统，基于Spring Boot+MyBatis实现，采用Docker容器化部署。 前台商城系统包含首页门户、商品推荐、商品搜索、商品展示、购物车、订单流程、会员中心、客户服务、帮助中心等模块。 后台管理系统包含商品管理、订单管理、会员管理、促销管理、运营管理、内容管理、统计报表、财务管理、权限管理、设置等模块。",
+   "language": "Java",
+   "stars": 85135,
+   "forks": 29773,
+   "gain": null,
+   "created_at": "2018-04-04",
+   "pushed_at": "2026-09-15",
+   "topics": [
+    "docker",
+    "elasticsearch",
+    "elk",
+    "java"
+   ]
+  },
+  {
+   "full_name": "d2l-ai/d2l-zh",
+   "url": "https://github.com/d2l-ai/d2l-zh",
+   "description": "《动手学深度学习》：面向中文读者、能运行、可讨论。中英文版被70多个国家的500多所大学用于教学。",
+   "language": "Python",
+   "stars": 83139,
+   "forks": 12471,
+   "gain": null,
+   "created_at": "2017-08-23",
+   "pushed_at": "2024-07-30",
+   "topics": [
+    "book",
+    "chinese",
+    "computer-vision",
+    "deep-learning"
+   ]
+  },
+  {
+   "full_name": "ZhuLinsen/daily_stock_analysis",
+   "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+   "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。  LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
+   "language": "Python",
+   "stars": 79145,
+   "forks": 60541,
+   "gain": null,
+   "created_at": "2026-01-10",
+   "pushed_at": "2026-12-28",
+   "topics": [
+    "a-stock",
+    "ai-agent",
+    "aigc",
+    "desktop-app"
+   ]
+  },
+  {
+   "full_name": "jingyaogong/minimind",
+   "url": "https://github.com/jingyaogong/minimind",
+   "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+   "language": "Python",
+   "stars": 78116,
+   "forks": 10047,
+   "gain": null,
+   "created_at": "2024-07-27",
+   "pushed_at": "2026-12-17",
+   "topics": [
+    "artificial-intelligence",
+    "large-language-model"
+   ]
+  },
+  {
+   "full_name": "MisterBooo/LeetCodeAnimation",
+   "url": "https://github.com/MisterBooo/LeetCodeAnimation",
+   "description": "Demonstrate all the questions on LeetCode in the form of animation.（用动画的形式呈现解LeetCode题目的思路,完整单步/回看/变速/语音讲解在 algomooc.com）",
+   "language": "Java",
+   "stars": 76715,
+   "forks": 13804,
+   "gain": null,
+   "created_at": "2018-12-06",
+   "pushed_at": "2026-12-22",
+   "topics": [
+    "animation",
+    "leetcode",
+    "leetcode-c",
+    "leetcode-java"
+   ]
+  },
+  {
+   "full_name": "binary-husky/gpt_academic",
+   "url": "https://github.com/binary-husky/gpt_academic",
+   "description": "为GPT/GLM等LLM大语言模型提供实用化交互接口，特别优化论文阅读/润色/写作体验，模块化设计，支持自定义快捷按钮&函数插件，支持Python和C++等项目剖析&自译解功能，PDF/LaTex论文翻译&总结功能，支持并行问询多种LLM模型，支持chatglm3等本地模型。接入通义千问, deepseekcoder, 讯飞星火, 文心一言, llama2, rwkv, claude2, moss等。",
+   "language": "Python",
+   "stars": 71816,
+   "forks": 8245,
+   "gain": null,
+   "created_at": "2023-03-20",
+   "pushed_at": "2026-01-25",
+   "topics": [
+    "academic",
+    "chatglm-6b",
+    "chatgpt",
+    "gpt-4"
+   ]
+  },
+  {
+   "full_name": "byoungd/up",
+   "url": "https://github.com/byoungd/up",
+   "description": "人生指南 人生进阶指南 韩先凯的人生进阶指南 中英双语终身学习指南：AI、真实项目与成长证据。",
+   "language": "JavaScript",
+   "stars": 71798,
+   "forks": 7089,
+   "gain": null,
+   "created_at": "2017-05-30",
+   "pushed_at": "2026-12-15",
+   "topics": [
+    "ai-literacy",
+    "chinese",
+    "english-learning",
+    "lifelong-learning"
+   ]
+  },
+  {
+   "full_name": "NanmiCoder/MediaCrawler",
+   "url": "https://github.com/NanmiCoder/MediaCrawler",
+   "description": "该项目已永久停止维护，所有历史代码已彻底删除。This project is permanently discontinued and all source code has been deleted.",
+   "language": "",
+   "stars": 71653,
+   "forks": 13573,
+   "gain": null,
+   "created_at": "2023-06-09",
+   "pushed_at": "2026-12-08",
+   "topics": []
+  },
+  {
+   "full_name": "sansan0/TrendRadar",
+   "url": "https://github.com/sansan0/TrendRadar",
+   "description": "⭐AI-driven public opinion & trend monitor with multi-platform aggregation, RSS, web search, MCP & smart alerts.🎯 告别信息过载，你的 AI     舆情监控助手与热点筛选工具！聚合多平台热点 + RSS 订阅 + 定时联网搜索，支持关键词与 AI 智能筛选。AI 翻译 + AI 分析简报直推手机，支持接入 MCP     架构，赋能 AI 自然语言对话分析、实时检索、情感洞察与趋势预测。支持 Docker，数据本地/云端自持。集成微信/飞书/钉钉/Telegram/邮件/ntfy/Bark/Slack     等渠道智能推送。",
+   "language": "TypeScript",
+   "stars": 65019,
+   "forks": 25028,
+   "gain": null,
+   "created_at": "2025-04-28",
+   "pushed_at": "2026-12-26",
+   "topics": [
+    "ai",
+    "bark",
+    "data-analysis",
+    "deepseek"
+   ]
+  },
+  {
+   "full_name": "1c7/chinese-independent-developer",
+   "url": "https://github.com/1c7/chinese-independent-developer",
+   "description": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么",
+   "language": "",
+   "stars": 63038,
+   "forks": 5822,
+   "gain": null,
+   "created_at": "2017-09-21",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "china",
+    "indie",
+    "indie-developer"
+   ]
+  },
+  {
+   "full_name": "youngyangyang04/leetcode-master",
+   "url": "https://github.com/youngyangyang04/leetcode-master",
+   "description": "《代码随想录》LeetCode 刷题攻略：200道经典题目刷题顺序，共60w字的详细图解，视频难点剖析，50余张思维导图，支持C++，Java，Python，Go，JavaScript等多语言版本，从此算法学习不再迷茫！🔥🔥 来看看，你会发现相见恨晚！🚀",
+   "language": "Shell",
+   "stars": 62904,
+   "forks": 12228,
+   "gain": null,
+   "created_at": "2019-12-14",
+   "pushed_at": "2026-10-24",
+   "topics": [
+    "algorithm",
+    "cpp",
+    "go",
+    "interview"
+   ]
+  },
+  {
+   "full_name": "Lordog/dive-into-llms",
+   "url": "https://github.com/Lordog/dive-into-llms",
+   "description": "《动手学大模型Dive into LLMs》系列编程实践教程",
+   "language": "Jupyter Notebook",
+   "stars": 62807,
+   "forks": 7558,
+   "gain": null,
+   "created_at": "2024-04-08",
+   "pushed_at": "2025-10-10",
+   "topics": []
+  },
+  {
+   "full_name": "bojieli/ai-agent-book",
+   "url": "https://github.com/bojieli/ai-agent-book",
+   "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
+   "language": "Python",
+   "stars": 62605,
+   "forks": 7421,
+   "gain": null,
+   "created_at": "2025-09-09",
+   "pushed_at": "2026-12-16",
+   "topics": [
+    "agent",
+    "agent-memory",
+    "ai-agent",
+    "book"
+   ]
+  },
+  {
+   "full_name": "Yuan1z0825/nature-skills",
+   "url": "https://github.com/Yuan1z0825/nature-skills",
+   "description": "符合nature论文学术表达和科研绘图的Skill",
+   "language": "Python",
+   "stars": 58764,
+   "forks": 2991,
+   "gain": null,
+   "created_at": "2026-04-24",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "codex-skills",
+    "nature",
+    "nature-skills"
+   ]
+  },
+  {
+   "full_name": "scutan90/DeepLearning-500-questions",
+   "url": "https://github.com/scutan90/DeepLearning-500-questions",
+   "description": "深度学习500问，以问答形式对常用的概率知识、线性代数、机器学习、深度学习、计算机视觉等热点问题进行阐述，以帮助自己及有需要的读者。 全书分为18个章节，50余万字。由于水平有限，书中不妥之处恳请广大读者批评指正。   未完待续............ 如有意合作，联系scutjy2015@163.com                     版权所有，违权必究       Tan 2018.06",
+   "language": "JavaScript",
+   "stars": 57727,
+   "forks": 15761,
+   "gain": null,
+   "created_at": "2018-06-27",
+   "pushed_at": "2024-06-26",
+   "topics": []
+  },
+  {
+   "full_name": "lyswhut/lx-music-desktop",
+   "url": "https://github.com/lyswhut/lx-music-desktop",
+   "description": "一个基于 Electron 的音乐软件",
+   "language": "TypeScript",
+   "stars": 57010,
+   "forks": 7255,
+   "gain": null,
+   "created_at": "2019-08-14",
+   "pushed_at": "2026-12-29",
+   "topics": [
+    "electron",
+    "javascript",
+    "music-player",
+    "vue"
+   ]
+  },
+  {
+   "full_name": "azl397985856/leetcode",
+   "url": "https://github.com/azl397985856/leetcode",
+   "description": "LeetCode Solutions: A Record of My Problem Solving Journey.( leetcode题解，记录自己的leetcode解题之路。)",
+   "language": "JavaScript",
+   "stars": 55691,
+   "forks": 9308,
+   "gain": null,
+   "created_at": "2018-03-30",
+   "pushed_at": "2026-12-13",
+   "topics": [
+    "algo",
+    "algorithm",
+    "algorithms",
+    "algorithms-datastructures"
+   ]
+  },
+  {
+   "full_name": "justjavac/wechat-miniapp-radar",
+   "url": "https://github.com/justjavac/wechat-miniapp-radar",
+   "description": ":traffic_light:小程序雷达：AI 驱动的小程序技术选型、趋势追踪和迁移诊断工具",
+   "language": "TypeScript",
+   "stars": 51108,
+   "forks": 8935,
+   "gain": null,
+   "created_at": "2016-09-22",
+   "pushed_at": "2026-12-20",
+   "topics": [
+    "minapp",
+    "miniprogram",
+    "wechat",
+    "wechat-weapp"
+   ]
+  },
+  {
+   "full_name": "AlistGo/alist",
+   "url": "https://github.com/AlistGo/alist",
+   "description": "🗂️A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs. / 一个支持多存储的文件列表/WebDAV程序，使用 Gin 和 Solidjs。",
+   "language": "Go",
+   "stars": 50598,
+   "forks": 7842,
+   "gain": null,
+   "created_at": "2020-12-23",
+   "pushed_at": "2026-12-30",
+   "topics": [
+    "file-server",
+    "gin",
+    "golang",
+    "onedrive"
+   ]
+  },
+  {
+   "full_name": "hiroi-sora/Umi-OCR",
+   "url": "https://github.com/hiroi-sora/Umi-OCR",
+   "description": "OCR software, free and offline. 开源、免费的离线OCR软件。支持截屏/批量导入图片，PDF文档识别，排除水印/页眉页脚，扫描/生成二维码。内置多国语言库。",
+   "language": "Python",
+   "stars": 49782,
+   "forks": 4857,
+   "gain": null,
+   "created_at": "2022-03-28",
+   "pushed_at": "2025-11-20",
+   "topics": [
+    "ocr",
+    "ocr-python",
+    "paddleocr",
+    "qml"
+   ]
+  },
+  {
+   "full_name": "AstrBotDevs/AstrBot",
+   "url": "https://github.com/AstrBotDevs/AstrBot",
+   "description": "在聊天工具中打造你想要的 AI Agent。/ The building blocks for your AI agent in every chat. / AstrBot is an AI Agent Assistant & development framework that integrates lots of IM platforms, LLMs, plugins and AI feature. ✨",
+   "language": "Python",
+   "stars": 49024,
+   "forks": 3931,
+   "gain": null,
+   "created_at": "2022-12-08",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "agent",
+    "ai",
+    "astrbot",
+    "chatbot"
+   ]
+  },
+  {
+   "full_name": "jeecgboot/JeecgBoot",
+   "url": "https://github.com/jeecgboot/JeecgBoot",
+   "description": "一款免费开源的 AI 低代码平台，也是 AI 时代构建复杂业务系统的开源基座！权限、多租户、工作流、报表、大屏、AI 知识库等通用能力开箱即用，AI 只需生成业务差异部分。AI Skills 一句话生成完整系统——建表、前后端代码、菜单权限、BPM 流程、表单、报表、大屏全自动。内置 AI 应用平台（聊天、知识库、流程编排、MCP），兼容主流大模型",
+   "language": "Java",
+   "stars": 48936,
+   "forks": 16207,
+   "gain": null,
+   "created_at": "2018-11-26",
+   "pushed_at": "2026-12-02",
+   "topics": [
+    "activiti",
+    "agent",
+    "ai",
+    "antd"
+   ]
+  },
+  {
+   "full_name": "GitHubDaily/GitHubDaily",
+   "url": "https://github.com/GitHubDaily/GitHubDaily",
+   "description": "坚持分享 GitHub 上高质量、有趣实用的开源技术教程、开发者工具、编程网站、技术资讯。A list cool, interesting projects of GitHub.",
+   "language": "",
+   "stars": 48832,
+   "forks": 4719,
+   "gain": null,
+   "created_at": "2018-12-30",
+   "pushed_at": "2025-12-31",
+   "topics": [
+    "ai",
+    "algorithms-and-data-structures",
+    "backend",
+    "developer-tools"
+   ]
+  },
+  {
+   "full_name": "Wei-Shaw/sub2api",
+   "url": "https://github.com/Wei-Shaw/sub2api",
+   "description": "Sub2API 一站式开源中转服务，让 Claude、Openai 、Gemini、Grok订阅统一接入，支持拼车共享，更高效分摊成本，原生工具无缝使用。",
+   "language": "Go",
+   "stars": 48416,
+   "forks": 10576,
+   "gain": null,
+   "created_at": "2025-12-18",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "2api",
+    "antigravity2api",
+    "cc2api",
+    "claude"
+   ]
+  },
+  {
+   "full_name": "siyuan-note/siyuan",
+   "url": "https://github.com/siyuan-note/siyuan",
+   "description": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
+   "language": "TypeScript",
+   "stars": 47917,
+   "forks": 3200,
+   "gain": null,
+   "created_at": "2020-08-30",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "ai-agent",
+    "knowledge-base",
+    "local-first",
+    "markdown"
+   ]
+  },
+  {
+   "full_name": "zhongyang219/TrafficMonitor",
+   "url": "https://github.com/zhongyang219/TrafficMonitor",
+   "description": "这是一个用于显示当前网速、CPU及内存利用率的桌面悬浮窗软件，并支持任务栏显示，支持更换皮肤。",
+   "language": "C++",
+   "stars": 47538,
+   "forks": 3919,
+   "gain": null,
+   "created_at": "2017-07-30",
+   "pushed_at": "2026-09-27",
+   "topics": []
+  },
+  {
+   "full_name": "gedoor/legado",
+   "url": "https://github.com/gedoor/legado",
+   "description": "Legado 3.0 Book Reader with powerful controls & full functions❤️阅读3.0, 阅读是一款可以自定义来源阅读网络内容的工具，为广大网络文学爱好者提供一种方便、快捷舒适的试读体验。",
+   "language": "Kotlin",
+   "stars": 47476,
+   "forks": 5650,
+   "gain": null,
+   "created_at": "2019-05-22",
+   "pushed_at": "2026-05-27",
+   "topics": []
+  },
+  {
+   "full_name": "Predidit/Kazumi",
+   "url": "https://github.com/Predidit/Kazumi",
+   "description": "基于自定义规则的番剧采集APP，支持流媒体在线观看，支持弹幕，支持实时超分辨率。",
+   "language": "Dart",
+   "stars": 47341,
+   "forks": 1646,
+   "gain": null,
+   "created_at": "2024-05-09",
+   "pushed_at": "2026-12-30",
+   "topics": [
+    "android",
+    "cross-platform",
+    "danmaku",
+    "flutter"
+   ]
+  },
+  {
+   "full_name": "gkd-kit/gkd",
+   "url": "https://github.com/gkd-kit/gkd",
+   "description": "基于无障碍，高级选择器，订阅规则的自定义屏幕点击安卓应用 | An Android APP with custom screen tapping based on Accessibility, Advanced Selectors, and Subscription Rules",
+   "language": "Kotlin",
+   "stars": 47056,
+   "forks": 2209,
+   "gain": null,
+   "created_at": "2023-07-04",
+   "pushed_at": "2026-11-13",
+   "topics": [
+    "accessibility",
+    "android",
+    "auto",
+    "click"
+   ]
+  },
+  {
+   "full_name": "zhaoxuya520/reverse-skill",
+   "url": "https://github.com/zhaoxuya520/reverse-skill",
+   "description": "Reverse Engineering / Authorized Penetration Testing / Security Research Skill Router Pack AI-powered routing + On-demand toolchain bootstrapping + Self-evolving knowledge base  Supports Claude Code, Kiro, Cursor, Cline, and other AI coding clients 逆向/渗透/安全技能路由包 - AI 自动路由 + 按需自举工具链 + 自动进化经验库 | 支持 Claude Code / Kiro / Cursor / Cline 等代码 AI 客户端",
+   "language": "PowerShell",
+   "stars": 47048,
+   "forks": 7118,
+   "gain": null,
+   "created_at": "2026-05-13",
+   "pushed_at": "2026-12-20",
+   "topics": []
+  },
+  {
+   "full_name": "vnpy/vnpy",
+   "url": "https://github.com/vnpy/vnpy",
+   "description": "基于Python的开源量化交易平台开发框架",
+   "language": "Python",
+   "stars": 46932,
+   "forks": 12687,
+   "gain": null,
+   "created_at": "2015-03-02",
+   "pushed_at": "2026-12-22",
+   "topics": [
+    "algotrading",
+    "finance",
+    "fintech",
+    "investment"
+   ]
+  },
+  {
+   "full_name": "NaiboWang/EasySpider",
+   "url": "https://github.com/NaiboWang/EasySpider",
+   "description": "A visual no-code/code-free web crawler/spider易采集：一个可视化浏览器自动化测试/数据采集/网页爬虫软件，可以无代码图形化的设计和执行爬虫任务。别名：ServiceWrapper面向Web应用的智能化服务封装系统。",
+   "language": "JavaScript",
+   "stars": 44870,
+   "forks": 5387,
+   "gain": null,
+   "created_at": "2020-07-18",
+   "pushed_at": "2026-12-21",
+   "topics": [
+    "batch-processing",
+    "batch-script",
+    "code-free",
+    "crawler"
+   ]
+  },
+  {
+   "full_name": "hmjz100/LinkSwift",
+   "url": "https://github.com/hmjz100/LinkSwift",
+   "description": "一个基于 JavaScript 的网盘文件下载地址获取工具。基于【网盘直链下载助手】修改 ，支持 百度网盘 / 阿里云盘 / 中国移动云盘 / 天翼云盘 / 迅雷云盘 / 夸克网盘 / UC网盘 / 123云盘 八大网盘",
+   "language": "JavaScript",
+   "stars": 44762,
+   "forks": 3148,
+   "gain": null,
+   "created_at": "2022-08-10",
+   "pushed_at": "2026-12-29",
+   "topics": [
+    "123pan",
+    "aliyun-drive",
+    "aliyunpan",
+    "aria2"
+   ]
+  },
+  {
+   "full_name": "maboloshi/github-chinese",
+   "url": "https://github.com/maboloshi/github-chinese",
+   "description": "GitHub 汉化插件，GitHub 中文化界面。 (GitHub Translation To Chinese)",
+   "language": "JavaScript",
+   "stars": 43197,
+   "forks": 2328,
+   "gain": null,
+   "created_at": "2021-09-27",
+   "pushed_at": "2026-12-27",
+   "topics": [
+    "github",
+    "greasyfork",
+    "macaque",
+    "tampermonkey"
+   ]
+  },
+  {
+   "full_name": "666ghj/BettaFish",
+   "url": "https://github.com/666ghj/BettaFish",
+   "description": "微舆：人人可用的多Agent舆情分析助手，打破信息茧房，还原舆情原貌，预测未来走向，辅助决策！从0实现，不依赖任何框架。",
+   "language": "Python",
+   "stars": 42924,
+   "forks": 7642,
+   "gain": null,
+   "created_at": "2024-07-01",
+   "pushed_at": "2026-12-05",
+   "topics": [
+    "agent-framework",
+    "data-analysis",
+    "deep-research",
+    "deep-search"
+   ]
+  },
+  {
+   "full_name": "alchaincyf/nuwa-skill",
+   "url": "https://github.com/alchaincyf/nuwa-skill",
+   "description": "你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.",
+   "language": "Python",
+   "stars": 41671,
+   "forks": 5174,
+   "gain": null,
+   "created_at": "2026-04-05",
+   "pushed_at": "2026-12-28",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "claude-code-skills"
+   ]
+  },
+  {
+   "full_name": "YunaiV/ruoyi-vue-pro",
+   "url": "https://github.com/YunaiV/ruoyi-vue-pro",
+   "description": "🔥 官方推荐 🔥 RuoYi-Vue 全新 Pro 版本，优化重构所有功能。基于 Spring Boot + MyBatis Plus + Vue & Element 实现的后台管理系统 + 微信小程序，支持 RBAC 动态权限、数据权限、SaaS 多租户、Flowable 工作流、三方登录、支付、短信、商城、CRM、ERP、MES、IM、AI 大模型、IoT 物联网等功能。你的 ⭐️ Star ⭐️，是作者生发的动力！",
+   "language": "Java",
+   "stars": 41239,
+   "forks": 8800,
+   "gain": null,
+   "created_at": "2021-01-24",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "flowable",
+    "mybatis-plus",
+    "mysql",
+    "redis"
+   ]
+  },
+  {
+   "full_name": "halo-dev/halo",
+   "url": "https://github.com/halo-dev/halo",
+   "description": "Halo 是一款强大易用的开源建站工具，从个人博客、知识库，到企业官网、在线商城，Halo 都能助您轻松实现，一站式满足您的多样化建站需求。",
+   "language": "Java",
+   "stars": 40912,
+   "forks": 10296,
+   "gain": null,
+   "created_at": "2018-03-21",
+   "pushed_at": "2026-12-30",
+   "topics": [
+    "blog",
+    "blog-engine",
+    "cms",
+    "content-management-system"
+   ]
+  },
+  {
+   "full_name": "bailicangdu/vue2-elm",
+   "url": "https://github.com/bailicangdu/vue2-elm",
+   "description": "Large single page application with 45 pages built on vue2 + vuex. 基于 vue2 + vuex 构建一个具有 45 个页面的大型单页面应用",
+   "language": "Vue",
+   "stars": 40904,
+   "forks": 12152,
+   "gain": null,
+   "created_at": "2016-12-23",
+   "pushed_at": "2025-04-11",
+   "topics": [
+    "es2015",
+    "flex",
+    "sass",
+    "vue"
+   ]
+  },
+  {
+   "full_name": "zai-org/ChatGLM-6B",
+   "url": "https://github.com/zai-org/ChatGLM-6B",
+   "description": "ChatGLM-6B: An Open Bilingual Dialogue Language Model | 开源双语对话语言模型",
+   "language": "Python",
+   "stars": 40782,
+   "forks": 5058,
+   "gain": null,
+   "created_at": "2023-03-13",
+   "pushed_at": "2024-06-27",
+   "topics": []
+  },
+  {
+   "full_name": "PDFMathTranslate/PDFMathTranslate",
+   "url": "https://github.com/PDFMathTranslate/PDFMathTranslate",
+   "description": "[EMNLP 2025 Demo] PDF scientific paper translation with preserved formats - 基于 AI 完整保留排版的 PDF 文档全文双语翻译，支持 Google/DeepL/Ollama/OpenAI 等服务，提供 CLI/GUI/MCP/Docker/Zotero",
+   "language": "Python",
+   "stars": 39359,
+   "forks": 3536,
+   "gain": null,
+   "created_at": "2024-09-06",
+   "pushed_at": "2026-12-31",
+   "topics": [
+    "chinese",
+    "document",
+    "edit",
+    "english"
+   ]
+  },
+  {
+   "full_name": "chatchat-space/Langchain-Chatchat",
+   "url": "https://github.com/chatchat-space/Langchain-Chatchat",
+   "description": "Langchain-Chatchat（原Langchain-ChatGLM）基于 Langchain 与 ChatGLM, Qwen 与 Llama 等语言模型的 RAG 与 Agent 应用 | Langchain-Chatchat (formerly langchain-ChatGLM), local knowledge based LLM (like ChatGLM, Qwen and Llama) RAG and Agent app with langchain",
+   "language": "Python",
+   "stars": 38708,
+   "forks": 6234,
+   "gain": null,
+   "created_at": "2023-03-31",
+   "pushed_at": "2025-11-10",
+   "topics": [
+    "chatbot",
+    "chatchat",
+    "chatglm",
     "chatgpt"
    ]
   }

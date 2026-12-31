@@ -150,6 +150,9 @@ def main():
         if item.get("archived"):
             return False
         desc = item.get("description") or ""
+        # Japanese descriptions also contain kanji; kana marks them out.
+        if len(re.findall(r"[\u3040-\u30ff]", desc)) >= 3:
+            return False
         cjk = len(re.findall(r"[\u4e00-\u9fff]", desc))
         if cjk >= 10:
             return True

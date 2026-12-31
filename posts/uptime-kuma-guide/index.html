@@ -6,27 +6,27 @@
 <title>Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你 | CYLater</title>
 <meta name="description" content="Uptime Kuma 自建监控教程：Docker Compose 部署、HTTP/TCP/Ping/Push 监控类型、90 多种通知渠道、公开状态页、反向代理 HTTPS 与安全加固。">
 
-<link rel="canonical" href="https://blog.cylater.cn/posts/uptime-kuma-guide/">
-<link rel="alternate" hreflang="zh-CN" href="https://blog.cylater.cn/posts/uptime-kuma-guide/">
-<link rel="alternate" hreflang="en" href="https://blog.cylater.cn/posts/uptime-kuma-guide/?lang=en">
-<link rel="alternate" hreflang="ko" href="https://blog.cylater.cn/posts/uptime-kuma-guide/?lang=ko">
-<link rel="alternate" hreflang="ja" href="https://blog.cylater.cn/posts/uptime-kuma-guide/?lang=ja">
-<link rel="alternate" hreflang="ru" href="https://blog.cylater.cn/posts/uptime-kuma-guide/?lang=ru">
-<link rel="alternate" hreflang="x-default" href="https://blog.cylater.cn/posts/uptime-kuma-guide/">
-<link rel="alternate" type="application/rss+xml" title="CYLater RSS (中文)" href="https://blog.cylater.cn/feed.xml">
-<link rel="alternate" type="application/rss+xml" title="CYLater RSS (English)" href="https://blog.cylater.cn/feed-en.xml">
+<link rel="canonical" href="https://cylater.cn/posts/uptime-kuma-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/posts/uptime-kuma-guide/">
+<link rel="alternate" hreflang="en" href="https://cylater.cn/posts/uptime-kuma-guide/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://cylater.cn/posts/uptime-kuma-guide/?lang=ko">
+<link rel="alternate" hreflang="ja" href="https://cylater.cn/posts/uptime-kuma-guide/?lang=ja">
+<link rel="alternate" hreflang="ru" href="https://cylater.cn/posts/uptime-kuma-guide/?lang=ru">
+<link rel="alternate" hreflang="x-default" href="https://cylater.cn/posts/uptime-kuma-guide/">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS (中文)" href="https://cylater.cn/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS (English)" href="https://cylater.cn/feed-en.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你 | CYLater">
 <meta property="og:description" content="Uptime Kuma 自建监控教程：Docker Compose 部署、HTTP/TCP/Ping/Push 监控类型、90 多种通知渠道、公开状态页、反向代理 HTTPS 与安全加固。">
-<meta property="og:url" content="https://blog.cylater.cn/posts/uptime-kuma-guide/">
+<meta property="og:url" content="https://cylater.cn/posts/uptime-kuma-guide/">
 <meta property="og:site_name" content="CYLater">
 <meta property="article:published_time" content="2026-12-20">
-<meta property="og:image" content="https://blog.cylater.cn/assets/img/og/uptime-kuma-cover.jpg">
+<meta property="og:image" content="https://cylater.cn/assets/img/og/uptime-kuma-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <link rel="preload" as="image" href="/assets/img/uptime-kuma-cover.webp" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你","description":"Uptime Kuma 自建监控教程：Docker Compose 部署、HTTP/TCP/Ping/Push 监控类型、90 多种通知渠道、公开状态页、反向代理 HTTPS 与安全加固。","image":["https://blog.cylater.cn/assets/img/og/uptime-kuma-cover.jpg"],"datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"zh-CN","articleSection":"监控与运维","keywords":"Uptime Kuma, Docker, 监控, 状态页","author":{"@type":"Person","name":"CYLater","url":"https://blog.cylater.cn/about/"},"publisher":{"@type":"Organization","name":"CYLater","url":"https://blog.cylater.cn/","logo":{"@type":"ImageObject","url":"https://blog.cylater.cn/assets/img/lanyangyang-nav.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.cylater.cn/posts/uptime-kuma-guide/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你","description":"Uptime Kuma 自建监控教程：Docker Compose 部署、HTTP/TCP/Ping/Push 监控类型、90 多种通知渠道、公开状态页、反向代理 HTTPS 与安全加固。","image":["https://cylater.cn/assets/img/og/uptime-kuma-cover.jpg"],"datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"zh-CN","articleSection":"监控与运维","keywords":"Uptime Kuma, Docker, 监控, 状态页","author":{"@type":"Person","name":"CYLater","url":"https://cylater.cn/about/"},"publisher":{"@type":"Organization","name":"CYLater","url":"https://cylater.cn/","logo":{"@type":"ImageObject","url":"https://cylater.cn/assets/img/lanyangyang-nav.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://cylater.cn/posts/uptime-kuma-guide/"}}</script>
 <meta name="twitter:card" content="summary_large_image">
 <style>/* 羊年红金皮肤 (Year of the Goat 2027): deep red + gold, warm cream / charcoal-red */
 :root{--bg:#faf3e7;--bg-soft:#f4e8d3;--surface:#fffdf8;--surface-2:#fbf1de;--border:#ecd9b8;--border-strong:#ddc08a;--text:#2b1410;--text-2:#6b4a3a;--text-3:#a07a5f;--accent:#b91c1c;--accent-strong:#991b1b;--accent-soft:#fbe9e2;--gold:#c9a227;--gold-strong:#a8841a;--gold-soft:#f7ead0;--code-bg:#2a1210;--shadow-sm:0 1px 2px rgba(120,40,20,.06),0 2px 8px rgba(120,40,20,.05);--shadow:0 10px 30px rgba(140,30,20,.14);--radius:14px}
@@ -306,7 +306,7 @@ header.site .container{position:relative;z-index:1}</style>
 function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
 document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
 </script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="fb0fc59c-bad9-45f8-9807-0996ac0b1da1" data-domains="blog.cylater.cn"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="fb0fc59c-bad9-45f8-9807-0996ac0b1da1" data-domains="cylater.cn,blog.cylater.cn"></script>
 </head>
 <body>
 <header class="site"><span class="lantern left" aria-hidden="true"><span class="string"></span><span class="body">福</span><span class="tassel"></span></span><span class="lantern right" aria-hidden="true"><span class="string"></span><span class="body">福</span><span class="tassel"></span></span><div class="container">

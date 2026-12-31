@@ -2,70 +2,70 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>CYLater</title>
-  <link>https://blog.cylater.cn/?lang=en</link>
+  <link>https://cylater.cn/?lang=en</link>
   <description>Ops · Servers · Self-hosting. Server reviews, free VPS notes and networking tinkering.</description>
   <language>en</language>
-  <atom:link href="https://blog.cylater.cn/feed-en.xml" rel="self" type="application/rss+xml"/>
+  <atom:link href="https://cylater.cn/feed-en.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>NeoHeberg Free VPS in France, Hands-On: $0, IPv6-Only, and I Use It for Monitoring</title>
-    <link>https://blog.cylater.cn/posts/neoheberg-free-vps-review/?lang=en</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/neoheberg-free-vps-review/?lang=en</guid>
+    <link>https://cylater.cn/posts/neoheberg-free-vps-review/?lang=en</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/neoheberg-free-vps-review/?lang=en</guid>
     <description>NeoHeberg offers a genuinely free VPS in Paris — $0, no card, root access — with small specs, IPv6-only networking and manual monthly renewal. I run Uptime Kuma monitoring on mine via Tailscale; sign-up, IPv6 pitfalls, official MCP and real measurements inside.</description>
     <category>Servers &amp; VPS</category>
     <pubDate>Wed, 30 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>A US Server You Can Pay for with Alipay: ACCK Los Angeles from 19.99 yuan/month, 135 Days Without a Reboot</title>
-    <link>https://blog.cylater.cn/posts/acck-los-angeles-review/?lang=en</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/acck-los-angeles-review/?lang=en</guid>
+    <link>https://cylater.cn/posts/acck-los-angeles-review/?lang=en</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/acck-los-angeles-review/?lang=en</guid>
     <description>No credit card, no PayPal — a Los Angeles server in the US you can buy by scanning with Alipay. From 19.99 yuan/month, the price of a milk tea to try it for a month; mine has run 135 days without a reboot, and auto-renewal has never dropped it.</description>
     <category>Servers &amp; VPS</category>
     <pubDate>Sun, 27 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>Truly Free VPS in 2026: Which Providers You Can Actually Use Without a Card</title>
-    <link>https://blog.cylater.cn/posts/free-vps-2026/?lang=en</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/free-vps-2026/?lang=en</guid>
+    <link>https://cylater.cn/posts/free-vps-2026/?lang=en</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/free-vps-2026/?lang=en</guid>
     <description>I opened the official sites of ASCS, NeoHeberg, Simafri and Vyce one by one: who's out of stock, who needs manual review, whose site is down, and the pure-IPv6 trap.</description>
     <category>Servers &amp; VPS</category>
     <pubDate>Wed, 23 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>Uptime Kuma Guide: Self-Hosted Service Monitoring in Docker That Alerts You the Moment Something Breaks</title>
-    <link>https://blog.cylater.cn/posts/uptime-kuma-guide/?lang=en</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/uptime-kuma-guide/?lang=en</guid>
+    <link>https://cylater.cn/posts/uptime-kuma-guide/?lang=en</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/uptime-kuma-guide/?lang=en</guid>
     <description>Deploying the open-source self-hosted monitor Uptime Kuma: one-command Docker Compose setup, HTTP/TCP/Ping/Push monitors, 90+ notification channels, status pages, and how not to expose the dashboard to the public internet.</description>
     <category>Monitoring &amp; Ops</category>
     <pubDate>Sun, 20 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>Cowrie Honeypot Guide: Run an SSH Honeypot in Docker and See What Attackers Type</title>
-    <link>https://blog.cylater.cn/posts/cowrie-honeypot-guide/?lang=en</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/cowrie-honeypot-guide/?lang=en</guid>
+    <link>https://cylater.cn/posts/cowrie-honeypot-guide/?lang=en</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/cowrie-honeypot-guide/?lang=en</guid>
     <description>Deploying the open-source SSH/Telnet honeypot Cowrie: one-command Docker setup, emulated shell and JSON logs, plus isolation and compliance notes before exposing it to the internet.</description>
     <category>Security</category>
     <pubDate>Thu, 17 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>Vaultwarden Guide: Self-Host a Bitwarden Password Manager in Docker</title>
-    <link>https://blog.cylater.cn/posts/vaultwarden-guide/?lang=en</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/vaultwarden-guide/?lang=en</guid>
+    <link>https://cylater.cn/posts/vaultwarden-guide/?lang=en</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/vaultwarden-guide/?lang=en</guid>
     <description>Self-hosting a password manager with Vaultwarden: a single container compatible with the official Bitwarden clients, HTTPS reverse proxy, closing open registration, hashing the ADMIN_TOKEN, backup and restore — all in one post.</description>
     <category>Security</category>
     <pubDate>Mon, 14 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>ddns-go Guide: Dynamic DNS with Docker, So Your Domain Follows Your Home IP</title>
-    <link>https://blog.cylater.cn/posts/ddns-go-guide/?lang=en</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/ddns-go-guide/?lang=en</guid>
+    <link>https://cylater.cn/posts/ddns-go-guide/?lang=en</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/ddns-go-guide/?lang=en</guid>
     <description>A ddns-go dynamic DNS guide: supports Alibaba Cloud, Tencent Cloud, Cloudflare and many more providers, Docker host-mode deployment, web configuration, least-privilege keys and admin-page security.</description>
     <category>Network &amp; DNS</category>
     <pubDate>Fri, 11 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>Tailscale Networking: Tie Your Home and Cloud Servers into One Private Network</title>
-    <link>https://blog.cylater.cn/posts/tailscale-guide/?lang=en</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/tailscale-guide/?lang=en</guid>
+    <link>https://cylater.cn/posts/tailscale-guide/?lang=en</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/tailscale-guide/?lang=en</guid>
     <description>SSH over the private network only, subnet routing, exit nodes, and a few pitfalls I stepped into. Away from home, it feels like sitting at home.</description>
     <category>Network &amp; DNS</category>
     <pubDate>Tue, 08 Dec 2026 09:00:00 +0800</pubDate>

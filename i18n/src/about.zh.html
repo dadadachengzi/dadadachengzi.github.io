@@ -7,7 +7,7 @@
 <ul>
 <li>能简单就别复杂，能自动就别手动。</li>
 <li>本站是一个个人技术博客，主要记服务器实测、运维实践和自建服务折腾，偶尔吐槽一下半夜被告警叫醒的人生。</li>
-<li>网站是纯静态的：文章由一个 Python 脚本生成 HTML / CSS / JS，没有数据库、没有后台、没有登录，托管在 GitHub Pages 上，域名 blog.cylater.cn，全站 HTTPS。好处是便宜、快、不怕被扫；坏处是改个错别字也得重新生成一遍，认了。</li>
+<li>网站是纯静态的：文章由一个 Python 脚本生成 HTML / CSS / JS，没有数据库、没有后台、没有登录，托管在 GitHub Pages 上，域名 cylater.cn，全站 HTTPS。好处是便宜、快、不怕被扫；坏处是改个错别字也得重新生成一遍，认了。</li>
 <li>页面样式是自己写的，没套现成主题模板（参考过几个喜欢的个人博客的排版）。深色模式、分类、标签这些都是手搓的，哪里不好用，说明我还没折腾到那儿。</li>
 <li>写的东西只写自己真用过、或者去官网核实过的。免费服务说没就没，重要数据记得自己备份——这话我打算每篇都说。</li>
 </ul>
@@ -40,7 +40,7 @@
 <ul>
 <li><strong>生成方式</strong>：一个 Python 脚本把文章数据渲染成静态 HTML，样式和脚本全部内联，不引外部框架和 CDN，打开快、依赖少。</li>
 <li><strong>托管</strong>：GitHub Pages 免费托管，代码和文章都在 GitHub 仓库里，改完推送即上线。</li>
-<li><strong>域名与 DNS</strong>：blog.cylater.cn，DNS 在阿里云解析，一条 CNAME 指向 GitHub Pages。</li>
+<li><strong>域名与 DNS</strong>：cylater.cn，DNS 在阿里云解析，A/AAAA 记录指向 GitHub Pages，blog 子域名 301 跳转到主域名。</li>
 <li><strong>HTTPS</strong>：GitHub Pages 自动签发的 Let's Encrypt 证书，强制 HTTPS 跳转。</li>
 <li><strong>访问统计</strong>：页脚计数用的是不蒜子，IP 归属地在浏览器端调用公开接口查询，本站自身不收集访客数据。</li>
 </ul>

@@ -6,27 +6,27 @@
 <title>ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上 | CYLater</title>
 <meta name="description" content="ddns-go 动态域名解析教程：Docker host 模式部署、支持阿里云/腾讯云/Cloudflare 等服务商、网页配置、Webhook 通知与管理页安全。">
 
-<link rel="canonical" href="https://blog.cylater.cn/posts/ddns-go-guide/">
-<link rel="alternate" hreflang="zh-CN" href="https://blog.cylater.cn/posts/ddns-go-guide/">
-<link rel="alternate" hreflang="en" href="https://blog.cylater.cn/posts/ddns-go-guide/?lang=en">
-<link rel="alternate" hreflang="ko" href="https://blog.cylater.cn/posts/ddns-go-guide/?lang=ko">
-<link rel="alternate" hreflang="ja" href="https://blog.cylater.cn/posts/ddns-go-guide/?lang=ja">
-<link rel="alternate" hreflang="ru" href="https://blog.cylater.cn/posts/ddns-go-guide/?lang=ru">
-<link rel="alternate" hreflang="x-default" href="https://blog.cylater.cn/posts/ddns-go-guide/">
-<link rel="alternate" type="application/rss+xml" title="CYLater RSS (中文)" href="https://blog.cylater.cn/feed.xml">
-<link rel="alternate" type="application/rss+xml" title="CYLater RSS (English)" href="https://blog.cylater.cn/feed-en.xml">
+<link rel="canonical" href="https://cylater.cn/posts/ddns-go-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/posts/ddns-go-guide/">
+<link rel="alternate" hreflang="en" href="https://cylater.cn/posts/ddns-go-guide/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://cylater.cn/posts/ddns-go-guide/?lang=ko">
+<link rel="alternate" hreflang="ja" href="https://cylater.cn/posts/ddns-go-guide/?lang=ja">
+<link rel="alternate" hreflang="ru" href="https://cylater.cn/posts/ddns-go-guide/?lang=ru">
+<link rel="alternate" hreflang="x-default" href="https://cylater.cn/posts/ddns-go-guide/">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS (中文)" href="https://cylater.cn/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS (English)" href="https://cylater.cn/feed-en.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上 | CYLater">
 <meta property="og:description" content="ddns-go 动态域名解析教程：Docker host 模式部署、支持阿里云/腾讯云/Cloudflare 等服务商、网页配置、Webhook 通知与管理页安全。">
-<meta property="og:url" content="https://blog.cylater.cn/posts/ddns-go-guide/">
+<meta property="og:url" content="https://cylater.cn/posts/ddns-go-guide/">
 <meta property="og:site_name" content="CYLater">
 <meta property="article:published_time" content="2026-12-11">
-<meta property="og:image" content="https://blog.cylater.cn/assets/img/og/ddns-go-cover.jpg">
+<meta property="og:image" content="https://cylater.cn/assets/img/og/ddns-go-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <link rel="preload" as="image" href="/assets/img/ddns-go-cover.webp" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上","description":"ddns-go 动态域名解析教程：Docker host 模式部署、支持阿里云/腾讯云/Cloudflare 等服务商、网页配置、Webhook 通知与管理页安全。","image":["https://blog.cylater.cn/assets/img/og/ddns-go-cover.jpg"],"datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"zh-CN","articleSection":"网络与 DNS","keywords":"ddns-go, Docker, DNS, 动态域名解析","author":{"@type":"Person","name":"CYLater","url":"https://blog.cylater.cn/about/"},"publisher":{"@type":"Organization","name":"CYLater","url":"https://blog.cylater.cn/","logo":{"@type":"ImageObject","url":"https://blog.cylater.cn/assets/img/lanyangyang-nav.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.cylater.cn/posts/ddns-go-guide/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上","description":"ddns-go 动态域名解析教程：Docker host 模式部署、支持阿里云/腾讯云/Cloudflare 等服务商、网页配置、Webhook 通知与管理页安全。","image":["https://cylater.cn/assets/img/og/ddns-go-cover.jpg"],"datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"zh-CN","articleSection":"网络与 DNS","keywords":"ddns-go, Docker, DNS, 动态域名解析","author":{"@type":"Person","name":"CYLater","url":"https://cylater.cn/about/"},"publisher":{"@type":"Organization","name":"CYLater","url":"https://cylater.cn/","logo":{"@type":"ImageObject","url":"https://cylater.cn/assets/img/lanyangyang-nav.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://cylater.cn/posts/ddns-go-guide/"}}</script>
 <meta name="twitter:card" content="summary_large_image">
 <style>/* 羊年红金皮肤 (Year of the Goat 2027): deep red + gold, warm cream / charcoal-red */
 :root{--bg:#faf3e7;--bg-soft:#f4e8d3;--surface:#fffdf8;--surface-2:#fbf1de;--border:#ecd9b8;--border-strong:#ddc08a;--text:#2b1410;--text-2:#6b4a3a;--text-3:#a07a5f;--accent:#b91c1c;--accent-strong:#991b1b;--accent-soft:#fbe9e2;--gold:#c9a227;--gold-strong:#a8841a;--gold-soft:#f7ead0;--code-bg:#2a1210;--shadow-sm:0 1px 2px rgba(120,40,20,.06),0 2px 8px rgba(120,40,20,.05);--shadow:0 10px 30px rgba(140,30,20,.14);--radius:14px}
@@ -306,7 +306,7 @@ header.site .container{position:relative;z-index:1}</style>
 function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
 document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
 </script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="fb0fc59c-bad9-45f8-9807-0996ac0b1da1" data-domains="blog.cylater.cn"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="fb0fc59c-bad9-45f8-9807-0996ac0b1da1" data-domains="cylater.cn,blog.cylater.cn"></script>
 </head>
 <body>
 <header class="site"><span class="lantern left" aria-hidden="true"><span class="string"></span><span class="body">福</span><span class="tassel"></span></span><span class="lantern right" aria-hidden="true"><span class="string"></span><span class="body">福</span><span class="tassel"></span></span><div class="container">

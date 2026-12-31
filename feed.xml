@@ -2,70 +2,70 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>CYLater</title>
-  <link>https://blog.cylater.cn/</link>
+  <link>https://cylater.cn/</link>
   <description>运维 · 服务器 · 自建服务。服务器实测、免费 VPS、组网折腾笔记。</description>
   <language>zh-CN</language>
-  <atom:link href="https://blog.cylater.cn/feed.xml" rel="self" type="application/rss+xml"/>
+  <atom:link href="https://cylater.cn/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>法国免费 VPS NeoHeberg 实测：0 元、纯 IPv6，我拿它跑监控</title>
-    <link>https://blog.cylater.cn/posts/neoheberg-free-vps-review/</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/neoheberg-free-vps-review/</guid>
+    <link>https://cylater.cn/posts/neoheberg-free-vps-review/</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/neoheberg-free-vps-review/</guid>
     <description>法国非营利 NeoHeberg 免费 VPS 实测：0 元免绑卡、巴黎节点、0.25 核/512MB/250GB 流量，纯 IPv6 的坑与 Tailscale 解法、官方 MCP、每月手动续期全记录。</description>
     <category>服务器与 VPS</category>
     <pubDate>Wed, 30 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>支持支付宝的美国服务器：ACCK 洛杉矶 19.99 元/月起，135 天没重启实测</title>
-    <link>https://blog.cylater.cn/posts/acck-los-angeles-review/</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/acck-los-angeles-review/</guid>
+    <link>https://cylater.cn/posts/acck-los-angeles-review/</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/acck-los-angeles-review/</guid>
     <description>不用信用卡、不用 PayPal，支付宝扫码就能买的美国洛杉矶服务器。19.99 元/月起，一杯奶茶钱先试一个月；我这台 135 天没重启，自动续费从没断过服。</description>
     <category>服务器与 VPS</category>
     <pubDate>Sun, 27 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</title>
-    <link>https://blog.cylater.cn/posts/free-vps-2026/</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/free-vps-2026/</guid>
+    <link>https://cylater.cn/posts/free-vps-2026/</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/free-vps-2026/</guid>
     <description>ASCS、NeoHeberg、Simafri、Vyce 挨个打开官网看了一遍：谁没货、谁要审核、谁官网是挂的，还有纯 IPv6 的坑。</description>
     <category>服务器与 VPS</category>
     <pubDate>Wed, 23 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你</title>
-    <link>https://blog.cylater.cn/posts/uptime-kuma-guide/</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/uptime-kuma-guide/</guid>
+    <link>https://cylater.cn/posts/uptime-kuma-guide/</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/uptime-kuma-guide/</guid>
     <description>开源自建监控 Uptime Kuma 部署教程 + 真实实测：跑在 512MB 免费 VPS 上只占 122MiB 内存，Docker 部署、纯 IPv6 网络坑、Tailscale 内网访问与通知渠道全记录。</description>
     <category>监控与运维</category>
     <pubDate>Sun, 20 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>Cowrie 蜜罐教程：Docker 搭一个 SSH 蜜罐，看攻击者都敲了什么</title>
-    <link>https://blog.cylater.cn/posts/cowrie-honeypot-guide/</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/cowrie-honeypot-guide/</guid>
+    <link>https://cylater.cn/posts/cowrie-honeypot-guide/</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/cowrie-honeypot-guide/</guid>
     <description>开源 SSH/Telnet 蜜罐 Cowrie 部署教程：Docker 一键起、仿真 shell 与 JSON 日志、对外开放前的隔离与合规注意事项。</description>
     <category>安全防护</category>
     <pubDate>Thu, 17 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>Vaultwarden 教程：Docker 自建 Bitwarden 密码管理器</title>
-    <link>https://blog.cylater.cn/posts/vaultwarden-guide/</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/vaultwarden-guide/</guid>
+    <link>https://cylater.cn/posts/vaultwarden-guide/</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/vaultwarden-guide/</guid>
     <description>用 Vaultwarden 自建密码管理器：单容器兼容 Bitwarden 官方客户端，HTTPS 反代、关开放注册、ADMIN_TOKEN 哈希、备份与恢复，一篇讲清。</description>
     <category>安全防护</category>
     <pubDate>Mon, 14 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>ddns-go 教程：Docker 动态域名解析，家里宽带 IP 变了域名自动跟上</title>
-    <link>https://blog.cylater.cn/posts/ddns-go-guide/</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/ddns-go-guide/</guid>
+    <link>https://cylater.cn/posts/ddns-go-guide/</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/ddns-go-guide/</guid>
     <description>ddns-go 动态域名解析教程：支持阿里云/腾讯云/Cloudflare 等众多服务商，Docker host 模式部署、网页配置、密钥最小权限与管理页安全。</description>
     <category>网络与 DNS</category>
     <pubDate>Fri, 11 Dec 2026 09:00:00 +0800</pubDate>
   </item>
   <item>
     <title>Tailscale 组网：把家里和云服务器连成一个内网</title>
-    <link>https://blog.cylater.cn/posts/tailscale-guide/</link>
-    <guid isPermaLink="true">https://blog.cylater.cn/posts/tailscale-guide/</guid>
+    <link>https://cylater.cn/posts/tailscale-guide/</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/tailscale-guide/</guid>
     <description>SSH 只走内网、子网路由、出口节点，还有我踩过的几个坑。出门在外跟坐家里一样。</description>
     <category>网络与 DNS</category>
     <pubDate>Tue, 08 Dec 2026 09:00:00 +0800</pubDate>

@@ -6,7 +6,7 @@
 <ul>
 <li>If it can be simple, don't make it complex; if it can be automated, don't do it by hand.</li>
 <li>This is a personal tech blog, mostly notes on hands-on server testing, ops practice, and self-hosted service tinkering, with the occasional rant about being woken up by alerts at 3 a.m.</li>
-<li>The site is fully static: posts are generated into HTML / CSS / JS by a Python script — no database, no backend, no login — hosted on GitHub Pages at blog.cylater.cn, HTTPS everywhere. The upside: cheap, fast, nothing to scan; the downside: fixing a typo means regenerating everything. Fine, accepted.</li>
+<li>The site is fully static: posts are generated into HTML / CSS / JS by a Python script — no database, no backend, no login — hosted on GitHub Pages at cylater.cn, HTTPS everywhere. The upside: cheap, fast, nothing to scan; the downside: fixing a typo means regenerating everything. Fine, accepted.</li>
 <li>The styling is hand-written, no off-the-shelf theme (though I did look at the layouts of a few personal blogs I like). Dark mode, categories, and tags are all hand-rolled; if something feels clunky, it just means I haven't tinkered with that part yet.</li>
 <li>I only write about things I've actually used or verified on official sites. Free services can vanish overnight, so back up your important data — a line I plan to repeat in every post.</li>
 </ul>
@@ -38,7 +38,7 @@
 <ul>
 <li><strong>Generation</strong>: a Python script renders post data into static HTML, with all styles and scripts inlined and no external frameworks or CDNs — fast to load, few dependencies.</li>
 <li><strong>Hosting</strong>: free hosting on GitHub Pages; code and posts live in a GitHub repo, push to publish.</li>
-<li><strong>Domain &amp; DNS</strong>: blog.cylater.cn, DNS on Alibaba Cloud, one CNAME pointing to GitHub Pages.</li>
+<li><strong>Domain &amp; DNS</strong>: cylater.cn, DNS on Alibaba Cloud, A/AAAA records pointing to GitHub Pages; the blog subdomain 301-redirects to the apex.</li>
 <li><strong>HTTPS</strong>: a Let's Encrypt certificate auto-issued by GitHub Pages, with forced HTTPS redirect.</li>
 <li><strong>Analytics</strong>: the site has no accounts and stores no visitor data itself, but third-party services — Umami Cloud for visit analytics, Busuanzi for the footer counter, and an IP location lookup queried in your browser — receive access information from your browser. See the <a href="/privacy/">Privacy Policy</a> for details.</li>
 </ul>

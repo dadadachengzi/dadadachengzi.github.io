@@ -376,6 +376,13 @@ function apply(lang){
   if(ogt)ogt.setAttribute('content',document.title);
   var ogd=document.querySelector('meta[property="og:description"]');
   if(ogd&&md)ogd.setAttribute('content',md.getAttribute('content'));
+  /* Each ?lang= variant self-canonicalises once its language is applied;
+     the no-param main URL canonicalises to itself (Chinese default). */
+  var canon=document.querySelector('link[rel="canonical"]');
+  if(canon)canon.setAttribute('href',location.origin+location.pathname+
+    (lang==='zh'?'':'?lang='+lang));
+  var ogu=document.querySelector('meta[property="og:url"]');
+  if(ogu&&canon)ogu.setAttribute('content',canon.getAttribute('href'));
   var ui=window.__ui();
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     var k=el.getAttribute('data-i18n');if(ui[k])el.textContent=ui[k];});

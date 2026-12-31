@@ -34,6 +34,13 @@
   "ru": "Базовые заметки по CS для собеседований: ОС, сети, проектирование систем и другое.",
   "zh": "技术面试必备的计算机基础笔记，操作系统、网络、系统设计全覆盖。"
  },
+ "DeadInternetStudios/wet-pixels": {
+  "en": "An AI agent skill and Python toolkit that adds dynamic lighting to pixel art for any game engine, with real-time 3D lighting and weather in Godot.",
+  "ja": "ピクセルアートに動的ライティングを加えるAIエージェントスキルとPythonツールキット。各種ゲームエンジンに対応し、Godotではリアルタイム3Dライティングと天候を実現します。",
+  "ko": "픽셀 아트에 동적 조명을 더하는 AI 에이전트 스킬과 Python 도구 모음으로, 각종 게임 엔진에서 쓸 수 있고 Godot에서는 실시간 3D 조명과 날씨를 구현합니다.",
+  "ru": "Навык для ИИ-агентов и набор инструментов на Python, добавляющий динамическое освещение к пиксель-арту для любого игрового движка, с 3D-светом и погодой в реальном времени в Godot.",
+  "zh": "给像素画加上动态光照的 AI Agent 技能与 Python 工具包，适用于各类游戏引擎，在 Godot 中实现实时 3D 光照与天气。"
+ },
  "DietrichGebert/ponytail": {
   "en": "Makes your AI agent think like the laziest senior dev: the best code is the code you never wrote.",
   "ja": "AIエージェントに一番怠惰なシニア開発者のように考えさせます。最高のコードは書かないコードです。",
@@ -97,6 +104,13 @@
   "ru": "Платформа ИИ-агентов: команда для исследований, кода и операций, можно хостить самому.",
   "zh": "AI Agent 平台，给你一支能做研究、写代码、搞运营的 AI 团队，可自建。"
  },
+ "Spynovastaple/Lossless-Scaling-Desktop": {
+  "en": "An application for resizing images and videos without quality loss, supporting multiple formats and algorithms while keeping clarity at any resolution across platforms.",
+  "ja": "画質を落とさずに画像や動画をリサイズするアプリ。複数の形式とアルゴリズムに対応し、解像度やプラットフォームを問わず鮮明さを保ちます。",
+  "ko": "이미지와 동영상을 품질 손실 없이 크기 조정하는 앱으로, 다양한 포맷과 알고리즘을 지원하며 플랫폼과 해상도에 관계없이 선명도를 유지합니다.",
+  "ru": "Приложение для изменения размера изображений и видео без потери качества, с поддержкой разных форматов и алгоритмов и сохранением чёткости на любых разрешениях и платформах.",
+  "zh": "用于无损缩放图片和视频的应用，支持多种格式与算法，在不同分辨率和平台上保持画面清晰。"
+ },
  "Symbolia-Assurance/hybrid-cls-v2": {
   "en": "Research on efficient KV-cache and fast-weight prefill for coding and language models.",
   "ja": "コーディングと言語モデル向けにKVキャッシュとプリフィルの効率を上げる研究プロジェクトです。",
@@ -110,6 +124,13 @@
   "ko": "Python으로 구현한 각종 알고리즘 모음으로, 소스를 보며 배울 수 있습니다.",
   "ru": "Всевозможные алгоритмы на Python: учитесь по исходникам.",
   "zh": "用 Python 实现的各种算法合集，学算法看源码。"
+ },
+ "WindySha/WinDroid": {
+  "en": "Runs unmodified Windows 10 Mobile (ARM64) natively on Android inside an ordinary app, with no root and no virtual machine.",
+  "ja": "rootも仮想マシンも不要で、通常のAndroidアプリの中で未改変のWindows 10 Mobile（ARM64）をネイティブ実行します。",
+  "ko": "루트나 가상 머신 없이, 일반 Android 앱 안에서 수정되지 않은 Windows 10 Mobile(ARM64)을 네이티브로 실행합니다.",
+  "ru": "Запускает немодифицированную Windows 10 Mobile (ARM64) нативно на Android внутри обычного приложения, без рута и виртуальной машины.",
+  "zh": "在安卓普通应用里原生运行未修改的 Windows 10 Mobile（ARM64），无需 root，也不用虚拟机。"
  },
  "adaptyteam/paywall-expert": {
   "en": "A Claude Code skill for paywall pricing decisions: ship, hold or roll back, with the math behind it.",
@@ -153,6 +174,13 @@
   "ru": "Открытый ИИ-агент для программирования прямо в терминале.",
   "zh": "开源的 AI 编程 Agent，终端里直接用。"
  },
+ "anomalyco/switchblade": {
+  "en": "A native keyboard launcher for macOS, Windows, and Linux, written in Blood, for desktop search and clipboard management.",
+  "ja": "Bloodで書かれたmacOS、Windows、Linux向けのネイティブなキーボードランチャー。デスクトップ検索やクリップボード管理に使えます。",
+  "ko": "Blood로 작성된 macOS, Windows, Linux용 네이티브 키보드 런처로, 데스크톱 검색과 클립보드 관리에 쓸 수 있습니다.",
+  "ru": "Нативный клавиатурный лаунчер для macOS, Windows и Linux, написанный на Blood, для поиска по рабочему столу и управления буфером обмена.",
+  "zh": "用 Blood 编写的原生键盘启动器，支持 macOS、Windows 和 Linux，可用于桌面搜索与剪贴板管理。"
+ },
  "anthropics/skills": {
   "en": "Anthropic's official Agent Skills repository: spec and examples.",
   "ja": "スキル仕様とサンプルがあるAnthropic公式Agent Skillsリポジトリです。",
@@ -194,6 +222,13 @@
   "ko": "Redis, Git 같은 고전 기술을 처음부터 다시 만들며 프로그래밍을 배우는 튜토리얼 모음입니다.",
   "ru": "Учите программирование, воссоздавая классику вроде Redis и Git с нуля: сборник туториалов.",
   "zh": "通过从零复刻 Redis、Git 等经典技术来学编程的教程合集。"
+ },
+ "colombo-77/Trapman": {
+  "en": "An endless honeypot maze built to trap and mislead AI attack agents.",
+  "ja": "AI攻撃エージェントを閉じ込め、惑わせるための終わりのないハニーポット迷路です。",
+  "ko": "AI 공격 에이전트를 가두고 속이기 위해 만든 끝없는 허니팟 미로입니다.",
+  "ru": "Бесконечный лабиринт-ловушка (honeypot) для ИИ-агентов, совершающих атаки.",
+  "zh": "为 AI 攻击 Agent 准备的无尽蜜罐迷宫，用来迷惑和拖住自动化攻击。"
  },
  "constantterm/gln": {
   "en": "Formalized mathematics in Lean, around number-theory challenges such as the Langlands program.",
@@ -285,6 +320,13 @@
   "ko": "소프트웨어 엔지니어가 되기 위한 완성형 컴퓨터과학 독학 계획입니다.",
   "ru": "Полный план самостоятельного изучения CS, чтобы стать инженером-программистом.",
   "zh": "完整的计算机自学计划，照着学就能去面软件工程师。"
+ },
+ "kklemon/gpucc": {
+  "en": "An experimental, fully GPU-based C compiler.",
+  "ja": "実験的な、完全にGPUベースで動作するCコンパイラです。",
+  "ko": "실험적인, 완전히 GPU 기반으로 동작하는 C 컴파일러입니다.",
+  "ru": "Экспериментальный компилятор C, полностью работающий на GPU.",
+  "zh": "一个实验性的、完全基于 GPU 运行的 C 语言编译器。"
  },
  "massgravel/Microsoft-Activation-Scripts": {
   "en": "A collection of open-source Windows and Office activation scripts.",

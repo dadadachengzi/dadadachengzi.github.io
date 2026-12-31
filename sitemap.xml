@@ -9,14 +9,6 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/"/>
   </url>
-  <url><loc>https://cylater.cn/posts/jumpserver-guide/</loc><lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/posts/jumpserver-guide/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://cylater.cn/posts/jumpserver-guide/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://cylater.cn/posts/jumpserver-guide/?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://cylater.cn/posts/jumpserver-guide/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/posts/jumpserver-guide/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/posts/jumpserver-guide/"/>
-  </url>
   <url><loc>https://cylater.cn/posts/neoheberg-free-vps-review/</loc><lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/posts/neoheberg-free-vps-review/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://cylater.cn/posts/neoheberg-free-vps-review/?lang=en"/>
@@ -120,14 +112,6 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://cylater.cn/archive/?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/archive/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/archive/"/>
-  </url>
-  <url><loc>https://cylater.cn/tags/jumpserver/</loc><lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/tags/jumpserver/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://cylater.cn/tags/jumpserver/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://cylater.cn/tags/jumpserver/?lang=ko"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://cylater.cn/tags/jumpserver/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/tags/jumpserver/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/tags/jumpserver/"/>
   </url>
   <url><loc>https://cylater.cn/tags/cowrie/</loc><lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/tags/cowrie/"/>

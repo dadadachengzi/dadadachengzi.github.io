@@ -201,28 +201,6 @@
     "summary": "Тест бесплатного VPS NeoHeberg: 0 евро без карты, Париж, 0.25 ядра/512 МБ/250 ГБ в месяц, подводные камни чистого IPv6 и решение через Tailscale, официальный MCP и ручное продление каждый месяц.",
     "alt": "Париж и Эйфелева башня в сумерках"
    }
-  },
-  "jumpserver-guide": {
-   "en": {
-    "title": "JumpServer Bastion Host in Practice: 9 Assets Behind One Login, 7 Weeks on a Home Server",
-    "summary": "Real JumpServer Community deployment: three Docker containers managing 9 assets, measured resource use, asset/account/permission model, web terminal and Koko SSH, audit and session replay, hardening and backup pitfalls.",
-    "alt": "Server racks with a single controlled gateway"
-   },
-   "ko": {
-    "title": "JumpServer 배스천 호스트 실측: 자산 9대를 한 입구로, 홈 서버에서 7주 운영",
-    "summary": "JumpServer 커뮤니티 실제 배포 실측: Docker 컨테이너 3개로 자산 9대 관리, 자원 사용량 실측, 자산/계정/권한 모델, 웹 터미널과 Koko SSH, 감사와 세션 재생, 보안 강화와 백업 주의점.",
-    "alt": "서버 랙과 하나의 통제된 게이트웨이"
-   },
-   "ja": {
-    "title": "JumpServer 踏み台サーバー実測：資産9台を一つの入口で、ホームサーバーで7週間",
-    "summary": "JumpServer Community の実デプロイ実測：Docker 3コンテナで資産9台を管理、リソース使用量の実測、資産/アカウント/権限モデル、Webターミナルと Koko SSH、監査とセッション再生、セキュリティ強化とバックアップの注意点。",
-    "alt": "サーバーラックと一つの管理されたゲートウェイ"
-   },
-   "ru": {
-    "title": "JumpServer на практике: 9 активов за одним входом, 7 недель на домашнем сервере",
-    "summary": "Реальное развёртывание JumpServer Community: три Docker-контейнера и 9 активов, измеренное потребление ресурсов, модель активов/учётных записей/прав, веб-терминал и Koko SSH, аудит и воспроизведение сессий, усиление безопасности и резервное копирование.",
-    "alt": "Серверные стойки и один контролируемый шлюз"
-   }
   }
  },
  "tags": {
@@ -387,12 +365,6 @@
    "ko": "메시 VPN",
    "ja": "メッシュVPN",
    "ru": "Mesh VPN"
-  },
-  "jumpserver": {
-   "en": "JumpServer",
-   "ko": "JumpServer",
-   "ja": "JumpServer",
-   "ru": "JumpServer"
   }
  }
 }

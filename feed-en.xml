@@ -7,14 +7,6 @@
   <language>en</language>
   <atom:link href="https://cylater.cn/feed-en.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>JumpServer Bastion Host in Practice: 9 Assets Behind One Login, 7 Weeks on a Home Server</title>
-    <link>https://cylater.cn/posts/jumpserver-guide/?lang=en</link>
-    <guid isPermaLink="true">https://cylater.cn/posts/jumpserver-guide/?lang=en</guid>
-    <description>Real JumpServer Community deployment: three Docker containers managing 9 assets, measured resource use, asset/account/permission model, web terminal and Koko SSH, audit and session replay, hardening and backup pitfalls.</description>
-    <category>Security</category>
-    <pubDate>Thu, 31 Dec 2026 09:00:00 +0800</pubDate>
-  </item>
-  <item>
     <title>NeoHeberg Free VPS in France, Hands-On: $0, IPv6-Only, and I Use It for Monitoring</title>
     <link>https://cylater.cn/posts/neoheberg-free-vps-review/?lang=en</link>
     <guid isPermaLink="true">https://cylater.cn/posts/neoheberg-free-vps-review/?lang=en</guid>

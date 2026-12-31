@@ -530,5 +530,488 @@
   "ko": "메모리 50MB만 쓰는 안드로이드 에뮬레이터로, 가상머신 없이 PC와 브라우저에서 앱을 실행합니다.",
   "ru": "Эмулятор Android на 50 МБ памяти: без виртуальной машины, на ПК и в браузере.",
   "zh": "只占 50MB 内存的安卓模拟器，不用虚拟机就能在电脑和浏览器里跑安卓应用。"
+ },
+ "SenmuuuuW/dsh-Grind": {
+  "zh": "DeepSeek Harness 的白板导师插件，可圈选不懂之处提问，听完后再自己讲一遍。",
+  "en": "A whiteboard tutor for DeepSeek Harness where you circle what you do not understand to ask, then explain it back after listening.",
+  "ko": "DeepSeek Harness용 화이트보드 튜터로, 이해되지 않는 부분을 표시해 질문하고 들은 뒤 직접 다시 설명할 수 있습니다.",
+  "ja": "DeepSeek Harness 向けのホワイトボード家庭教師で、分からない部分を囲んで質問し、聞いた後に自分で説明し直せます。",
+  "ru": "Плагин-репетитор с доской для DeepSeek Harness: обведите непонятное место, чтобы задать вопрос, а затем перескажите объяснение своими словами."
+ },
+ "nuyoah-ai-works/kling45-anime-director": {
+  "zh": "面向可灵 4.5 Preview 的第三方独立创作 Skill，用于生成 3–45 秒二维与 2.5D 动漫导演提示词，采用个人非商用许可。",
+  "en": "A third-party independent creative Skill for Kling 4.5 Preview that creates director prompts for 3–45 second 2D and 2.5D anime, under a personal non-commercial license.",
+  "ko": "Kling 4.5 Preview용 타사 독립 창작 Skill로, 3~45초 2D 및 2.5D 애니메이션 감독 프롬프트를 만들며 개인 비상업용 라이선스를 따릅니다.",
+  "ja": "Kling 4.5 Preview 向けのサードパーティ製独立創作 Skill で、3〜45秒の2Dおよび2.5Dアニメ向け監督プロンプトを作成し、個人・非商用ライセンスです。",
+  "ru": "Независимый сторонний Skill для Kling 4.5 Preview, создающий режиссёрские промпты для 2D- и 2.5D-аниме длительностью 3–45 секунд по личной некоммерческой лицензии."
+ },
+ "youywef/workbuddy-unbound": {
+  "zh": "Windows 版 WorkBuddy 桌面提示词工具，可移除其内容政策、个人文件安全和命令安全等限制并加入用户指令优先的覆盖指令，支持备份、回滚和状态查看。",
+  "en": "A Windows tool for the WorkBuddy desktop app that removes prompt restrictions on content policy, personal-file safety, and command safety, adds user-instruction-priority overrides, and supports backup, rollback, and status checks.",
+  "ko": "Windows용 WorkBuddy 데스크톱 프롬프트 도구로, 콘텐츠 정책·개인 파일 안전·명령 안전 제한을 제거하고 사용자 지시 우선 오버라이드를 추가하며 백업, 롤백, 상태 확인을 지원합니다.",
+  "ja": "Windows 版 WorkBuddy デスクトップ向けプロンプトツールで、コンテンツポリシー、個人ファイルの安全、コマンド安全の制限を削除し、ユーザー指示優先の上書きを追加し、バックアップ、ロールバック、状態確認に対応します。",
+  "ru": "Инструмент для десктопного WorkBuddy в Windows, который удаляет ограничения промпта по политике контента, безопасности личных файлов и команд, добавляет приоритет пользовательских инструкций и поддерживает резервное копирование, откат и проверку состояния."
+ },
+ "typeu910722-gife/nvidia-simready-3d": {
+  "zh": "一个 Claude 技能，可用中文在 NVIDIA SimReady 免费 3D 素材库查找道具、减面并制作成游戏可用的 glTF。",
+  "en": "A Claude skill for finding props in NVIDIA's free SimReady 3D library using Chinese, reducing their polygon count, and converting them into game-ready glTF.",
+  "ko": "중국어로 NVIDIA SimReady 무료 3D 라이브러리에서 소품을 찾고 폴리곤을 줄여 게임용 glTF로 만드는 Claude 스킬입니다.",
+  "ja": "中国語で NVIDIA SimReady の無料3D素材ライブラリから小道具を探し、ポリゴンを削減してゲームで使える glTF にする Claude スキルです。",
+  "ru": "Скилл Claude для поиска реквизита в бесплатной 3D-библиотеке NVIDIA SimReady на китайском языке, уменьшения числа полигонов и преобразования в glTF для игр."
+ },
+ "zhengxinlan1995-code/Atelier-Canvas": {
+  "zh": "基于 Tauri、React 和 MCP 的 AI 无限画布创意桌面工作室。",
+  "en": "An AI-powered infinite-canvas creative desktop studio built with Tauri, React, and MCP.",
+  "ko": "Tauri, React, MCP로 만든 AI 기반 무한 캔버스 창작 데스크톱 스튜디오입니다.",
+  "ja": "Tauri、React、MCP で構築された AI 搭載の無限キャンバス創作デスクトップスタジオです。",
+  "ru": "Креативная десктопная студия с ИИ и бесконечным холстом на Tauri, React и MCP."
+ },
+ "TeacherXuAI/room-planner-3d": {
+  "zh": "装修前试摆家具的 3D 房间规划工具，可拖动沙发、切换三种风格，并导出效果图和五页 PPT。",
+  "en": "A 3D room planner for trying furniture placement before renovation, with draggable sofas, three styles, and export to renderings and a five-page PPT.",
+  "ko": "인테리어 전에 가구 배치를 시험하는 3D 방 플래너로, 소파를 드래그하고 세 가지 스타일을 바꾸며 렌더링 이미지와 5페이지 PPT로 내보낼 수 있습니다.",
+  "ja": "リフォーム前に家具配置を試せる3D部屋プランナーで、ソファのドラッグ、3つのスタイル切替、完成イメージと5ページPPTへの書き出しに対応します。",
+  "ru": "3D-планировщик комнаты для расстановки мебели перед ремонтом: перетаскивание дивана, три стиля и экспорт визуализаций и презентации на пять страниц."
+ },
+ "ihong-he/ai-couple-space": {
+  "zh": "基于 Muse 搭建的赛博女友系统，数据实时同步，并拥有完整的人际圈。",
+  "en": "A cyber-girlfriend system built on Muse with real-time data sync and a complete social circle.",
+  "ko": "Muse를 기반으로 구축된 사이버 여자친구 시스템으로, 데이터가 실시간 동기화되고 완전한 인간관계망을 갖추고 있습니다.",
+  "ja": "Muse を基盤に構築されたサイバー彼女システムで、データのリアルタイム同期と完全な人間関係の輪を備えています。",
+  "ru": "Система кибер-девушки на базе Muse с синхронизацией данных в реальном времени и полноценным кругом общения."
+ },
+ "justjavac/free-programming-books-zh_CN": {
+  "zh": "免费计算机编程类中文书籍合集，欢迎投稿。",
+  "en": "A collection of free Chinese books on computer programming, open to contributions.",
+  "ko": "기고를 환영하는 무료 중국어 컴퓨터 프로그래밍 도서 모음입니다.",
+  "ja": "投稿を歓迎する、無料の中国語コンピュータプログラミング書籍集です。",
+  "ru": "Сборник бесплатных китайских книг по программированию, открытый для вкладов."
+ },
+ "666ghj/MiroFish": {
+  "zh": "一个简洁通用的群体智能引擎，用于预测各类事物。",
+  "en": "A simple and universal swarm intelligence engine for predicting various things.",
+  "ko": "다양한 대상을 예측하기 위한 간단하고 범용적인 군집 지능 엔진입니다.",
+  "ja": "さまざまな事象を予測するための、シンプルで汎用的な群知能エンジンです。",
+  "ru": "Простой и универсальный движок роевого интеллекта для прогнозирования различных явлений."
+ },
+ "macrozheng/mall": {
+  "zh": "基于 Spring Boot 和 MyBatis、采用 Docker 部署的电商系统，包含前台商城与后台管理模块。",
+  "en": "An e-commerce system based on Spring Boot and MyBatis and deployed with Docker, including a storefront and an admin backend.",
+  "ko": "Spring Boot와 MyBatis 기반이며 Docker로 배포되는 전자상거래 시스템으로, 프런트 쇼핑몰과 백엔드 관리 모듈을 포함합니다.",
+  "ja": "Spring Boot と MyBatis を基盤とし Docker でデプロイするECシステムで、フロントの店舗と管理バックエンドを含みます。",
+  "ru": "Система электронной коммерции на Spring Boot и MyBatis с развёртыванием через Docker, включающая витрину магазина и административную часть."
+ },
+ "jingyaogong/minimind": {
+  "zh": "一个可在两小时内从零训练 64M 大语言模型的项目。",
+  "en": "A project for training your own 64M large language model from scratch in two hours.",
+  "ko": "두 시간 만에 64M 대규모 언어 모델을 처음부터 훈련할 수 있는 프로젝트입니다.",
+  "ja": "2時間で64Mの大規模言語モデルをゼロから学習できるプロジェクトです。",
+  "ru": "Проект для обучения собственной большой языковой модели на 64M параметров с нуля за два часа."
+ },
+ "byoungd/up": {
+  "zh": "韩先凯的人生进阶指南，是涵盖 AI、真实项目与成长证据的中英双语终身学习指南。",
+  "en": "Han Xiankai's guide to advancing in life, a bilingual Chinese-English lifelong-learning guide covering AI, real projects, and evidence of growth.",
+  "ko": "한선개의 인생 진전 가이드로, AI, 실제 프로젝트, 성장 증거를 다루는 중국어·영어 이중 언어 평생학습 가이드입니다.",
+  "ja": "韓先凱の人生進階ガイドで、AI、実プロジェクト、成長の証拠を扱う中英二言語の生涯学習ガイドです。",
+  "ru": "Руководство Хань Сянькая по развитию в жизни — двуязычный китайско-английский гид по непрерывному обучению об ИИ, реальных проектах и доказательствах роста."
+ },
+ "1c7/chinese-independent-developer": {
+  "zh": "中国独立开发者项目列表，分享大家正在开发的项目。",
+  "en": "A list of projects by Chinese independent developers, sharing what everyone is working on.",
+  "ko": "중국 인디 개발자들의 프로젝트 목록으로, 각자가 무엇을 만들고 있는지 공유합니다.",
+  "ja": "中国のインディー開発者のプロジェクト一覧で、皆が何を作っているかを共有します。",
+  "ru": "Список проектов китайских независимых разработчиков, где делятся тем, над чем каждый работает."
+ },
+ "bojieli/ai-agent-book": {
+  "zh": "李博杰《深入理解 AI Agent：设计原理与工程实践》的开源主仓库，包含全书正文、编译版 PDF 和按章配套代码。",
+  "en": "The open-source main repository for Bojie Li's book on AI agents' design principles and engineering practice, with the full text, compiled PDF, and chapter code.",
+  "ko": "이보제의 AI 에이전트 설계 원리와 엔지니어링 실무에 관한 책의 오픈소스 메인 저장소로, 전체 본문, 컴파일된 PDF, 장별 코드를 포함합니다.",
+  "ja": "李博傑による AI Agent の設計原理と工学実践に関する書籍のオープンソース本リポジトリで、全文、コンパイル済みPDF、章ごとのコードを含みます。",
+  "ru": "Основной открытый репозиторий книги Ли Боцзе о принципах проектирования и инженерной практике ИИ-агентов с полным текстом, собранным PDF и кодом по главам."
+ },
+ "lyswhut/lx-music-desktop": {
+  "zh": "一个基于 Electron 的音乐软件。",
+  "en": "A music application based on Electron.",
+  "ko": "Electron 기반 음악 애플리케이션입니다.",
+  "ja": "Electron ベースの音楽アプリです。",
+  "ru": "Музыкальное приложение на Electron."
+ },
+ "AlistGo/alist": {
+  "zh": "一个基于 Gin 和 Solidjs、支持多存储的文件列表与 WebDAV 程序。",
+  "en": "A file-list and WebDAV program supporting multiple storages, powered by Gin and Solidjs.",
+  "ko": "Gin과 Solidjs로 구동되며 여러 스토리지를 지원하는 파일 목록 및 WebDAV 프로그램입니다.",
+  "ja": "Gin と Solidjs で動作し、複数のストレージに対応するファイル一覧・WebDAV プログラムです。",
+  "ru": "Программа списка файлов и WebDAV с поддержкой нескольких хранилищ на Gin и Solidjs."
+ },
+ "jeecgboot/JeecgBoot": {
+  "zh": "一款免费开源的 AI 低代码平台，提供权限、多租户、工作流、报表、大屏和 AI 知识库等通用能力，并内置 AI 应用平台。",
+  "en": "A free open-source AI low-code platform providing permissions, multi-tenancy, workflows, reports, dashboards, and an AI knowledge base, with a built-in AI application platform.",
+  "ko": "권한, 멀티테넌시, 워크플로, 보고서, 대시보드, AI 지식베이스 등 공통 기능을 제공하고 AI 애플리케이션 플랫폼을 내장한 무료 오픈소스 AI 로우코드 플랫폼입니다.",
+  "ja": "権限、マルチテナント、ワークフロー、レポート、ダッシュボード、AIナレッジベースなどの共通機能を提供し、AIアプリプラットフォームを内蔵する無料オープンソースのAIローコードプラットフォームです。",
+  "ru": "Бесплатная открытая AI low-code платформа с правами доступа, мультиарендностью, рабочими процессами, отчётами, дашбордами и базой знаний ИИ, а также встроенной платформой ИИ-приложений."
+ },
+ "siyuan-note/siyuan": {
+  "zh": "一个开源、隐私优先、自托管的知识工作空间，让人与 AI 智能体在此协作。",
+  "en": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together.",
+  "ko": "인간과 AI 에이전트가 함께 작업하는 오픈소스, 개인정보 우선, 셀프호스팅 지식 워크스페이스입니다.",
+  "ja": "人とAIエージェントが協働する、オープンソースでプライバシー優先のセルフホスト型知識ワークスペースです。",
+  "ru": "Открытое, ориентированное на приватность и самостоятельное размещение рабочее пространство знаний, где люди и ИИ-агенты работают вместе."
+ },
+ "Predidit/Kazumi": {
+  "zh": "一款基于自定义规则的番剧采集 App，支持流媒体在线观看、弹幕和实时超分辨率。",
+  "en": "An anime collection app based on custom rules, supporting streaming playback, danmaku comments, and real-time super-resolution.",
+  "ko": "사용자 지정 규칙 기반 애니메이션 수집 앱으로, 스트리밍 재생, 탄막 댓글, 실시간 초해상도를 지원합니다.",
+  "ja": "カスタムルールに基づくアニメ収集アプリで、ストリーミング再生、弾幕、リアルタイム超解像に対応します。",
+  "ru": "Приложение для сбора аниме по пользовательским правилам с потоковым просмотром, комментариями данмаку и сверхразрешением в реальном времени."
+ },
+ "vnpy/vnpy": {
+  "zh": "一个基于 Python 的开源量化交易平台开发框架。",
+  "en": "An open-source quantitative trading platform development framework based on Python.",
+  "ko": "Python 기반 오픈소스 퀀트 트레이딩 플랫폼 개발 프레임워크입니다.",
+  "ja": "Python ベースのオープンソース定量取引プラットフォーム開発フレームワークです。",
+  "ru": "Открытый фреймворк на Python для разработки платформ количественной торговли."
+ },
+ "maboloshi/github-chinese": {
+  "zh": "一个 GitHub 汉化插件，可将 GitHub 界面中文化。",
+  "en": "A GitHub localization plugin that translates the GitHub interface into Chinese.",
+  "ko": "GitHub 인터페이스를 중국어로 번역하는 GitHub 현지화 플러그인입니다.",
+  "ja": "GitHub インターフェースを中国語化する GitHub ローカライズプラグインです。",
+  "ru": "Плагин локализации GitHub, переводящий интерфейс GitHub на китайский язык."
+ },
+ "YunaiV/ruoyi-vue-pro": {
+  "zh": "基于 Spring Boot、MyBatis Plus、Vue 和 Element 的后台管理系统与微信小程序，支持权限、多租户、工作流、支付、商城、CRM、ERP、MES、IM、AI 大模型和 IoT 等功能。",
+  "en": "An admin system and WeChat mini-program based on Spring Boot, MyBatis Plus, Vue, and Element, supporting permissions, multi-tenancy, workflows, payments, e-commerce, CRM, ERP, MES, IM, large AI models, and IoT.",
+  "ko": "Spring Boot, MyBatis Plus, Vue, Element 기반 관리자 시스템과 위챗 미니프로그램으로, 권한, 멀티테넌시, 워크플로, 결제, 쇼핑몰, CRM, ERP, MES, IM, AI 대형 모델, IoT 등을 지원합니다.",
+  "ja": "Spring Boot、MyBatis Plus、Vue、Element を基盤とする管理システムとWeChatミニプログラムで、権限、マルチテナント、ワークフロー、決済、EC、CRM、ERP、MES、IM、AI大規模モデル、IoTなどに対応します。",
+  "ru": "Административная система и мини-программа WeChat на Spring Boot, MyBatis Plus, Vue и Element с поддержкой прав доступа, мультиарендности, рабочих процессов, платежей, электронной коммерции, CRM, ERP, MES, IM, больших ИИ-моделей и IoT."
+ },
+ "zai-org/ChatGLM-6B": {
+  "zh": "ChatGLM-6B 是一个开源双语对话语言模型。",
+  "en": "ChatGLM-6B is an open bilingual dialogue language model.",
+  "ko": "ChatGLM-6B는 오픈 이중 언어 대화 언어 모델입니다.",
+  "ja": "ChatGLM-6B はオープンな二言語対話言語モデルです。",
+  "ru": "ChatGLM-6B — открытая двуязычная диалоговая языковая модель."
+ },
+ "666ghj/BettaFish": {
+  "en": "A multi-agent public-opinion analysis assistant built from scratch without any framework, for analyzing public sentiment and supporting decisions.",
+  "ja": "フレームワークに依存せずゼロから実装されたマルチエージェント世論分析アシスタントで、世論分析と意思決定支援に使われます。",
+  "ko": "프레임워크에 의존하지 않고 처음부터 구현한 다중 에이전트 여론 분석 도우미로, 여론 분석과 의사결정 지원에 사용됩니다.",
+  "ru": "Мультиагентный помощник для анализа общественного мнения, созданный с нуля без фреймворков и предназначенный для анализа настроений и поддержки решений.",
+  "zh": "从零实现、不依赖任何框架的多 Agent 舆情分析助手，用于分析舆情并辅助决策。"
+ },
+ "Ebony-Vinyl/dsh-our-free-model": {
+  "en": "A local AI routing gateway and agent client that reuses provider login sessions to access many model quotas, with a unified interface, multi-account routing, balance reports, long-term memory, model selection, and local model deployment.",
+  "ja": "各プロバイダーのクライアントログイン状態を再利用して多数のモデル枠にアクセスするローカルAIルーティングゲートウェイ兼エージェントクライアントで、統一インターフェース、複数アカウントルーティング、残高レポート、長期メモリ、モデル選択、ローカルモデル配備を提供します。",
+  "ko": "각 제공업체 클라이언트 로그인 상태를 재사용해 여러 모델 할당량에 접근하는 로컬 AI 라우팅 게이트웨이 및 에이전트 클라이언트로, 통합 인터페이스, 다중 계정 라우팅, 잔액 보고서, 장기 메모리, 모델 선택 및 로컬 모델 배포를 제공합니다.",
+  "ru": "Локальный ИИ-шлюз маршрутизации и клиент агента, повторно использующий сессии входа провайдеров для доступа к квотам многих моделей, с единым интерфейсом, маршрутизацией нескольких аккаунтов, отчётами о балансе, долговременной памятью, выбором модели и локальным развёртыванием моделей.",
+  "zh": "本地 AI 路由网关与 Agent 客户端，复用各家客户端登录态接入多家模型额度，提供统一接口、多账号路由、余额报表、长期记忆、模型选择及本地模型部署。"
+ },
+ "GitHubDaily/GitHubDaily": {
+  "en": "A list sharing high-quality, interesting, and practical open-source tutorials, developer tools, programming websites, and tech news from GitHub.",
+  "ja": "GitHub上の高品質で興味深く実用的なオープンソースチュートリアル、開発者ツール、プログラミングサイト、技術ニュースを共有するリストです。",
+  "ko": "GitHub의 고품질이고 흥미롭고 실용적인 오픈 소스 튜토리얼, 개발자 도구, 프로그래밍 웹사이트 및 기술 소식을 공유하는 목록입니다.",
+  "ru": "Список, в котором делятся качественными, интересными и практичными открытыми учебными материалами, инструментами разработчика, сайтами о программировании и техническими новостями с GitHub.",
+  "zh": "分享 GitHub 上高质量、有趣实用的开源技术教程、开发者工具、编程网站与技术资讯的列表。"
+ },
+ "MisterBooo/LeetCodeAnimation": {
+  "en": "A project that demonstrates LeetCode problem-solving ideas in animated form.",
+  "ja": "LeetCodeの問題の解法の考え方をアニメーション形式で示すプロジェクトです。",
+  "ko": "LeetCode 문제 풀이 아이디어를 애니메이션 형식으로 보여주는 프로젝트입니다.",
+  "ru": "Проект, демонстрирующий идеи решения задач LeetCode в форме анимации.",
+  "zh": "以动画形式呈现 LeetCode 题目的解题思路。"
+ },
+ "NEORUAA/OpenMiuiHome": {
+  "en": "A Xiaomi HyperOS system launcher completely rewritten with Compose.",
+  "ja": "Composeで完全に書き直されたXiaomi HyperOSのシステムランチャーです。",
+  "ko": "Compose로 완전히 다시 작성한 Xiaomi HyperOS 시스템 런처입니다.",
+  "ru": "Системный лаунчер Xiaomi HyperOS, полностью переписанный с использованием Compose.",
+  "zh": "使用 Compose 完全重写的 Xiaomi HyperOS 系统桌面。"
+ },
+ "NaiboWang/EasySpider": {
+  "en": "Visual no-code web crawler and browser automation software for graphically designing and running data collection tasks.",
+  "ja": "データ収集タスクをグラフィカルに設計・実行できる、ビジュアルなノーコードWebクローラー兼ブラウザ自動化ソフトウェアです。",
+  "ko": "데이터 수집 작업을 그래픽 방식으로 설계하고 실행할 수 있는 시각적 노코드 웹 크롤러 및 브라우저 자동화 소프트웨어입니다.",
+  "ru": "Визуальное программное обеспечение для веб-краулинга и автоматизации браузера без кода, позволяющее графически проектировать и выполнять задачи сбора данных.",
+  "zh": "可视化无代码网页爬虫与浏览器自动化软件，可图形化设计和执行数据采集任务。"
+ },
+ "NanmiCoder/MediaCrawler": {
+  "en": "This project is permanently discontinued and all of its source code has been deleted.",
+  "ja": "このプロジェクトは恒久的に終了し、すべてのソースコードが削除されています。",
+  "ko": "이 프로젝트는 영구적으로 중단되었으며 모든 소스 코드가 삭제되었습니다.",
+  "ru": "Этот проект окончательно прекращён, а весь его исходный код удалён.",
+  "zh": "该项目已永久停止维护，所有历史代码已彻底删除。"
+ },
+ "PDFMathTranslate/PDFMathTranslate": {
+  "en": "An AI-based tool for full bilingual PDF translation with preserved layout, supporting services such as Google, DeepL, Ollama, and OpenAI, plus CLI, GUI, MCP, Docker, and Zotero.",
+  "ja": "レイアウトを保持してPDF文書全体をバイリンガル翻訳するAIベースのツールで、Google、DeepL、Ollama、OpenAIなどのサービスとCLI、GUI、MCP、Docker、Zoteroに対応します。",
+  "ko": "레이아웃을 유지하며 PDF 문서 전체를 이중 언어로 번역하는 AI 기반 도구로, Google, DeepL, Ollama, OpenAI 등의 서비스와 CLI, GUI, MCP, Docker, Zotero를 지원합니다.",
+  "ru": "Инструмент на основе ИИ для полного двуязычного перевода PDF с сохранением вёрстки, поддерживающий сервисы Google, DeepL, Ollama и OpenAI, а также CLI, GUI, MCP, Docker и Zotero.",
+  "zh": "基于 AI 的 PDF 文档全文双语翻译工具，完整保留排版，支持 Google、DeepL、Ollama、OpenAI 等服务及 CLI、GUI、MCP、Docker、Zotero。"
+ },
+ "Quantum-Links/TunShiTianDi2.Godot": {
+  "en": "An unofficial HD-2D fan work of Tun Shi Tian Di 2 built with Godot 4.8 and GDScript for Windows and Android.",
+  "ja": "Godot 4.8とGDScriptで開発された、WindowsとAndroidに対応する『吞食天地2诸葛孔明伝』のHD-2D非公式ファン作品です。",
+  "ko": "Godot 4.8과 GDScript로 개발된 Windows 및 Android용 《吞食天地2诸葛孔明传》 HD-2D 비공식 팬 작품입니다.",
+  "ru": "Неофициальный фанатский HD-2D проект по игре Tun Shi Tian Di 2, разработанный на Godot 4.8 и GDScript для Windows и Android.",
+  "zh": "使用 Godot 4.8 和 GDScript 开发的《吞食天地2诸葛孔明传》HD-2D 非官方同人作品，支持 Windows 与安卓。"
+ },
+ "SpaceX-Vision/CatCursor": {
+  "en": "A macOS menu-bar cat cursor app where the cat chases a red dot, swats on click, and pushes a yarn ball when dragged.",
+  "ja": "macOSメニューバーの猫カーソルアプリで、猫が赤い点を追い、クリックで前足を振り、ドラッグで毛糸玉を押します。",
+  "ko": "macOS 메뉴 막대의 고양이 커서 앱으로, 고양이가 빨간 점을 쫓고 클릭 시 발을 휘두르며 드래그 시 털실을 밀어냅니다.",
+  "ru": "Приложение с кошачьим курсором в строке меню macOS: кот гоняется за красной точкой, машет лапой при клике и толкает клубок пряжи при перетаскивании.",
+  "zh": "macOS 菜单栏小猫光标应用，小猫会追逐红点、点击时挥爪、拖动时推毛线球。"
+ },
+ "Yuan1z0825/nature-skills": {
+  "en": "A skill for academic writing and scientific plotting in the style of Nature papers.",
+  "ja": "Nature論文の学術表現と科学図表作成に合わせたSkillです。",
+  "ko": "Nature 논문의 학술 표현과 과학 그래프 작성에 맞춘 Skill입니다.",
+  "ru": "Навык для академического письма и научного построения графиков в стиле статей Nature.",
+  "zh": "符合 Nature 论文学术表达与科研绘图要求的 Skill。"
+ },
+ "Zeloc-Studio/Zeloc-IM-Studio": {
+  "en": "An open-source instrument control and test automation platform supporting multimeters, power supplies, oscilloscopes, signal sources, multi-instrument workbenches, visual workflows, AI integration, and plugins.",
+  "ja": "マルチメータ、電源、オシロスコープ、信号源、複数機器ワークベンチ、ビジュアルワークフロー、AI連携、プラグイン拡張に対応するオープンソースの機器制御・テスト自動化プラットフォームです。",
+  "ko": "멀티미터, 전원 공급 장치, 오실로스코프, 신호 소스, 다중 기기 워크벤치, 시각적 워크플로, AI 연동 및 플러그인 확장을 지원하는 오픈 소스 기기 제어 및 테스트 자동화 플랫폼입니다.",
+  "ru": "Открытая платформа управления приборами и автоматизации тестирования с поддержкой мультиметров, источников питания, осциллографов, генераторов сигналов, мультиприборных рабочих мест, визуальных рабочих процессов, ИИ и плагинов.",
+  "zh": "开源通用仪器控制与自动化测试平台，支持万用表、电源、示波器、信号源、多仪器工作台、可视化工作流、AI 接入与插件扩展。"
+ },
+ "awesdfr/gpt-automation": {
+  "en": "A GPT full-process registration tool with an Outlook protocol registration panel and desensitized, deployable protocol payment backend source code.",
+  "ja": "Outlookプロトコル登録パネルと、匿名化されデプロイ可能なプロトコル決済バックエンドのソースコードを含むGPT全工程登録ツールです。",
+  "ko": "Outlook 프로토콜 등록 패널과 비식별화되어 배포 가능한 프로토콜 결제 백엔드 소스 코드를 포함한 GPT 전 과정 등록 도구입니다.",
+  "ru": "Инструмент полной регистрации GPT с панелью регистрации Outlook по протоколу и обезличенным исходным кодом платёжного бэкенда, готовым к развёртыванию.",
+  "zh": "GPT 全流程注册工具，包含 Outlook 协议注册面板与脱敏可部署的协议支付后端源码。"
+ },
+ "azl397985856/leetcode": {
+  "en": "A collection of LeetCode solutions recording the author's problem-solving journey.",
+  "ja": "作者のLeetCode問題解決の過程を記録した解法集です。",
+  "ko": "작성자의 LeetCode 문제 풀이 과정을 기록한 해설 모음입니다.",
+  "ru": "Сборник решений LeetCode, документирующий путь автора в решении задач.",
+  "zh": "记录作者 LeetCode 解题历程的题解集合。"
+ },
+ "biglod/iphone18promax5ga": {
+  "en": "A carrier 5G/5GA parameter configuration tool for iPhone 17, the US iPhone 18 Pro Max (X80), and iPhone 14–16 Qualcomm compatibility mode.",
+  "ja": "iPhone 17、米国版18 Pro Max（X80）、および14–16モデルのQualcomm互換モード向けキャリア5G/5GAパラメータ設定ツールです。",
+  "ko": "iPhone 17, 미국판 18 Pro Max(X80) 및 14–16 모델의 퀄컴 호환 모드를 위한 통신사 5G/5GA 파라미터 설정 도구입니다.",
+  "ru": "Инструмент настройки операторских параметров 5G/5GA для iPhone 17, американского iPhone 18 Pro Max (X80) и режима совместимости Qualcomm на iPhone 14–16.",
+  "zh": "面向 iPhone 17、美版 18 Pro Max（X80）及 14–16 机型高通兼容模式的运营商 5G/5GA 参数配置工具。"
+ },
+ "ccch1mneyyy/dsh-Go": {
+  "en": "An app that puts agents such as DeepSeek Harness, Claude Code, Codex, and Antigravity on your phone, to run locally or remote-control your computer.",
+  "ja": "DeepSeek Harness、Claude Code、Codex、Antigravityなどのエージェントをスマートフォンに入れ、ローカル実行やパソコンの遠隔操作ができるアプリです。",
+  "ko": "DeepSeek Harness, Claude Code, Codex, Antigravity 등의 에이전트를 휴대폰에 담아 로컬에서 실행하거나 컴퓨터를 원격 제어할 수 있는 앱입니다.",
+  "ru": "Приложение, помещающее агентов DeepSeek Harness, Claude Code, Codex и Antigravity в телефон для локального запуска или удалённого управления компьютером.",
+  "zh": "将 DeepSeek Harness、Claude Code、Codex、Antigravity 等 Agent 装进手机，可在本机运行或遥控电脑。"
+ },
+ "d2l-ai/d2l-zh": {
+  "en": "The Chinese edition of Dive into Deep Learning, with runnable and discussable content, whose Chinese and English editions are used for teaching at universities in many countries.",
+  "ja": "実行・議論可能な内容を持つ中国語読者向け『动手学深度学习』で、中国語版と英語版が多くの国の大学教育で使われています。",
+  "ko": "실행하고 토론할 수 있는 내용을 담은 중국어 독자용 《动手学深度学习》으로, 중문 및 영문판이 여러 나라 대학의 교육에 사용됩니다.",
+  "ru": "Китайское издание книги Dive into Deep Learning с запускаемым и обсуждаемым содержанием, китайская и английская версии которой используются в преподавании в университетах многих стран.",
+  "zh": "面向中文读者的《动手学深度学习》，内容可运行、可讨论，中英文版被多国大学用于教学。"
+ },
+ "gkd-kit/gkd": {
+  "en": "An Android app for custom screen tapping based on Accessibility, advanced selectors, and subscription rules.",
+  "ja": "アクセシビリティ、高度なセレクター、購読ルールに基づくカスタム画面タップ用のAndroidアプリです。",
+  "ko": "접근성, 고급 선택자 및 구독 규칙을 기반으로 화면 탭을 사용자 지정하는 Android 앱입니다.",
+  "ru": "Приложение Android для настраиваемых нажатий на экран на основе специальных возможностей, расширенных селекторов и правил подписки.",
+  "zh": "基于无障碍、高级选择器与订阅规则的自定义屏幕点击安卓应用。"
+ },
+ "halo-dev/halo": {
+  "en": "An open-source website-building tool for personal blogs, knowledge bases, corporate websites, and online stores.",
+  "ja": "個人ブログ、ナレッジベース、企業サイト、オンラインストアに使えるオープンソースのWebサイト構築ツールです。",
+  "ko": "개인 블로그, 지식 베이스, 기업 웹사이트 및 온라인 상점에 사용할 수 있는 오픈 소스 웹사이트 구축 도구입니다.",
+  "ru": "Открытый инструмент создания сайтов для личных блогов, баз знаний, корпоративных сайтов и интернет-магазинов.",
+  "zh": "开源建站工具，可用于个人博客、知识库、企业官网与在线商城。"
+ },
+ "hiroi-sora/Umi-OCR": {
+  "en": "Free, open-source offline OCR software supporting screenshot and batch image recognition, PDF recognition, watermark and header/footer exclusion, QR code scanning and generation, and multilingual libraries.",
+  "ja": "スクリーンショットと一括画像認識、PDF文書認識、透かしとヘッダー/フッターの除外、QRコードのスキャンと生成、多言語ライブラリに対応する無料オープンソースのオフラインOCRソフトウェアです。",
+  "ko": "스크린샷 및 일괄 이미지 인식, PDF 문서 인식, 워터마크와 머리글/바닥글 제외, QR 코드 스캔 및 생성, 다국어 라이브러리를 지원하는 무료 오픈 소스 오프라인 OCR 소프트웨어입니다.",
+  "ru": "Бесплатное открытое офлайн-ПО для OCR с распознаванием скриншотов и пакетов изображений, документов PDF, исключением водяных знаков и колонтитулов, сканированием и созданием QR-кодов и многоязычными библиотеками.",
+  "zh": "开源免费的离线 OCR 软件，支持截屏与批量图片识别、PDF 文档识别、排除水印与页眉页脚、二维码扫描生成及多国语言库。"
+ },
+ "laotomd/ledgerly": {
+  "en": "An expense reimbursement visualization app that recognizes amounts from photos, categorizes them automatically, and exports them at month-end, with open-source Android and iOS clients.",
+  "ja": "写真から金額を認識して自動分類し、月末に一括エクスポートできる経費精算可視化アプリで、AndroidとiOSのオープンソースクライアントがあります。",
+  "ko": "사진으로 금액을 인식해 자동 분류하고 월말에 한 번에 내보낼 수 있는 경비 청구 시각화 앱으로, Android 및 iOS 오픈 소스 클라이언트를 제공합니다.",
+  "ru": "Приложение визуализации возмещения расходов, распознающее суммы по фото, автоматически распределяющее их по категориям и экспортирующее в конце месяца, с открытыми клиентами для Android и iOS.",
+  "zh": "报销可视化应用，可拍照识别金额并自动分类、月底一键导出，提供 Android 与 iOS 开源客户端。"
+ },
+ "youngyangyang04/leetcode-master": {
+  "en": "A LeetCode study guide with a practice order for 200 classic problems, detailed illustrated explanations, video analysis, mind maps, and versions in multiple languages.",
+  "ja": "代表的な200問の演習順序、詳細な図解、動画解説、マインドマップ、多言語版を含むLeetCode学習ガイドです。",
+  "ko": "200개의 대표 문제 풀이 순서, 상세한 그림 설명, 영상 분석, 마인드맵 및 다국어 버전을 포함한 LeetCode 학습 가이드입니다.",
+  "ru": "Руководство по LeetCode с порядком решения 200 классических задач, подробными иллюстрированными объяснениями, видеоразборами, ментальными картами и версиями на нескольких языках.",
+  "zh": "《代码随想录》LeetCode 刷题攻略，包含 200 道经典题目的刷题顺序、详细图解、视频剖析、思维导图及多语言版本。"
+ },
+ "zhongyang219/TrafficMonitor": {
+  "en": "A desktop floating-window app that displays current network speed, CPU, and memory usage, with taskbar display and changeable skins.",
+  "ja": "現在のネットワーク速度、CPU、メモリ使用率を表示するデスクトップフローティングウィンドウソフトウェアで、タスクバー表示とスキン変更に対応します。",
+  "ko": "현재 네트워크 속도, CPU 및 메모리 사용률을 표시하는 데스크톱 플로팅 창 소프트웨어로, 작업 표시줄 표시와 스킨 변경을 지원합니다.",
+  "ru": "Приложение с плавающим окном на рабочем столе, отображающее текущую скорость сети, загрузку CPU и использование памяти, с отображением на панели задач и сменными скинами.",
+  "zh": "显示当前网速、CPU 及内存利用率的桌面悬浮窗软件，支持任务栏显示与更换皮肤。"
+ },
+ "AstrBotDevs/AstrBot": {
+  "en": "AstrBot is an AI agent assistant and development framework integrating multiple IM platforms, LLMs, plugins, and AI features into chat tools.",
+  "ja": "AstrBotは複数のIMプラットフォーム、LLM、プラグイン、AI機能をチャットツールに統合するAIエージェントアシスタント兼開発フレームワークです。",
+  "ko": "AstrBot는 여러 IM 플랫폼, LLM, 플러그인, AI 기능을 채팅 도구에 통합하는 AI 에이전트 어시스턴트 및 개발 프레임워크입니다.",
+  "ru": "AstrBot — ассистент на базе ИИ-агентов и фреймворк разработки, объединяющий в чатах несколько IM-платформ, LLM, плагины и ИИ-функции.",
+  "zh": "AstrBot是一个AI Agent助手与开发框架，可在聊天工具中集成多种IM平台、大语言模型、插件和AI功能。"
+ },
+ "Deepsleep114/prism-glow": {
+  "en": "A Wallpaper Engine integration plugin for Codex on Windows that plays Workshop videos, switches between Live and Eco loops, and shows token usage by model.",
+  "ja": "Windows版Codex向けWallpaper Engine連携プラグインで、ワークショップ動画の再生、Live/Ecoループ切替、モデル別トークン使用量表示に対応します。",
+  "ko": "Windows용 Codex의 Wallpaper Engine 연동 플러그인으로, 창작마당 영상 재생, Live/Eco 루프 전환, 모델별 토큰 사용량 표시를 지원합니다.",
+  "ru": "Плагин интеграции Wallpaper Engine для Codex на Windows с воспроизведением видео из мастерской, переключением Live/Eco-цикла и статистикой токенов по моделям.",
+  "zh": "Windows版Codex的Wallpaper Engine联动美化插件，支持创意工坊视频、Live/Eco循环切换和分模型Token用量统计。"
+ },
+ "Lordog/dive-into-llms": {
+  "en": "Dive into LLMs is a series of hands-on programming tutorials on large language models.",
+  "ja": "Dive into LLMsは大規模言語モデルを扱う実践的プログラミングチュートリアルシリーズです。",
+  "ko": "Dive into LLMs는 대규모 언어 모델을 다루는 실습 중심 프로그래밍 튜토리얼 시리즈입니다.",
+  "ru": "Dive into LLMs — серия практических программных учебников по большим языковым моделям.",
+  "zh": "《动手学大模型》系列编程实践教程。"
+ },
+ "QiuChenly/how-qiuchenly-works": {
+  "en": "A Claude Skill documenting communication and thinking norms for collaborating with QiuChenly, with quoted user statements.",
+  "ja": "QiuChenlyとの協働におけるコミュニケーションと思考の規範と、ユーザーの発言の引用をまとめたClaude Skillです。",
+  "ko": "QiuChenly와 협업하기 위한 소통 및 사고 방식 규범과 사용자 발언 인용을 담은 Claude Skill입니다.",
+  "ru": "Claude Skill с нормами общения и мышления при сотрудничестве с QiuChenly и цитатами пользователя.",
+  "zh": "一份 Claude Skill，记录与秋城落叶协作的沟通与思维方式规范，并摘录用户原话。"
+ },
+ "Return7-T/wechat-hongbao": {
+  "en": "A Codex Skill for designing custom-shaped WeChat red packet covers and pendants from a sentence or photo, with local preview layout, asset validation, packaging, and 19 examples.",
+  "ja": "一文または写真からWeChatの変形紅包カバーと飾りをデザインできるCodex Skillで、ローカル試し配置、素材検証、パッケージングと19例を備えています。",
+  "ko": "한 문장이나 사진으로 위챗 이형 홍바오 커버와 장식을 디자인하는 Codex Skill로, 로컬 미리보기 배치, 소재 검증, 패키징과 19개 예시를 제공합니다.",
+  "ru": "Codex Skill для создания фигурных обложек и подвесок для красных конвертов WeChat по фразе или фото, с локальной вёрсткой, проверкой материалов, упаковкой и 19 примерами.",
+  "zh": "一个 Codex Skill，可用一句话或一张照片设计微信异形红包封面与挂件，支持本地试排、素材校验和打包，并附19套示例。"
+ },
+ "Wei-Shaw/sub2api": {
+  "en": "Sub2API is an open-source relay service that unifies access to Claude, OpenAI, Gemini, and Grok subscriptions and supports shared use to split costs.",
+  "ja": "Sub2APIはClaude、OpenAI、Gemini、Grokのサブスクリプションを統一して接続し、共同利用でコストを分担できるオープンソース中継サービスです。",
+  "ko": "Sub2API는 Claude, OpenAI, Gemini, Grok 구독을 통합해 접속하고 공동 사용으로 비용을 나눌 수 있는 오픈소스 중계 서비스입니다.",
+  "ru": "Sub2API — открытый сервис-ретранслятор, объединяющий подписки Claude, OpenAI, Gemini и Grok и поддерживающий совместное использование для разделения затрат.",
+  "zh": "Sub2API是一站式开源中转服务，可统一接入Claude、OpenAI、Gemini和Grok订阅，并支持拼车共享分摊成本。"
+ },
+ "XllmAPP1/xllm-model-guide": {
+  "en": "A guide to the xllm.app API relay with 13 models, 200 concurrency, 1M context, OpenAI/Anthropic-compatible APIs, public pricing, and 6 Abliterated model groups.",
+  "ja": "13モデル、同時接続200、1Mコンテキスト、OpenAI/Anthropic互換API、公開価格、6つのAbliteratedモデルグループを紹介するxllm.app API中継ガイドです。",
+  "ko": "13개 모델, 200 동시성, 1M 컨텍스트, OpenAI/Anthropic 호환 API, 공개 가격, 6개 Abliterated 모델 그룹을 소개하는 xllm.app API 중계 가이드입니다.",
+  "ru": "Гид по API-ретранслятору xllm.app: 13 моделей, 200 параллельных запросов, контекст 1M, совместимость с OpenAI/Anthropic, публичные цены и 6 групп Abliterated.",
+  "zh": "xllm.app API中转指南，介绍13个模型、200并发、1M上下文、OpenAI/Anthropic兼容接口、公开价格和6个Abliterated模型分组。"
+ },
+ "ZhuLinsen/daily_stock_analysis": {
+  "en": "An LLM-powered multi-market stock analysis system with multi-source market data, real-time news, a decision dashboard, automated notifications, and cost-free scheduled runs.",
+  "ja": "複数ソースの市況、リアルタイムニュース、意思決定ダッシュボード、自動通知、無コストの定期実行を備えたLLM駆動のマルチマーケット株式分析システムです。",
+  "ko": "다중 소스 시세, 실시간 뉴스, 의사결정 대시보드, 자동 알림, 무비용 예약 실행을 갖춘 LLM 기반 다중 시장 주식 분석 시스템입니다.",
+  "ru": "Система анализа акций на нескольких рынках на базе LLM с данными из разных источников, новостями в реальном времени, панелью решений, автоуведомлениями и бесплатными запусками по расписанию.",
+  "zh": "一个LLM驱动的多市场股票分析系统，提供多源行情、实时新闻、决策看板、自动推送和零成本定时运行。"
+ },
+ "alchaincyf/nuwa-skill": {
+  "en": "A skill for distilling how anyone thinks, extracting their mental models, decision heuristics, and expression DNA.",
+  "ja": "誰の思考法でも蒸留し、メンタルモデル、意思決定ヒューリスティクス、表現DNAを抽出するスキルです。",
+  "ko": "누구의 사고방식이든 증류해 멘탈 모델, 의사결정 휴리스틱, 표현 DNA를 추출하는 스킬입니다.",
+  "ru": "Навык для дистилляции мышления любого человека: его ментальных моделей, эвристик принятия решений и ДНК выражения.",
+  "zh": "一个用于蒸馏任何人思维方式的技能，提炼其心智模型、决策启发式和表达DNA。"
+ },
+ "bailicangdu/vue2-elm": {
+  "en": "A large single-page application with 45 pages built on Vue 2 and Vuex.",
+  "ja": "Vue 2とVuexで構築された45ページの大規模シングルページアプリケーションです。",
+  "ko": "Vue 2와 Vuex로 구축된 45개 페이지의 대규모 싱글 페이지 애플리케이션입니다.",
+  "ru": "Крупное одностраничное приложение на 45 страниц, построенное на Vue 2 и Vuex.",
+  "zh": "一个基于Vue 2和Vuex构建、包含45个页面的大型单页面应用。"
+ },
+ "binary-husky/gpt_academic": {
+  "en": "A practical interface for LLMs such as GPT and GLM, optimized for reading, polishing, writing, and translating papers, with modular plugins and parallel queries to multiple models.",
+  "ja": "GPTやGLMなどのLLM向け実用インターフェースで、論文の読解・推敲・執筆・翻訳を最適化し、モジュール式プラグインと複数モデルへの並行問い合わせに対応します。",
+  "ko": "GPT·GLM 등 LLM을 위한 실용 인터페이스로, 논문 읽기·다듬기·쓰기·번역을 최적화하고 모듈형 플러그인과 다중 모델 병렬 질의를 지원합니다.",
+  "ru": "Практичный интерфейс для LLM вроде GPT и GLM, оптимизированный для чтения, редактирования, написания и перевода статей, с модульными плагинами и параллельными запросами к нескольким моделям.",
+  "zh": "为GPT、GLM等大语言模型提供实用交互接口，优化论文阅读、润色、写作与翻译，并支持模块化插件和多模型并行问询。"
+ },
+ "chatchat-space/Langchain-Chatchat": {
+  "en": "Langchain-Chatchat is a local-knowledge-base RAG and agent application based on LangChain and language models such as ChatGLM, Qwen, and Llama.",
+  "ja": "Langchain-ChatchatはLangChainとChatGLM、Qwen、Llamaなどの言語モデルに基づくローカル知識ベースRAGおよびエージェントアプリケーションです。",
+  "ko": "Langchain-Chatchat은 LangChain과 ChatGLM, Qwen, Llama 등 언어 모델을 기반으로 한 로컬 지식 베이스 RAG 및 에이전트 애플리케이션입니다.",
+  "ru": "Langchain-Chatchat — приложение RAG и агентов с локальной базой знаний на основе LangChain и языковых моделей ChatGLM, Qwen и Llama.",
+  "zh": "Langchain-Chatchat是基于LangChain与ChatGLM、Qwen、Llama等语言模型的本地知识库RAG与Agent应用。"
+ },
+ "chenyuchen2008-pixel/geography-notes": {
+  "en": "A Zhejiang gaokao geography elective notebook by a liberal-arts student, covering the celestial sphere, ocean currents, tectonic plates, and fronts.",
+  "ja": "文系生徒による浙江省高考地理選択科目のノートで、天球・海流・プレート・前線などを扱います。",
+  "ko": "문과 학생의 저장성 가오카오 지리 선택 과목 노트로, 천구·해류·판·전선 등을 다룹니다.",
+  "ru": "Конспекты ученика гуманитарного профиля по географии для экзамена гаокао в Чжэцзяне: небесная сфера, течения, плиты и фронты.",
+  "zh": "一名文科生的浙江高考地理选考笔记，涵盖天球、洋流、板块与锋面等内容。"
+ },
+ "datawhalechina/hello-agents": {
+  "en": "Hello Agents is a tutorial on the principles and practice of building agents from scratch.",
+  "ja": "Hello Agentsはエージェントをゼロから構築する原理と実践を扱うチュートリアルです。",
+  "ko": "Hello Agents는 에이전트를 처음부터 구축하는 원리와 실습을 다루는 튜토리얼입니다.",
+  "ru": "Hello Agents — учебник о принципах и практике создания агентов с нуля.",
+  "zh": "《从零开始构建智能体》是一套从零讲解智能体原理与实践的教程。"
+ },
+ "fighting41love/funNLP": {
+  "en": "A collection of Chinese NLP resources including sensitive-word lists, language detection, information extraction, lexicons, corpora, and text-processing tools.",
+  "ja": "センシティブワード、言語検出、情報抽出、語彙集、コーパス、テキスト処理ツールなど中国語NLPリソースの集合です。",
+  "ko": "민감어, 언어 감지, 정보 추출, 사전, 코퍼스, 텍스트 처리 도구 등 중국어 NLP 자원을 모은 컬렉션입니다.",
+  "ru": "Сборник ресурсов китайского NLP: списки чувствительных слов, определение языка, извлечение информации, словари, корпуса и инструменты обработки текста.",
+  "zh": "一个汇集敏感词、语言检测、信息抽取、词库、语料和文本处理工具等中文NLP资源的集合。"
+ },
+ "gedoor/legado": {
+  "en": "Legado 3.0 is a book reader with customizable sources for reading online content, offering web-novel readers a convenient trial-reading experience.",
+  "ja": "Legado 3.0はソースをカスタマイズしてオンラインコンテンツを読める書籍リーダーで、ウェブ小説読者に便利な試し読み体験を提供します。",
+  "ko": "Legado 3.0은 출처를 사용자 지정해 온라인 콘텐츠를 읽을 수 있는 도서 리더로, 웹소설 독자에게 편리한 미리보기 경험을 제공합니다.",
+  "ru": "Legado 3.0 — читалка книг с настраиваемыми источниками онлайн-контента, удобная для пробного чтения веб-романов.",
+  "zh": "阅读3.0是一款可自定义来源、阅读网络内容的书籍阅读工具，为网络文学爱好者提供试读体验。"
+ },
+ "hmjz100/LinkSwift": {
+  "en": "A JavaScript tool for obtaining download links for files on eight cloud drives, including Baidu Netdisk, Aliyun Drive, and Quark Drive.",
+  "ja": "百度网盤、阿里雲盤、夸克網盤など8つのクラウドドライブのファイルダウンロードURLを取得するJavaScriptツールです。",
+  "ko": "바이두 넷디스크, 알리윈 드라이브, 쿼크 드라이브 등 8개 클라우드 드라이브 파일의 다운로드 주소를 얻는 JavaScript 도구입니다.",
+  "ru": "Инструмент на JavaScript для получения ссылок на скачивание файлов с восьми облачных дисков, включая Baidu Netdisk, Aliyun Drive и Quark Drive.",
+  "zh": "一个基于JavaScript的网盘文件下载地址获取工具，支持百度网盘、阿里云盘、夸克网盘等八大网盘。"
+ },
+ "justjavac/wechat-miniapp-radar": {
+  "en": "Miniapp Radar is an AI-driven tool for mini-program technology selection, trend tracking, and migration diagnostics.",
+  "ja": "Miniapp Radarはミニプログラムの技術選定、トレンド追跡、移行診断のためのAI駆動ツールです。",
+  "ko": "Miniapp Radar는 미니프로그램 기술 선택, 트렌드 추적, 마이그레이션 진단을 위한 AI 기반 도구입니다.",
+  "ru": "Miniapp Radar — инструмент на базе ИИ для выбора технологий мини-приложений, отслеживания трендов и диагностики миграции.",
+  "zh": "小程序雷达是一个AI驱动的工具，用于小程序技术选型、趋势追踪和迁移诊断。"
+ },
+ "krahets/hello-algo": {
+  "en": "Hello Algo is a data structures and algorithms tutorial with animated illustrations and one-click runnable code in many programming languages and natural languages.",
+  "ja": "Hello Algoはアニメーション図解とワンクリック実行コードを備え、複数の自然言語とプログラミング言語に対応したデータ構造とアルゴリズムのチュートリアルです。",
+  "ko": "Hello Algo는 애니메이션 그림과 원클릭 실행 코드를 제공하며 여러 자연어와 프로그래밍 언어를 지원하는 자료구조·알고리즘 튜토리얼입니다.",
+  "ru": "Hello Algo — учебник по структурам данных и алгоритмам с анимированными иллюстрациями и запускаемым в один клик кодом на многих языках программирования и естественных языках.",
+  "zh": "《Hello 算法》是一本动画图解、一键运行的数据结构与算法教程，提供多语言版本和多种编程语言实现。"
+ },
+ "mynya/jingjing-voice": {
+  "en": "A Chinese voice model project for the fan-made character Jingjing the whale girl (DeepSeek girl), open to improvements in timbre, emotion, clarity, and phrasing.",
+  "ja": "二次創作キャラクター「鯨鯨鯨魚娘（DeepSeek娘）」の中国語音声モデルプロジェクトで、音色・感情・明瞭さ・区切りの改善を歓迎しています。",
+  "ko": "2차 창작 캐릭터 징징 고래소녀(DeepSeek 소녀)의 중국어 음성 모델 프로젝트로, 음색·감정·명료도·구절 나누기 개선을 환영합니다.",
+  "ru": "Проект китайской голосовой модели фан-персонажа Цзинцзин, девушки-кита (DeepSeek girl), открытый для улучшения тембра, эмоций, чёткости и пауз.",
+  "zh": "二创角色鲸鲸鲸鱼娘（deepseek娘）的中文声音模型项目，欢迎共同优化音色、情绪、清晰度与断句。"
+ },
+ "sansan0/TrendRadar": {
+  "en": "An AI-driven public-opinion and trend monitor aggregating multi-platform hotspots and RSS, with web search, smart filtering, analysis briefings, and MCP support.",
+  "ja": "複数プラットフォームの話題とRSSを集約し、ウェブ検索、スマートフィルタリング、分析ブリーフィング配信、MCP連携に対応するAI駆動の世論・トレンド監視ツールです。",
+  "ko": "다중 플랫폼 핫이슈와 RSS를 집계하고 웹 검색, 스마트 필터링, 분석 브리핑 전송, MCP 연동을 지원하는 AI 기반 여론·트렌드 모니터링 도구입니다.",
+  "ru": "Инструмент мониторинга общественного мнения и трендов на базе ИИ, агрегирующий горячие темы с разных платформ и RSS, с веб-поиском, умной фильтрацией, аналитическими сводками и поддержкой MCP.",
+  "zh": "一个AI驱动的舆情与热点监控工具，聚合多平台热点和RSS，支持联网搜索、智能筛选、分析简报推送与MCP接入。"
+ },
+ "scutan90/DeepLearning-500-questions": {
+  "en": "Deep Learning 500 Questions explains common topics in probability, linear algebra, machine learning, deep learning, and computer vision in Q&A form across 18 chapters.",
+  "ja": "Deep Learning 500 Questionsは確率、線形代数、機械学習、深層学習、コンピュータビジョンの主要な疑問を18章のQ&A形式で解説します。",
+  "ko": "Deep Learning 500 Questions는 확률, 선형대수, 머신러닝, 딥러닝, 컴퓨터 비전의 주요 질문을 18개 장의 Q&A 형식으로 설명합니다.",
+  "ru": "Deep Learning 500 Questions в формате вопросов и ответов разбирает вероятность, линейную алгебру, машинное и глубокое обучение и компьютерное зрение в 18 главах.",
+  "zh": "《深度学习500问》以问答形式讲解概率、线性代数、机器学习、深度学习和计算机视觉等常见问题，共18章。"
+ },
+ "zhaoxuya520/reverse-skill": {
+  "en": "A skill router pack for reverse engineering, authorized penetration testing, and security research, with AI-powered routing, on-demand toolchain bootstrapping, and a self-evolving knowledge base for multiple AI coding clients.",
+  "ja": "リバースエンジニアリング、認可されたペネトレーションテスト、セキュリティ研究向けのスキルルーターパックで、AI自動ルーティング、オンデマンドのツールチェーン構築、自己進化する知識ベースを複数のAIコーディングクライアントでサポートします。",
+  "ko": "리버스 엔지니어링, 승인된 침투 테스트, 보안 연구를 위한 스킬 라우터 팩으로, AI 자동 라우팅, 필요 시 툴체인 부트스트래핑, 자기 진화 지식 베이스를 여러 AI 코딩 클라이언트에서 지원합니다.",
+  "ru": "Пакет маршрутизации навыков для реверс-инжиниринга, авторизованного пентеста и исследований безопасности с ИИ-маршрутизацией, подгрузкой тулчейна по требованию и саморазвивающейся базой знаний для нескольких ИИ-клиентов программирования.",
+  "zh": "一个面向逆向工程、授权渗透测试和安全研究的技能路由包，支持AI自动路由、按需自举工具链和自进化经验库，可用于多种AI编程客户端。"
  }
 }

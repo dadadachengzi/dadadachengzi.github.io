@@ -372,7 +372,7 @@ function apply(lang){
   if(ogu&&canon)ogu.setAttribute('content',canon.getAttribute('href'));
   var ui=window.__ui();
   document.querySelectorAll('[data-i18n]').forEach(function(el){
-    var k=el.getAttribute('data-i18n');if(ui[k])el.textContent=ui[k];});
+    var k=el.getAttribute('data-i18n');if(ui[k]!==undefined)el.textContent=ui[k];});
   var tt=document.getElementById('theme-toggle');
   if(tt&&ui.theme)tt.setAttribute('aria-label',ui.theme);
   document.querySelectorAll('.lang-switch button').forEach(function(b){

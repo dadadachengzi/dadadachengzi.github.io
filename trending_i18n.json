@@ -1,10 +1,10 @@
 {
  "521xueweihan/HelloGitHub": {
-  "en": "A Chinese monthly magazine sharing interesting, beginner-friendly open-source projects on GitHub.",
-  "ja": "GitHubの面白くて入門しやすいオープンソースを紹介する中国語月刊誌です。",
-  "ko": "GitHub의 재미있고 입문하기 좋은 오픈소스 프로젝트를 소개하는 중국어 월간지입니다.",
-  "ru": "Китайский ежемесячник об интересных и доступных новичкам проектах на GitHub.",
-  "zh": "分享 GitHub 上有趣、入门级开源项目的中文月刊。"
+  "zh": "分享 GitHub 上有趣、入门级的开源项目。",
+  "en": "Shares interesting, entry-level open-source projects on GitHub.",
+  "ko": "GitHub의 재미있고 입문하기 좋은 오픈소스 프로젝트를 소개합니다.",
+  "ja": "GitHubの面白くて入門しやすいオープンソースプロジェクトを紹介します。",
+  "ru": "Рассказывает об интересных и доступных новичкам проектах на GitHub."
  },
  "996icu/996.ICU": {
   "en": "The landmark repo protesting the 996 work schedule, where developers star to show their stance.",

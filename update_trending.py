@@ -24,7 +24,7 @@ Daily cron flow for new entries:
        python3 ~/workspace/blog/build.py
        python3 ~/workspace/custom-connectors/custom.github-blog/bin/push_blog.py "Add trending intros in 5 languages"
 """
-import json, os, re, subprocess, sys, urllib.parse, urllib.request, urllib.error
+import json, os, re, subprocess, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -33,12 +33,24 @@ CST = timezone(timedelta(hours=8))
 PUSH = os.path.expanduser("~/workspace/custom-connectors/custom.github-blog/bin/push_blog.py")
 
 
-def fetch(query, per_page):
+_USE_TOKEN = False
+_LAST_FETCH = 0.0
+
+
+def fetch(query, per_page, page=1):
+    global _USE_TOKEN, _LAST_FETCH
+    # Pace search requests to stay under the authenticated search limit
+    # (30/min); the Chinese list merges many keyword queries.
+    wait = 2.1 - (time.time() - _LAST_FETCH)
+    if wait > 0:
+        time.sleep(wait)
+    _LAST_FETCH = time.time()
     url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode(
-        {"q": query, "sort": "stars", "order": "desc", "per_page": per_page})
+        {"q": query, "sort": "stars", "order": "desc",
+         "per_page": per_page, "page": page})
     headers = {"Accept": "application/vnd.github+json",
                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "cylater-blog"}
-    for use_token in (False, True):
+    for use_token in ((True,) if _USE_TOKEN else (False, True)):
         req = urllib.request.Request(url, headers=headers)
         if use_token:
             sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
@@ -53,6 +65,8 @@ def fetch(query, per_page):
                   file=sys.stderr)
             if e.code not in (403, 429):
                 raise
+            if not use_token:
+                _USE_TOKEN = True  # unauthenticated search quota exhausted
     raise RuntimeError(f"GitHub API failed for query: {query}")
 
 
@@ -124,26 +138,58 @@ def main():
 
     now = datetime.now(CST)
     week_ago = (now - timedelta(days=7)).strftime("%Y-%m-%d")
-    # Chinese list definition: repo description contains >=4 CJK characters
-    # (Chinese-language project). GitHub Search has no natural-language
-    # filter, so merge several common Chinese keyword queries in:description
-    # and filter by CJK count locally, then rank by stars.
+    # Chinese list definition: repo description contains Chinese -- at
+    # least 10 CJK characters, or 7+ CJK making up >=30% of the letters
+    # (short Chinese descriptions like "100天从新手到大师"; bilingual
+    # descriptions from Chinese teams such as AstrBot pass on count alone,
+    # no ratio requirement). English-only descriptions are excluded even
+    # for Chinese projects. Archived repos are excluded. GitHub Search
+    # has no natural-language filter, so merge many common Chinese keyword
+    # queries in:description (paginated), filter locally, rank by stars.
     def is_chinese(item):
+        if item.get("archived"):
+            return False
         desc = item.get("description") or ""
-        return len(re.findall(r"[\u4e00-\u9fff]", desc)) >= 4
-    def fetch_chinese(extra, min_stars, limit):
+        cjk = len(re.findall(r"[\u4e00-\u9fff]", desc))
+        if cjk >= 10:
+            return True
+        if cjk < 7:
+            return False
+        letters = cjk + len(re.findall(r"[A-Za-z]", desc))
+        return letters > 0 and cjk / letters >= 0.3
+    ZH_KEYWORDS = ("中文", "开源", "的", "工具", "教程", "项目", "学习",
+                   "开发", "系统", "平台", "框架", "指南", "面试", "技术",
+                   "资源", "数据", "模型", "应用", "服务", "管理", "免费",
+                   "中国", "代码", "算法", "智能", "网站", "客户端",
+                   "服务器", "数据库", "网络", "安全", "游戏", "视频",
+                   "音乐", "阅读", "笔记", "文档", "翻译", "助手", "插件",
+                   "天", "新手", "书籍", "博客", "自动", "生成", "分析")
+    def fetch_chinese(extra, min_stars, limit, pages):
         merged = {}
-        for kw in ("中文", "开源", "的", "工具", "教程", "项目"):
-            for item in fetch(f"{kw} in:description {extra} stars:>{min_stars}", 100):
-                if is_chinese(item):
-                    merged[item["full_name"]] = item
+        for kw in ZH_KEYWORDS:
+            for page in range(1, pages + 1):
+                items = fetch(f"{kw} in:description {extra} stars:>{min_stars}",
+                              100, page=page)
+                for item in items:
+                    if is_chinese(item):
+                        merged[item["full_name"]] = item
+                if len(items) < 100:
+                    break
+                # Results are star-sorted: once a page ends below the
+                # current cut-off, deeper pages cannot enter the list.
+                if len(merged) >= limit:
+                    cutoff = sorted((i["stargazers_count"]
+                                     for i in merged.values()),
+                                    reverse=True)[limit - 1]
+                    if items[-1]["stargazers_count"] < cutoff:
+                        break
         ranked = sorted(merged.values(), key=lambda i: -i["stargazers_count"])
         return ranked[:limit]
     try:
         weekly = fetch(f"created:>{week_ago} stars:>50", 20)
         top = fetch("stars:>1000", 50)
-        zh_weekly = fetch_chinese(f"created:>{week_ago}", 10, 20)
-        zh_top = fetch_chinese("", 1000, 50)
+        zh_weekly = fetch_chinese(f"created:>{week_ago}", 10, 20, pages=2)
+        zh_top = fetch_chinese("", 1000, 50, pages=3)
     except Exception as e:
         print("ERROR: fetch failed, keeping old data:", e, file=sys.stderr)
         sys.exit(1)

@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GitHub 热门项目排行榜：本周新星 + 总榜 Top 50，每日更新 | CYLater</title>
-<meta name="description" content="GitHub 热门项目排行榜，每天自动更新：近 7 天新建项目 star 排行与全站总榜 Top 50，含项目简介、语言、star 与 fork 数。"><meta name="robots" content="noindex, follow">
+<meta name="description" content="GitHub 热门项目排行榜，每天自动更新：近 7 天新建项目 star 排行与全站总榜 Top 50，含项目简介、语言、star 与 fork 数。">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://blog.cylater.cn/github-trending/">
-<link rel="alternate" type="application/rss+xml" title="CYLater RSS" href="https://blog.cylater.cn/feed.xml">
+
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS (中文)" href="https://blog.cylater.cn/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS (English)" href="https://blog.cylater.cn/feed-en.xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GitHub 热门项目排行榜：本周新星 + 总榜 Top 50，每日更新 | CYLater">
 <meta property="og:description" content="GitHub 热门项目排行榜，每天自动更新：近 7 天新建项目 star 排行与全站总榜 Top 50，含项目简介、语言、star 与 fork 数。">
@@ -815,25 +818,62 @@ function apply(lang){
   if(tt&&ui.theme)tt.setAttribute('aria-label',ui.theme);
   document.querySelectorAll('.lang-switch button').forEach(function(b){
     b.classList.toggle('active',b.getAttribute('data-lang')===lang);});
+  /* Keep internal navigation on the stable ?lang= entry for non-default
+     languages, so shared/indexed URLs carry the language explicitly. */
+  document.querySelectorAll('a[href^="/"]').forEach(function(a){
+    var href=a.getAttribute('href');
+    if(!href||href.indexOf('//')===0)return;
+    if(/[.](xml|txt|jpg|jpeg|png|webp|svg|ico)([?#]|$)/.test(href))return;
+    var base=href.split('?')[0].split('#')[0];
+    a.setAttribute('href',lang==='zh'?base:base+'?lang='+lang);});
   document.dispatchEvent(new CustomEvent('langchange',{detail:{lang:lang}}));
+  initAdsAfterLanguage(lang);
 }
-window.__setLang=function(lang){try{localStorage.setItem('cylater-lang',lang);}catch(e){}apply(lang);
+/* Ad code must only initialise AFTER the final language version is applied
+   (so reviewers, crawlers and readers see the same version) and, for
+   EEA/UK/Switzerland visitors, only after CMP consent incl. Google
+   Purpose 1. No publisher ID yet: this is a deliberate no-op placeholder.
+   When AdSense is approved, load the ad script + Google CMP here, gated
+   on the consent state; never inject ads before this point. */
+var __adsLang=null;
+function initAdsAfterLanguage(lang){
+  if(__adsLang===lang)return;__adsLang=lang;
+  /* TODO(AdSense): if consent granted, initialise ads for `lang` here. */
+}
+window.__setLang=function(lang){
+  if(LANGS.indexOf(lang)<0)lang='zh';
+  try{localStorage.setItem('cylater-lang',lang);}catch(e){}
+  try{var u=new URL(location.href);
+    if(lang==='zh')u.searchParams.delete('lang');else u.searchParams.set('lang',lang);
+    history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  apply(lang);
   try{if(window.umami&&umami.track)umami.track('language-switch',{lang:lang});}catch(e){}};
+/* Priority: explicit ?lang= (stable, indexable entry; hreflang alternates
+   point here) > saved manual choice > navigator.language (+timezone)
+   > IP geolocation as fallback only, cached in localStorage. */
+var queryLang=null;
+try{queryLang=new URLSearchParams(location.search).get('lang');}catch(e){}
+if(queryLang&&LANGS.indexOf(queryLang)>=0){
+  try{localStorage.setItem('cylater-lang',queryLang);}catch(e){}
+  apply(queryLang);return;}
 var manual=null;try{manual=localStorage.getItem('cylater-lang');}catch(e){}
 if(manual&&LANGS.indexOf(manual)>=0){apply(manual);return;}
-apply(winner()||'zh');
-/* IP geolocation as a third signal; only overrides when it makes a clear winner */
+var navWinner=winner();
+apply(navWinner||'zh');
+if(navWinner)return; /* navigator.language decided: no IP lookup needed */
+/* IP geolocation fallback only; result cached so it runs at most once. */
 function ipCheck(cc){var l=countryLang(cc);if(!l)return;scores[l]+=2;
-  var w=winner();if(w&&w!==window.__lang)apply(w);}
-try{var cached=sessionStorage.getItem('cylater-cc');
+  var w=winner();if(w&&w!==window.__lang){
+    try{localStorage.setItem('cylater-lang',w);}catch(e){}apply(w);}}
+try{var cached=localStorage.getItem('cylater-cc');
   if(cached){ipCheck(cached);}
   else{
     var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},4000);
     fetch('https://api.ip.sb/geoip',{signal:ctrl.signal})
     .then(function(r){clearTimeout(timer);if(!r.ok)throw 0;return r.json();})
-    .then(function(d){var cc=d.country_code||'';try{sessionStorage.setItem('cylater-cc',cc);}catch(e){}ipCheck(cc);})
+    .then(function(d){var cc=d.country_code||'';try{localStorage.setItem('cylater-cc',cc);}catch(e){}ipCheck(cc);})
     .catch(function(){return fetch('https://ipapi.co/json/').then(function(r){return r.json();})
-      .then(function(d){ipCheck(d.country_code||'');});})
+      .then(function(d){var cc=d.country_code||'';try{localStorage.setItem('cylater-cc',cc);}catch(e){}ipCheck(cc);});})
     .catch(function(){});
   }}catch(e){}
 })();

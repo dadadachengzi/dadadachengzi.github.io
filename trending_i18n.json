@@ -1111,5 +1111,75 @@
   "ko": "GPT, DeepSeek 등 주요 모델 호출과 무료 할당량을 제공한다고 소개된 대형 모델 API 프로젝트입니다.",
   "ja": "GPTやDeepSeekなど主要モデルの呼び出しと無料枠を提供すると説明されている大規模モデルAPIプロジェクトです。",
   "ru": "Проект API больших моделей; в описании говорится о поддержке GPT, DeepSeek и других основных моделей с бесплатной квотой."
+ },
+ "mino-minomushi/NatuPy": {
+  "zh": "用 Python 从物理角度模拟自然的乳房运动。",
+  "en": "Simulates natural breast motion physics in Python.",
+  "ko": "Python으로 자연스러운 가슴 움직임의 물리를 시뮬레이션합니다.",
+  "ja": "Pythonで自然な乳揺れの物理を科学的にシミュレーションします。",
+  "ru": "Моделирует физику естественного движения груди на Python."
+ },
+ "farrashaykar/not-just-x": {
+  "zh": "面向各种媒介的反 AI 套话与人性化写作技能，支持英语和印尼语，中文、日语、韩语和法语为测试版，能去掉机器腔同时保留事实和个人语气。",
+  "en": "An anti-slop, humanizing writing skill for any medium in English and Indonesian, with beta Mandarin, Japanese, Korean and French, removing machine-made habits while keeping facts and voice.",
+  "ko": "모든 매체를 위한 AI 티 제거·인간화 글쓰기 스킬로, 영어와 인도네시아어를 지원하고 중국어·일본어·한국어·프랑스어는 베타이며, 사실과 목소리는 지키면서 기계적인 습관을 걷어냅니다.",
+  "ja": "あらゆる媒体向けのAIっぽさ除去・人間らしい文章化スキル。英語とインドネシア語に対応し、中国語・日本語・韓国語・フランス語はベータ版で、事実と声を保ちながら機械的な癖を取り除きます。",
+  "ru": "Навык против «ИИ-мусора» для любых текстов: английский и индонезийский, а китайский, японский, корейский и французский — в бете; убирает машинные привычки, сохраняя факты и голос автора."
+ },
+ "AffPapa/Kaban": {
+  "zh": "基于 WebKit 的 Mac 浏览器兼工作空间，每个窗口都是独立配置，Cookie、代理和密码互不干扰，还内置文档、表格、笔记和邮件。",
+  "en": "A WebKit-based Mac browser and workspace where every window is a separate profile with its own cookies, proxy and passwords, plus built-in documents, spreadsheets, notes and mail.",
+  "ko": "WebKit 기반 Mac 브라우저 겸 워크스페이스로, 모든 창이 쿠키·프록시·비밀번호가 분리된 독립 프로필이며 문서·스프레드시트·노트·메일도 내장되어 있습니다.",
+  "ja": "WebKitベースのMac用ブラウザ兼ワークスペース。各ウィンドウがCookie・プロキシ・パスワードを分けた独立プロファイルで、文書・表計算・ノート・メールも内蔵します。",
+  "ru": "Браузер и рабочее пространство для Mac на WebKit: каждое окно — отдельный профиль со своими cookie, прокси и паролями, плюс встроенные документы, таблицы, заметки и почта."
+ },
+ "xraymemory/shrooms.md": {
+  "zh": "一个给 AI Agent 用的提示词技能，借“迷幻”比喻重新组织已有上下文，帮卡壳的 Agent 冒出新想法。",
+  "en": "A prompt skill for AI agents that uses a psychedelic metaphor to recontextualize existing context and spark fresh ideas when an agent is stuck.",
+  "ko": "AI 에이전트를 위한 프롬프트 스킬로, 사이키델릭한 비유를 이용해 기존 맥락을 재구성하고 막힌 에이전트에게 새로운 아이디어를 떠올리게 합니다.",
+  "ja": "AIエージェント向けのプロンプトスキル。サイケデリックな比喩で既存の文脈を再構成し、行き詰まったエージェントに新しいアイデアを生ませます。",
+  "ru": "Промпт-навык для ИИ-агентов: через психоделическую метафору переосмысливает существующий контекст и помогает застрявшему агенту найти свежие идеи."
+ },
+ "anomalyco/bleed": {
+  "zh": "浏览器里的设计工具，排版、修图、实时着色器和代码都在同一块画布上，人和 Agent 都能用，免费且无需账号。",
+  "en": "A design tool in your browser with layout, photo editing, live shaders and code on one canvas, for people and agents alike; free, no account needed.",
+  "ko": "브라우저에서 쓰는 디자인 도구로, 레이아웃·사진 편집·실시간 셰이더·코드를 한 캔버스에 담아 사람과 에이전트 모두 쓸 수 있으며 무료이고 계정도 필요 없습니다.",
+  "ja": "ブラウザで使うデザインツール。レイアウト、写真編集、ライブシェーダー、コードを1枚のキャンバスにまとめ、人もエージェントも使えます。無料でアカウント不要です。",
+  "ru": "Инструмент дизайна в браузере: вёрстка, редактирование фото, живые шейдеры и код на одном холсте — для людей и агентов; бесплатно и без аккаунта."
+ },
+ "stlin256/paper-broadside": {
+  "zh": "开放的研究证据登记平台，口号是“岸舰导弹，向海军论文开炮”。",
+  "en": "An open registry of research evidence, billed as firing broadsides at naval papers.",
+  "ko": "개방형 연구 증거 등록 플랫폼으로, 해군 논문을 향해 포격을 가한다는 구호를 내세웁니다.",
+  "ja": "オープンな研究エビデンス登録プラットフォームで、「海軍論文へ砲撃」を掲げています。",
+  "ru": "Открытый реестр исследовательских доказательств с лозунгом «огонь по военно-морским статьям»."
+ },
+ "Ping-2o/lara-f2": {
+  "zh": "移植到 ANE 内核读写漏洞上的 lara 定制工具箱。",
+  "en": "The lara customization toolbox, ported to the ANE kernel read/write exploit.",
+  "ko": "ANE 커널 읽기/쓰기 익스플로잇으로 포팅된 lara 커스터마이징 도구 상자입니다.",
+  "ja": "ANEカーネルの読み書きエクスプロイトへ移植された、laraのカスタマイズ用ツールボックスです。",
+  "ru": "Набор инструментов lara для кастомизации, портированный на эксплойт чтения/записи ядра ANE."
+ },
+ "34306/jinsb": {
+  "zh": "一个给 iOS SpringBoard 和应用做注入的工具。",
+  "en": "An injection tool for iOS SpringBoard and apps.",
+  "ko": "iOS SpringBoard와 앱에 인젝션하는 도구입니다.",
+  "ja": "iOSのSpringBoardとアプリへインジェクションするツールです。",
+  "ru": "Инструмент для инжекта в iOS SpringBoard и приложения."
+ },
+ "KinGao294/voicedive": {
+  "zh": "开源的 macOS 语音控制工具，纯 Swift 约 2MB，动口就能操控 Mac、各类 AI Agent 以及微信、飞书，还带本机语音回话和记忆模块。",
+  "en": "Open-source voice control for macOS in about 2MB of Swift: drive your Mac, AI agents, WeChat and Feishu by voice, with on-device spoken replies and a memory module.",
+  "ko": "약 2MB의 순수 Swift로 만든 오픈소스 macOS 음성 제어 도구로, Mac과 각종 AI 에이전트, 위챗·페이슈를 목소리로 조작하고 기기 내 음성 응답과 메모리 모듈을 갖췄습니다.",
+  "ja": "約2MBの純Swift製オープンソースmacOS音声操作ツール。Macや各種AIエージェント、WeChat、Feishuを声で操り、端末内での音声返答とメモリモジュールも備えます。",
+  "ru": "Открытое голосовое управление macOS на чистом Swift (~2 МБ): управляйте Mac, ИИ-агентами, WeChat и Feishu голосом, с локальными голосовыми ответами и модулем памяти."
+ },
+ "GrowingGit/GitHub-Chinese-Top-Charts": {
+  "zh": "GitHub 中文项目排行榜，按语言分设软件和资料榜单，方便精准找到中文好项目。",
+  "en": "Rankings of Chinese-language GitHub projects, split by language into software and resource charts for finding good projects fast.",
+  "ko": "GitHub 중국어 프로젝트 랭킹으로, 언어별로 소프트웨어와 자료 차트를 나눠 좋은 중국어 프로젝트를 정확히 찾을 수 있게 합니다.",
+  "ja": "GitHubの中国語プロジェクトランキング。言語ごとにソフトウェアと資料のランキングを分け、良い中国語プロジェクトを的確に見つけられます。",
+  "ru": "Рейтинги китайских проектов на GitHub: по языкам разделены на чарты программного обеспечения и материалов, чтобы быстро находить хорошие проекты."
  }
 }

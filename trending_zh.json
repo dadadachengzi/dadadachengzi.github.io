@@ -157,5 +157,15 @@
  "PKUFlyingPig/cs-self-learning": "计算机自学指南。",
  "xingshaocheng/architect-awesome": "后端架构师技术图谱。",
  "chinese-poetry/chinese-poetry": "中华古诗词数据库，简介称收录唐宋两朝近一万四千位诗人、接近 5.5 万首唐诗和 26 万首宋诗，以及两宋词人词作。",
- "chatanywhere/GPT_API_free": "大模型 API 项目，简介称支持调用 GPT、DeepSeek 等主流模型，并提供免费额度。"
+ "chatanywhere/GPT_API_free": "大模型 API 项目，简介称支持调用 GPT、DeepSeek 等主流模型，并提供免费额度。",
+ "mino-minomushi/NatuPy": "用 Python 从物理角度模拟自然的乳房运动。",
+ "farrashaykar/not-just-x": "面向各种媒介的反 AI 套话与人性化写作技能，支持英语和印尼语，中文、日语、韩语和法语为测试版，能去掉机器腔同时保留事实和个人语气。",
+ "AffPapa/Kaban": "基于 WebKit 的 Mac 浏览器兼工作空间，每个窗口都是独立配置，Cookie、代理和密码互不干扰，还内置文档、表格、笔记和邮件。",
+ "xraymemory/shrooms.md": "一个给 AI Agent 用的提示词技能，借“迷幻”比喻重新组织已有上下文，帮卡壳的 Agent 冒出新想法。",
+ "anomalyco/bleed": "浏览器里的设计工具，排版、修图、实时着色器和代码都在同一块画布上，人和 Agent 都能用，免费且无需账号。",
+ "stlin256/paper-broadside": "开放的研究证据登记平台，口号是“岸舰导弹，向海军论文开炮”。",
+ "Ping-2o/lara-f2": "移植到 ANE 内核读写漏洞上的 lara 定制工具箱。",
+ "34306/jinsb": "一个给 iOS SpringBoard 和应用做注入的工具。",
+ "KinGao294/voicedive": "开源的 macOS 语音控制工具，纯 Swift 约 2MB，动口就能操控 Mac、各类 AI Agent 以及微信、飞书，还带本机语音回话和记忆模块。",
+ "GrowingGit/GitHub-Chinese-Top-Charts": "GitHub 中文项目排行榜，按语言分设软件和资料榜单，方便精准找到中文好项目。"
 }

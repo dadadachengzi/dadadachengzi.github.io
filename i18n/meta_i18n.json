@@ -23,6 +23,12 @@
    "ko": "네트워크·DNS",
    "ja": "ネットワークとDNS",
    "ru": "Сети и DNS"
+  },
+  "self-hosting": {
+   "en": "Self-hosted",
+   "ko": "셀프호스팅",
+   "ja": "セルフホスト",
+   "ru": "Self-hosted"
   }
  },
  "posts": {
@@ -223,6 +229,28 @@
     "summary": "JumpServer, который больше года работает на маленьком домашнем сервере: три Docker-контейнера управляют 9 активами, сколько памяти он занимает, как устроены активы, аккаунты и авторизации, вход через веб-терминал и Koko, а также ловушки DOMAINS, открытых портов и SECRET_KEY.",
     "alt": "Иллюстрация серверных стоек за одним контролируемым шлюзом"
    }
+  },
+  "tinydroid-guide": {
+   "en": {
+    "title": "TinyDroid: Open Android Apps on Your Computer, No Emulator",
+    "summary": "TinyDroid doesn't emulate a phone — one process runs Android apps on your computer. I tried Coolapk, Weibo, Xiaohongshu and Douyin for real: current versions crash or go black; after downgrading, Weibo scrolls fine and Xiaohongshu stalls on its splash screen.",
+    "alt": "A phone floating over a computer desk"
+   },
+   "ko": {
+    "title": "TinyDroid: 에뮬레이터 없이 컴퓨터에서 안드로이드 앱 열기",
+    "summary": "TinyDroid는 휴대폰을 에뮬레이션하지 않고 프로세스 하나로 컴퓨터에서 안드로이드 앱을 돌립니다. 쿨안, 웨이보, 샤오홍슈, 더우인을 직접 써봤는데 최신 버전은 죽거나 검은 화면이었고, 구버전으로 내리니 웨이보는 잘 돌아가고 샤오홍슈는 시작 화면에서 멈췄습니다.",
+    "alt": "컴퓨터 책상 위에 떠 있는 휴대폰"
+   },
+   "ja": {
+    "title": "TinyDroid：エミュレータなしでパソコンからAndroidアプリを開く",
+    "summary": "TinyDroidはスマホをエミュレートせず、1つのプロセスでパソコン上にAndroidアプリを動かします。酷安、微博、小紅書、抖音を実際に試すと、最新版は落ちるか真っ黒で、旧版に下げると微博は読めて、小紅書は起動画面で止まりました。",
+    "alt": "パソコンのデスク上に浮かぶスマホ"
+   },
+   "ru": {
+    "title": "TinyDroid: Android-приложения на компьютере без эмулятора",
+    "summary": "TinyDroid не эмулирует телефон — один процесс запускает Android-приложения на компьютере. Я честно проверил Coolapk, Weibo, Xiaohongshu и Douyin: свежие версии падают или показывают чёрный экран, после отката Weibo листается, а Xiaohongshu зависает на заставке.",
+    "alt": "Телефон, парящий над компьютерным столом"
+   }
   }
  },
  "tags": {
@@ -393,6 +421,24 @@
    "ko": "JumpServer",
    "ja": "JumpServer",
    "ru": "JumpServer"
+  },
+  "tinydroid": {
+   "en": "TinyDroid",
+   "ko": "TinyDroid",
+   "ja": "TinyDroid",
+   "ru": "TinyDroid"
+  },
+  "android": {
+   "en": "Android",
+   "ko": "Android",
+   "ja": "Android",
+   "ru": "Android"
+  },
+  "emulator": {
+   "en": "Emulator",
+   "ko": "에뮬레이터",
+   "ja": "エミュレータ",
+   "ru": "Эмулятор"
   }
  }
 }

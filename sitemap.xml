@@ -9,6 +9,14 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/"/>
   </url>
+  <url><loc>https://cylater.cn/posts/tinydroid-guide/</loc><lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/posts/tinydroid-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cylater.cn/posts/tinydroid-guide/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://cylater.cn/posts/tinydroid-guide/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cylater.cn/posts/tinydroid-guide/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/posts/tinydroid-guide/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/posts/tinydroid-guide/"/>
+  </url>
   <url><loc>https://cylater.cn/posts/jumpserver-guide/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/posts/jumpserver-guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://cylater.cn/posts/jumpserver-guide/?lang=en"/>
@@ -120,6 +128,30 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://cylater.cn/archive/?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/archive/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/archive/"/>
+  </url>
+  <url><loc>https://cylater.cn/tags/tinydroid/</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/tags/tinydroid/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cylater.cn/tags/tinydroid/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://cylater.cn/tags/tinydroid/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cylater.cn/tags/tinydroid/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/tags/tinydroid/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/tags/tinydroid/"/>
+  </url>
+  <url><loc>https://cylater.cn/tags/android/</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/tags/android/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cylater.cn/tags/android/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://cylater.cn/tags/android/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cylater.cn/tags/android/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/tags/android/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/tags/android/"/>
+  </url>
+  <url><loc>https://cylater.cn/tags/emulator/</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/tags/emulator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cylater.cn/tags/emulator/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://cylater.cn/tags/emulator/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cylater.cn/tags/emulator/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/tags/emulator/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/tags/emulator/"/>
   </url>
   <url><loc>https://cylater.cn/tags/jumpserver/</loc><lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/tags/jumpserver/"/>
@@ -344,6 +376,14 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://cylater.cn/tags/mesh-vpn/?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/tags/mesh-vpn/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/tags/mesh-vpn/"/>
+  </url>
+  <url><loc>https://cylater.cn/categories/self-hosting/</loc><lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/categories/self-hosting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cylater.cn/categories/self-hosting/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://cylater.cn/categories/self-hosting/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cylater.cn/categories/self-hosting/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cylater.cn/categories/self-hosting/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cylater.cn/categories/self-hosting/"/>
   </url>
   <url><loc>https://cylater.cn/categories/servers-vps/</loc><lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/categories/servers-vps/"/>

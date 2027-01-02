@@ -7,6 +7,14 @@
   <language>zh-CN</language>
   <atom:link href="https://cylater.cn/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>TinyDroid：不用装模拟器，电脑上直接开安卓 App</title>
+    <link>https://cylater.cn/posts/tinydroid-guide/</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/tinydroid-guide/</guid>
+    <description>TinyDroid 不模拟手机，一个进程在电脑上跑安卓应用。我拿酷安、微博、小红书、抖音真试了：新版崩或黑屏，降旧版后微博能刷，小红书卡在启动页。</description>
+    <category>自建服务</category>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>JumpServer 用了一年多：9 台机器都从这里登录</title>
     <link>https://cylater.cn/posts/jumpserver-guide/</link>
     <guid isPermaLink="true">https://cylater.cn/posts/jumpserver-guide/</guid>

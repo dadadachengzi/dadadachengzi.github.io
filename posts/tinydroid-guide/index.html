@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyDroid：不用装模拟器，电脑上直接开安卓 App | CYLater</title>
+<meta name="description" content="TinyDroid 不模拟手机，一个进程在电脑上跑安卓应用。我拿酷安、微博、小红书、抖音真试了：新版崩或黑屏，降旧版后微博能刷，小红书卡在启动页。">
+
+<link rel="canonical" href="https://cylater.cn/posts/tinydroid-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://cylater.cn/posts/tinydroid-guide/">
+<link rel="alternate" hreflang="en" href="https://cylater.cn/posts/tinydroid-guide/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://cylater.cn/posts/tinydroid-guide/?lang=ko">
+<link rel="alternate" hreflang="ja" href="https://cylater.cn/posts/tinydroid-guide/?lang=ja">
+<link rel="alternate" hreflang="ru" href="https://cylater.cn/posts/tinydroid-guide/?lang=ru">
+<link rel="alternate" hreflang="x-default" href="https://cylater.cn/posts/tinydroid-guide/">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS (中文)" href="https://cylater.cn/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="CYLater RSS (English)" href="https://cylater.cn/feed-en.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TinyDroid：不用装模拟器，电脑上直接开安卓 App | CYLater">
+<meta property="og:description" content="TinyDroid 不模拟手机，一个进程在电脑上跑安卓应用。我拿酷安、微博、小红书、抖音真试了：新版崩或黑屏，降旧版后微博能刷，小红书卡在启动页。">
+<meta property="og:url" content="https://cylater.cn/posts/tinydroid-guide/">
+<meta property="og:site_name" content="CYLater">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="og:image" content="https://cylater.cn/assets/img/og/tinydroid-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<link rel="preload" as="image" href="/assets/img/tinydroid-cover.jpg" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"TinyDroid：不用装模拟器，电脑上直接开安卓 App","description":"TinyDroid 不模拟手机，一个进程在电脑上跑安卓应用。我拿酷安、微博、小红书、抖音真试了：新版崩或黑屏，降旧版后微博能刷，小红书卡在启动页。","image":["https://cylater.cn/assets/img/og/tinydroid-cover.jpg"],"datePublished":"2027-01-02","dateModified":"2027-01-02","inLanguage":"zh-CN","articleSection":"自建服务","keywords":"TinyDroid, Android, 模拟器","author":{"@type":"Person","name":"CYLater","url":"https://cylater.cn/about/"},"publisher":{"@type":"Organization","name":"CYLater","url":"https://cylater.cn/","logo":{"@type":"ImageObject","url":"https://cylater.cn/assets/img/lanyangyang-nav.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://cylater.cn/posts/tinydroid-guide/"}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<style>/* 羊年红金皮肤 (Year of the Goat 2027): deep red + gold, warm cream / charcoal-red */
+:root{--bg:#faf3e7;--bg-soft:#f4e8d3;--surface:#fffdf8;--surface-2:#fbf1de;--border:#ecd9b8;--border-strong:#ddc08a;--text:#2b1410;--text-2:#6b4a3a;--text-3:#a07a5f;--accent:#b91c1c;--accent-strong:#991b1b;--accent-soft:#fbe9e2;--gold:#c9a227;--gold-strong:#a8841a;--gold-soft:#f7ead0;--code-bg:#2a1210;--shadow-sm:0 1px 2px rgba(120,40,20,.06),0 2px 8px rgba(120,40,20,.05);--shadow:0 10px 30px rgba(140,30,20,.14);--radius:14px}
+html[data-theme=dark]{--bg:#1a0f0e;--bg-soft:#241514;--surface:#261716;--surface-2:#2f1c1a;--border:#4a2a24;--border-strong:#6b3d2c;--text:#f5e9dc;--text-2:#d3bda6;--text-3:#a5836d;--accent:#e0524d;--accent-strong:#f0857d;--accent-soft:rgba(224,82,77,.16);--gold:#d4af37;--gold-strong:#e8c766;--gold-soft:rgba(212,175,55,.14);--code-bg:#140a09;--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow:0 12px 34px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+img{max-width:100%}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+header.site{position:sticky;top:0;z-index:100;height:64px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--border)}
+header.site .container{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#c62828,#8f1414);color:#f7d774;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;box-shadow:0 4px 12px rgba(185,28,28,.35);border:1px solid var(--gold)}
+.brand:hover{color:var(--accent)}
+nav{display:flex;align-items:center;gap:2px;flex:1}
+nav a{color:var(--text-2);font-size:14px;font-weight:500;padding:7px 13px;border-radius:9px}
+nav a:hover,nav a.active{color:var(--accent);background:var(--accent-soft)}
+#theme-toggle{margin-left:auto;width:36px;height:36px;border:1px solid var(--border);background:var(--surface);border-radius:10px;cursor:pointer;color:var(--text-2);font-size:15px;display:flex;align-items:center;justify-content:center}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+main{padding:30px 0 60px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.layout.narrow{grid-template-columns:minmax(0,1fr) 280px}
+@media(max-width:960px){.layout,.layout.narrow{grid-template-columns:1fr}.sidebar{position:static!important}}
+.hero{margin:4px 0 22px}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;line-height:1.25}
+.hero p{margin:0;color:var(--text-2);font-size:14.5px}
+.post-list{display:flex;flex-direction:column;gap:16px}
+.post-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.post-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong)}
+.post-card .cover{display:block;aspect-ratio:16/10;align-self:start;border-radius:10px;overflow:hidden;background:var(--bg-soft);position:relative}
+.post-card .cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s}
+.post-card .cover img[src*="free-vps-cover2"]{object-position:center 8%}
+.post-card:hover .cover img{transform:scale(1.04)}
+.cover .cat-badge{position:absolute;top:10px;left:10px;background:rgba(120,18,18,.72);border:1px solid rgba(212,175,55,.65);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
+.post-card .body{display:flex;flex-direction:column;min-width:0}
+.meta{color:var(--text-3);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.meta .cat{color:var(--accent-strong);font-weight:600}
+.post-card h2{margin:8px 0;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.post-card h2 a{color:var(--text)}
+.post-card h2 a:hover{color:var(--accent)}
+.post-card .summary{margin:0;color:var(--text-2);font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-card .foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.read-more{color:var(--accent);font-size:13px;font-weight:600}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:2px 11px;font-size:12px;font-weight:600}
+.sidebar{display:flex;flex-direction:column;gap:18px;position:sticky;top:88px}
+.widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px}
+.widget h3{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.widget h3::before{content:"";width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,var(--gold),var(--accent))}
+.widget p{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.75}
+.cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cat-list a{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:8px;color:var(--text-2);font-size:13.5px}
+.cat-list a:hover{background:var(--accent-soft);color:var(--accent)}
+.cat-list em{background:var(--bg-soft);color:var(--text-3);border-radius:99px;min-width:24px;text-align:center;padding:1px 7px;font-size:11.5px;font-style:normal}
+.recent-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.recent-list a{font-size:13.5px;font-weight:600;line-height:1.55;display:block}
+.recent-list time{color:var(--text-3);font-size:12px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+article.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm);padding:36px 42px 34px}
+@media(max-width:640px){article.card{padding:22px 18px}.container{padding:0 14px}header.site .container{gap:8px}.brand{font-size:17px;gap:7px;flex:none}.brand .mark{width:25px;height:25px;font-size:13px;border-radius:7px}nav{flex:1;min-width:0;flex-wrap:nowrap;gap:0;justify-content:flex-end}nav a{white-space:nowrap;padding:6px 7px;font-size:13px;flex:none}#theme-toggle{flex:none;margin-left:0;width:33px;height:33px}.post-card{grid-template-columns:1fr;gap:12px;padding:12px}.post-card .cover{aspect-ratio:auto;height:150px}.post-card h2{font-size:17px;margin:6px 0}.post-card .foot{padding-top:10px}.read-more{white-space:nowrap;flex:none}.hero h1{font-size:24px}main{padding:22px 0 44px}}
+@media(max-width:430px){.container{padding:0 10px}header.site .container{gap:4px}.brand{font-size:15px}.brand .mark{display:none}nav a{padding:5px 4px;font-size:12px}#theme-toggle{width:30px;height:30px;border-radius:8px;font-size:13px}}
+article .cat-chip{display:inline-flex;background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600;margin-bottom:14px}
+article h1{font-size:clamp(25px,3vw,32px);font-weight:780;letter-spacing:-.025em;line-height:1.35;margin:0}
+article .meta{margin-top:14px;padding-bottom:20px;border-bottom:1px solid var(--border);font-size:13px;gap:8px 18px}
+.article-body{font-size:16px;line-height:1.9;color:var(--text)}
+.article-body h2{font-size:21px;font-weight:750;margin:40px 0 12px;line-height:1.45;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.article-body h3{font-size:17.5px;margin:28px 0 8px}
+.article-body p{margin:15px 0}
+.article-body a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:12px;display:block}
+figcaption{color:var(--text-3);font-size:13px;text-align:center;margin-top:9px}
+.cover-hero{margin:0 0 24px}
+.cover-hero img{aspect-ratio:21/9;object-fit:cover;object-position:center}
+.cover-hero img[src*="free-vps-cover2"]{object-position:center 8%}
+code{background:var(--bg-soft);padding:2px 6px;border-radius:5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);color:#f3e3cf;border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.65;font-size:13.5px}
+pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;white-space:nowrap}
+th{background:var(--surface-2);font-weight:650}
+blockquote{border-left:4px solid var(--accent);margin:20px 0;padding:4px 18px;color:var(--text-2);background:var(--accent-soft);border-radius:0 10px 10px 0}
+.article-body ul,.article-body ol{padding-left:26px}
+.article-body li{margin:6px 0}
+a.tag{transition:background .15s,color .15s}
+a.tag:hover{background:var(--accent);color:#fff}
+.tag.active{background:var(--accent);color:#fff}
+.cat-list a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.page-head{margin:4px 0 22px}
+.page-head h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.page-head p{margin:0;color:var(--text-2);font-size:14.5px}
+.tag-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tag-index a{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px;font-weight:650;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tag-index a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--border-strong);color:var(--accent)}
+.tag-index em{background:var(--accent-soft);color:var(--accent-strong);border-radius:99px;min-width:26px;text-align:center;padding:2px 8px;font-size:12px;font-style:normal;font-weight:700}
+/* mobile overflow guards */
+html,body{max-width:100%;overflow-x:clip}
+.layout>*,.post-list,.post-card,.sidebar,.widget{min-width:0;max-width:100%}
+article.card{min-width:0;max-width:100%}
+.article-body{min-width:0;overflow-wrap:break-word}
+.article-body a,.article-body code{overflow-wrap:anywhere;word-break:break-word}
+img,video,iframe{max-width:100%;height:auto}
+figure{max-width:100%}
+figure img{height:auto}
+pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre code{overflow-wrap:normal;word-break:normal}
+table{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+article h1,.article-body h2,.article-body h3{overflow-wrap:break-word}
+.post-card .foot{flex-wrap:wrap;gap:8px}
+footer.site{overflow-wrap:anywhere}
+footer.site{border-top:2px solid var(--gold);background:var(--surface);padding:22px 0;color:var(--text-2);font-size:13px;text-align:center;line-height:1.9}
+footer.site .sep{margin:0 8px;opacity:.44}
+
+.rank-meta{color:var(--text-2);font-size:13.5px;margin:0 0 18px}
+.rank-meta strong{color:var(--accent-strong)}
+.rank-list{display:flex;flex-direction:column;gap:10px;margin:0 0 34px}
+.rank-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px 16px}
+.rank-num{font-size:20px;font-weight:800;color:var(--text-3);text-align:center;line-height:1.3}
+.rank-row.top3 .rank-num{color:var(--gold-strong)}
+.rank-main{min-width:0}
+.rank-name{font-size:15.5px;font-weight:700;overflow-wrap:anywhere}
+.rank-name a{color:var(--accent-strong)}
+.rank-desc{margin:3px 0 7px;color:var(--text-2);font-size:13.5px;line-height:1.65;overflow-wrap:break-word}
+.rank-desc-en{margin:-4px 0 7px;color:var(--text-3);font-size:12px;line-height:1.55;overflow-wrap:break-word}
+.rank-tags{display:flex;flex-wrap:wrap;gap:6px}
+.rank-tags span{background:var(--bg-soft);color:var(--text-2);border-radius:99px;padding:1px 9px;font-size:11.5px}
+.rank-stats{text-align:right;white-space:nowrap;font-size:13px;color:var(--text-2);line-height:1.8}
+.rank-stats .stars{font-size:15px;font-weight:800;color:var(--text)}
+.rank-stats .gain{color:#0a9d58;font-weight:700}
+.rank-h2{font-size:21px;font-weight:750;margin:34px 0 6px}
+.rank-sub{color:var(--text-3);font-size:13px;margin:0 0 16px}
+.rank-tabs>input{position:absolute;opacity:0;pointer-events:none}
+.rank-tabbar{display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.rank-tabbar label{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:99px;padding:6px 18px;font-size:14px;font-weight:650}
+.rank-tabs>input:nth-of-type(1):checked~.rank-tabbar label:nth-child(1),.rank-tabs>input:nth-of-type(2):checked~.rank-tabbar label:nth-child(2){background:var(--accent);border-color:var(--accent);color:#fff}
+.rank-panel{display:none}
+.rank-tabs>input:nth-of-type(1):checked~.rank-panel-global{display:block}
+.rank-tabs>input:nth-of-type(2):checked~.rank-panel-zh{display:block}
+
+@media(max-width:640px){.rank-row{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px}.rank-stats{grid-column:2;text-align:left;display:flex;gap:14px;flex-wrap:wrap;line-height:1.5}.rank-num{font-size:17px}}
+.lang-switch{display:flex;gap:2px;border:1px solid var(--border);border-radius:10px;padding:2px;background:var(--surface);flex:none}
+.lang-switch button{border:0;background:transparent;color:var(--text-2);font-size:12px;font-weight:600;padding:4px 7px;border-radius:7px;cursor:pointer;line-height:1.4}
+.lang-switch button:hover{color:var(--accent)}
+.lang-switch button.active{background:var(--accent);color:#fff}
+header.site .container{gap:18px}
+nav{overflow-x:auto;scrollbar-width:none;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap}
+#theme-toggle{margin-left:0;flex:none}
+@media(max-width:640px){header.site{height:auto}header.site .container{gap:6px;padding:8px 10px;flex-wrap:wrap;height:auto}.brand{margin-right:auto}nav{order:3;flex-basis:100%;justify-content:flex-start}nav a{padding:6px 7px;font-size:13px}.lang-switch button{padding:3px 5px;font-size:11.5px}#theme-toggle{width:30px;height:30px}}
+
+
+/* archive */
+.archive-year{font-size:22px;font-weight:800;margin:30px 0 4px}
+.archive-month{font-size:15px;font-weight:700;color:var(--accent-strong);margin:18px 0 8px}
+.archive-list{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--border)}
+.archive-list li{position:relative;padding:7px 0;display:flex;gap:14px;align-items:baseline}
+.archive-list li::before{content:"";position:absolute;left:-24px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.archive-list time{color:var(--text-3);font-size:12.5px;flex:none;font-variant-numeric:tabular-nums}
+.archive-list a{font-weight:600;font-size:14.5px}
+/* mobile bottom tabbar (tendcode-style layout) */
+.mobile-tabbar{display:none}
+@media(max-width:720px){
+  header.site{height:56px}
+  header.site .container{height:56px;gap:8px;padding:0 16px;flex-wrap:nowrap}
+  header.site nav{display:none}
+  .brand{margin-right:auto;font-size:18px}
+  .container{padding:0 16px}
+  main{padding:18px 0 40px}
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  .mobile-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:210;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 88%,transparent);border-top:1px solid var(--border);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
+  .mobile-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;border-radius:12px;color:var(--text-3);font-size:10.5px;font-weight:600;line-height:1.2;white-space:nowrap}
+  .mobile-tabbar a svg{width:20px;height:20px}
+  .mobile-tabbar a.active{color:var(--accent-strong);background:var(--accent-soft)}
+  .post-card{grid-template-columns:128px minmax(0,1fr);gap:12px;padding:12px}
+  .post-card .cover{aspect-ratio:auto;height:100%;min-height:86px;border-radius:8px}
+  .post-card h2{font-size:16px;margin:6px 0}
+  .post-card .summary{display:none}
+  .post-card .foot{display:none}
+  article.card{padding:22px 18px;border-radius:16px}
+  .archive-list{border-left:0;padding-left:0}
+  .archive-list li::before{display:none}
+}
+@media(max-width:520px){
+  .post-card{grid-template-columns:1fr}
+  .post-card .cover{aspect-ratio:5/3;height:auto;min-height:0}
+  .post-card .summary{display:-webkit-box}
+  .post-card .foot{display:flex}
+  article h1{font-size:23px}
+  .lang-switch button{padding:3px 4px;font-size:11px}
+}
+
+
+/* homepage carousel (tendcode-style hero slide) */
+.carousel{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:18px;background:var(--bg-soft);aspect-ratio:2/1;outline:none}
+.carousel:focus-visible{box-shadow:0 0 0 3px var(--accent-soft),var(--shadow-sm)}
+.carousel-track{display:flex;height:100%;transition:transform .55s cubic-bezier(.4,0,.2,1);touch-action:pan-y}
+.carousel-slide{position:relative;flex:0 0 100%;height:100%;display:block;overflow:hidden;color:#fff}
+.carousel-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.carousel-slide img[src*="free-vps-cover2"]{object-position:center 8%}
+.carousel-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,8,8,.16) 0%,transparent 35%,rgba(60,8,8,.55) 68%,rgba(43,6,6,.9) 100%)}
+.carousel .cat-badge{position:absolute;top:12px;left:12px;z-index:3;background:rgba(120,18,18,.72);border:1px solid rgba(212,175,55,.65);color:#fff;backdrop-filter:blur(6px);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600}
+.carousel .pin-badge{position:absolute;top:12px;right:12px;z-index:3;background:linear-gradient(135deg,#e8c766,#c9a227);color:#7a1010;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700;box-shadow:0 4px 14px rgba(201,162,39,.45)}
+.carousel-caption{position:absolute;left:20px;right:20px;bottom:34px;z-index:3;color:#fff}
+.carousel-caption h2{margin:0 0 5px;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.carousel-caption p{margin:0;font-size:13px;line-height:1.6;color:rgba(255,255,255,.86);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.carousel-caption .cmeta{margin-top:7px;font-size:11.5px;color:rgba(255,255,255,.72)}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(60,8,8,.45);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);opacity:0;transition:opacity .2s,background .2s}
+.carousel:hover .carousel-arrow,.carousel:focus-within .carousel-arrow{opacity:1}
+.carousel-arrow:hover{background:rgba(120,18,18,.75)}
+.carousel-arrow.prev{left:12px}.carousel-arrow.next{right:12px}
+.carousel-dots{position:absolute;left:0;right:0;bottom:12px;z-index:4;display:flex;justify-content:center;gap:7px}
+.carousel-dots button{width:7px;height:7px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .25s,background .25s}
+.carousel-dots button.active{width:20px;background:#e8c766}
+@media(max-width:720px){.carousel{aspect-ratio:16/10;border-radius:14px;margin-bottom:14px}.carousel-caption{left:16px;right:16px;bottom:30px}.carousel-caption h2{font-size:16.5px}.carousel-caption p{font-size:12px;-webkit-line-clamp:1}.carousel-arrow{display:none}}
+@media(prefers-reduced-motion:reduce){.carousel-track{transition:none}}
+/* 羊年装饰: 羊角水印融入背景 + 金色分隔 */
+body{background-image:radial-gradient(circle at 12% -40px,color-mix(in srgb,var(--gold) 14%,transparent),transparent 320px),radial-gradient(circle at 95% 0,color-mix(in srgb,var(--accent) 10%,transparent),transparent 300px)}
+header.site{border-bottom:2px solid var(--gold)}
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:4px;background:radial-gradient(circle at 8px 2px,color-mix(in srgb,var(--gold) 55%,transparent) 2.5px,transparent 3px);background-size:22px 4px;opacity:.5;pointer-events:none}
+html[data-theme=dark] .widget h3{border-bottom:1px solid var(--gold-soft)}
+article .meta{border-bottom:1px solid var(--gold-soft)}
+.article-body h2{border-bottom:2px solid var(--gold-soft)}
+.post-card:hover,.tag-index a:hover{border-color:var(--gold)}
+.tag{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.lang-switch button.active{background:linear-gradient(135deg,#c62828,#991b1b);color:#f7d774}
+.mobile-tabbar a.active{color:var(--accent-strong)}
+::selection{background:color-mix(in srgb,var(--gold) 45%,transparent)}
+/* 懒羊羊吉祥物: PC 在顶部导航栏右侧, 移动端在底部 tabbar 右端; 羊身静止, 只有 Zzz 飘 */
+.sheep-wrap{position:relative;flex:none;pointer-events:none;user-select:none;line-height:0}
+.sheep-wrap-nav{margin-left:-6px}
+.sheep-wrap-tab{display:none}
+.sheep-nav{filter:saturate(1.7) contrast(1.18) brightness(.96);height:40px;width:auto;opacity:.95}
+.sheep-tab{display:none}
+.sheep-zzz i{position:absolute;right:1px;top:-2px;font-style:normal;font-weight:800;line-height:1;color:#b8860b;text-shadow:0 0 3px rgba(212,175,55,.55);opacity:0;animation:sheep-zzz 3s ease-in-out infinite}
+.sheep-zzz i:nth-child(1){font-size:7px}
+.sheep-zzz i:nth-child(2){font-size:9px;animation-delay:1s;color:#c0392b}
+.sheep-zzz i:nth-child(3){font-size:11px;animation-delay:2s}
+@keyframes sheep-zzz{0%{transform:translate(0,2px) rotate(-6deg);opacity:0}25%{opacity:.95}70%{opacity:.7}100%{transform:translate(5px,-11px) rotate(8deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheep-zzz i{animation:none;opacity:.8;transform:none}.sheep-zzz i:nth-child(2){transform:translate(4px,-6px)}.sheep-zzz i:nth-child(3){transform:translate(8px,-12px)}}
+html[data-theme=dark] .sheep-nav,html[data-theme=dark] .sheep-tab{opacity:.95;filter:saturate(1.4) contrast(1.1) brightness(1.02)}
+@media(max-width:720px){
+  .sheep-wrap-nav{display:none}
+  .mobile-tabbar{grid-template-columns:repeat(6,1fr) 40px}
+  .sheep-wrap-tab{display:block;justify-self:center;align-self:center}
+  .sheep-tab{filter:saturate(1.7) contrast(1.18) brightness(.96);display:block;height:34px;width:auto;opacity:.95}
+  .sheep-wrap-tab .sheep-zzz i{top:-4px}
+}
+
+/* 小羊脚边一小撮青草: 浅绿草叶, 不铺带 */
+.grass-tuft{height:18px;width:21px;flex:none;align-self:flex-end;margin:0 -16px 10px -10px;opacity:.75;pointer-events:none;user-select:none}
+.grass-tuft-tab{display:none}
+@media(max-width:720px){
+  .grass-tuft{display:none}
+  .grass-tuft-tab{display:block;position:absolute;right:30px;bottom:calc(7px + env(safe-area-inset-bottom));height:14px;width:16px;opacity:.75;pointer-events:none;user-select:none}
+}
+/* 红灯笼: 顶栏两角小灯笼, 轻摇, 不挡导航 */
+.lantern{position:absolute;top:0;z-index:0;width:26px;pointer-events:none;user-select:none;transform-origin:50% 0;animation:lantern-sway 4.5s ease-in-out infinite;opacity:.95}
+.lantern.left{left:10px}
+.lantern.right{right:10px;animation-delay:-2.2s}
+.lantern .string{display:block;width:1.5px;height:7px;margin:0 auto;background:#b8860b}
+.lantern .body{display:flex;align-items:center;justify-content:center;width:26px;height:21px;border-radius:50%/46%;background:radial-gradient(ellipse at 50% 38%,#e8452c,#b91c1c 72%);border:1px solid #d4af37;color:#f7d774;font-size:11px;font-weight:700;line-height:1;box-shadow:0 1px 5px rgba(185,28,28,.35)}
+.lantern .tassel{display:block;width:2px;height:8px;margin:0 auto;background:linear-gradient(#d4af37,#b8860b);border-radius:2px}
+@keyframes lantern-sway{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.lantern{animation:none}}
+.related{margin-top:18px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm);padding:24px 28px}
+.related h2{font-size:18px;font-weight:750;margin:0 0 16px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.related-card{display:block;min-width:0}
+.related-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;background:var(--bg-soft)}
+.related-card h3{font-size:14.5px;font-weight:700;line-height:1.5;margin:10px 0 4px}
+.related-card p{margin:0;color:var(--text-3);font-size:12px}
+.related-card:hover h3{color:var(--accent)}
+@media(max-width:720px){.related{padding:20px 18px}.related-grid{grid-template-columns:1fr}.related-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center}.related-card h3{margin:0 0 4px}}
+@media(max-width:720px){
+  .lantern{width:20px}
+  .lantern.left{left:4px}.lantern.right{right:4px}
+  .lantern .body{width:20px;height:16px;font-size:9px}
+  .lantern .string{height:5px}.lantern .tassel{height:6px}
+}
+header.site .container{position:relative;z-index:1}</style>
+<script>
+(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-toggle').textContent=n==='dark'?'☀':'☾';}
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('theme-toggle').textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';});
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="fb0fc59c-bad9-45f8-9807-0996ac0b1da1" data-domains="cylater.cn,blog.cylater.cn"></script>
+</head>
+<body>
+<header class="site"><span class="lantern left" aria-hidden="true"><span class="string"></span><span class="body">福</span><span class="tassel"></span></span><span class="lantern right" aria-hidden="true"><span class="string"></span><span class="body">福</span><span class="tassel"></span></span><div class="container">
+<a class="brand" href="/"><span class="mark">C</span>CYLater</a>
+<nav><a href="/" data-i18n="home">首页</a><a href="/posts/acck-los-angeles-review/">VPS</a><a href="/github-trending/" data-i18n="trending">GitHub 热榜</a><a href="/tags/" data-i18n="tags">专题</a><a href="/archive/" data-i18n="archive">归档</a><a href="/about/" data-i18n="about">关于</a></nav>
+<div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="zh" onclick="__setLang('zh')">中</button><button type="button" data-lang="en" onclick="__setLang('en')">EN</button><button type="button" data-lang="ko" onclick="__setLang('ko')">한</button><button type="button" data-lang="ja" onclick="__setLang('ja')">日</button><button type="button" data-lang="ru" onclick="__setLang('ru')">Рус</button></div>
+<button id="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">☾</button>
+<svg class="grass-tuft" viewBox="0 0 36 24" aria-hidden="true"><path d="M9 24C7 17 4 11 0 7c5 2 9 9 11.5 17Z" fill="#95d5a2"/><path d="M13.5 24C12.5 16 10.5 8.5 7 2.5c5 4.5 8 12 9.5 21.5Z" fill="#7bc47f"/><path d="M18 24c-.3-8.5-.3-16-1.8-23C19.5 6 21 15 21.2 24Z" fill="#8fd19a"/><path d="M22.5 24c.8-8 3-15 6.5-20.5-.8 7-1.8 13.8-3 20.5Z" fill="#7bc47f"/><path d="M27 24c2-6.5 5-11.5 9-15-2.2 5-4 10-5.5 15Z" fill="#95d5a2"/><path d="M15.5 24c-1-5.5-3-10-6-13.5 3.8 3 6.5 7.5 8.2 13.5Z" fill="#a8e0b0"/><path d="M24.5 24c1.2-5 3.5-9 7-12-1.8 4-3.2 8-4.2 12Z" fill="#a8e0b0"/></svg><span class="sheep-wrap sheep-wrap-nav" aria-hidden="true"><img class="sheep-nav" src="/assets/img/lanyangyang-nav.webp" alt="" width="880" height="835" decoding="async"><span class="sheep-zzz"><i>z</i><i>Z</i><i>Z</i></span></span>
+</div></header>
+<main><div class="container" id="page-body">
+<div class="layout narrow"><div> <article class="card"> <span class="cat-chip">自建服务</span> <h1>TinyDroid：不用装模拟器，电脑上直接开安卓 App</h1> <p class="meta"><time datetime="2027-01-02">2027-01-02</time><span>·</span><span class="cat">自建服务</span><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">模拟器</a></p> <div class="article-body"> <p>电脑上临时想开个安卓 App，我以前只能开模拟器。模拟器一开几个 GB 就没了，关还关得慢。TinyDroid 是另一种路子：不模拟手机，直接在电脑上跑安卓应用，有点像 Wine 跑 Windows 程序。把 APK 拖进去就能开，不用了删掉文件夹，干干净净。</p> <p>先说它不适合干嘛。一次只能开一个 App，没有后台，微信挂着收消息这种别想。相机、定位、谷歌服务也没有。虚拟机、Docker、WSL 里它直接不让启动，只能在真电脑上用。</p> <figure><img src="/assets/img/tinydroid-cover.jpg" alt="TinyDroid 封面" loading="lazy" width="1600" height="900" decoding="async"></figure> <h2>我拿酷安试了，打开就崩</h2> <p>启动后浏览器打开就是安卓桌面，显示只用了 3MB 内存。这个确实轻。</p> <p>酷安最新版装是装上了，图标都在桌面上：</p> <figure><img src="/assets/img/tinydroid-coolapk.jpg" alt="酷安装进 TinyDroid 后的主屏幕" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>酷安装好了</figcaption></figure> <p>一点开就崩。酷安带了加固壳，TinyDroid 过不去。装得上没用，跑不起来。</p> <h2>微博新版是黑屏</h2> <p>微博最新版没崩，但打开一片黑。上面显示占了 14MB，等了半天还是黑的，什么都看不了。</p> <figure><img src="/assets/img/tinydroid-weibo.jpg" alt="微博在 TinyDroid 里打开后黑屏" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>微博打开后黑屏</figcaption></figure> <h2>换旧版，微博能刷了</h2> <p>新版不行，我去 APKPure 下了几个旧版挨个试。</p> <table><thead><tr><th>应用</th> <th>旧版</th> <th>结果</th></tr></thead><tbody> <tr><td>酷安</td> <td>15.0.3</td> <td>打开就崩</td></tr> <tr><td>微博</td> <td>15.11.1</td> <td>能刷，占 32MB</td></tr> <tr><td>小红书</td> <td>8.33.0</td> <td>卡在启动页，最后自己退了</td></tr> <tr><td>抖音</td> <td>20.3.0</td> <td>打开就崩</td></tr> </tbody></table> <p>微博旧版真能用。点完同意就进推荐流了，不登录也能刷，图片都正常。</p> <figure><img src="/assets/img/tinydroid-weibo-agreed.jpg" alt="微博旧版在 TinyDroid 里刷推荐流" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>微博旧版刷起来了</figcaption></figure> <p>小红书就差一点。同意能点，启动页也出来了，就是进不去，等一会儿自己退回桌面。</p> <figure><img src="/assets/img/tinydroid-xhs-agreed.jpg" alt="小红书旧版在 TinyDroid 里停在启动页" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>小红书停在启动页</figcaption></figure> <p>旧版还有个问题，说不定哪天就强制升级了。真要长期用，别登大号。</p> <p>四个试下来，就微博旧版能正常用。国内这些大 App 基本指望不上，它适合的是没加固的小应用。</p> <p>还有个事，上面显示的 50MB 不是死上限，超了它会自己想办法，实在需要也会多给。App 里嵌的网页另算，那个要靠电脑上的 Chrome，占两百多 MB。</p> <h2>什么 App 别试了</h2> <p>下面这几种，装之前就知道没戏，别浪费时间下载：</p> <ul> <li>只有 32 位版本的。带原生库的得有 arm64 版本才行。</li> <li>靠谷歌服务的。谷歌登录、推送、地图这些都没有。</li> <li>靠后台的。关了就是关了，不会偷偷收消息。</li> <li>靠硬件的。相机、定位、蓝牙、NFC，统统没有。</li> </ul> <p>官方自己试了 F-Droid 上 368 个开源应用，一百五十多个能正常用。开源的都这样，国内商业 App 只会更难，这也是我一个个试的原因。</p> <h2>想试的话</h2> <p>去 GitHub 的 Releases 页下载，别在别处下。Windows 版打开会提示发布者未知，杀毒软件可能还会报毒，这是没做签名的缘故。下载页有校验文件，不放心就对一下，对不上就删了别用。电脑别太旧就行，Windows 10 以上，或者近几年的 Linux。</p> <p>它默认每天上报一次使用情况，介意的话启动时加上 <code>--no-stats</code> 就关了：</p><pre><code>./tinydroid --serve 8080 --net --no-stats</code></pre><p>启动后浏览器打开 localhost:8080 就能用。Windows 版更简单，运行后把 APK 拖进窗口。</p> <p>装上别光看能不能打开。登录试一下，图片视频出不出来，关掉重开数据还在不在。数据都在程序文件夹里，删文件夹就全删了。和电脑传文件加 <code>--share</code> 参数，后面跟文件夹路径。</p> <p>写安卓的还能连 adb 调试，这个我没试，官方说可以，就是不能下断点。改界面看看效果行，真调试还得用模拟器。</p> <h2>打不开的时候</h2> <p>启动就被拒，多半是在虚拟机里，或者已经开了一个。换真电脑，把旧的关了。</p> <p>App 自己退出，试试加 <code>--no-jit</code> 或 <code>--no-pack</code>，哪个管用记下来，去提 issue 时说一声。</p> <p>网页版没网，看看是不是漏了 <code>--net</code>。App 里的网页打不开，是电脑上没装 Chrome。日志在 storage 文件夹里，发给别人之前自己先看一眼，里面有 App 名和网址。</p> <h2>最后说两句</h2> <p>我会留着它。为开一个小 App 养几 GB 的模拟器，确实没必要，几 MB 和几 GB 的差距太明显了。</p> <p>但它才出来没几天，2026 年底才建的项目，现在 v0.11.5。兼容性只能一个个试，国内大 App 新版基本全军覆没，降旧版也就微博能刷。</p> <p>花十分钟拿你想用的 App 试一下，行就留，不行删文件夹走人。个人用免费，公司用要付费。还有，官方说和什么代币没关系，拿它名字发币的都是骗子。</p> <p>项目地址：<a href="https://github.com/zhinea/tinydroid" rel="nofollow">github.com/zhinea/tinydroid</a></p> </div> </article> <section class="related"><h2>相关文章</h2><div class="related-grid"> <a class="related-card" href="/posts/jumpserver-guide/"> <img src="/assets/img/jumpserver-cover.jpg" alt="服务器机柜与一个受控网关的示意图" loading="lazy" width="1600" height="900" decoding="async"> <span><h3>JumpServer 用了一年多：9 台机器都从这里登录</h3><p>2026-12-31 · 安全防护</p></span> </a> <a class="related-card" href="/posts/neoheberg-free-vps-review/"> <img src="/assets/img/neoheberg-cover.webp" alt="黄昏时分的巴黎与埃菲尔铁塔" loading="lazy" width="1200" height="675" decoding="async"> <span><h3>法国免费 VPS NeoHeberg 实测：0 元、纯 IPv6，我拿它跑监控</h3><p>2026-12-30 · 服务器与 VPS</p></span> </a> <a class="related-card" href="/posts/acck-los-angeles-review/"> <img src="/assets/img/acck-la-cover.webp" alt="洛杉矶夜景与服务器机柜，红金网络弧线相连" loading="lazy" width="1400" height="788" decoding="async"> <span><h3>支持支付宝的美国服务器：ACCK 洛杉矶 19.99 元/月起，135 天没重启实测</h3><p>2026-12-27 · 服务器与 VPS</p></span> </a></div></section></div> <aside class="sidebar"> <div class="widget"><h3>分类</h3><ul class="cat-list"><li><a href="/categories/self-hosting/">自建服务<em>1</em></a></li><li><a href="/categories/servers-vps/">服务器与 VPS<em>3</em></a></li><li><a href="/categories/monitoring-ops/">监控与运维<em>1</em></a></li><li><a href="/categories/security/">安全防护<em>3</em></a></li><li><a href="/categories/network-dns/">网络与 DNS<em>2</em></a></li></ul></div> <div class="widget"><h3>最近文章</h3><ul class="recent-list"><li><a href="/posts/jumpserver-guide/">JumpServer 用了一年多：9 台机器都从这里登录</a><time>2026-12-31</time></li><li><a href="/posts/neoheberg-free-vps-review/">法国免费 VPS NeoHeberg 实测：0 元、纯 IPv6，我拿它跑监控</a><time>2026-12-30</time></li><li><a href="/posts/acck-los-angeles-review/">支持支付宝的美国服务器：ACCK 洛杉矶 19.99 元/月起，135 天没重启实测</a><time>2026-12-27</time></li><li><a href="/posts/free-vps-2026/">2026 年真正免费的 VPS 盘点：免绑卡能用的有哪几家</a><time>2026-12-23</time></li><li><a href="/posts/uptime-kuma-guide/">Uptime Kuma 教程：Docker 自建服务监控，挂了第一时间通知你</a><time>2026-12-20</time></li></ul></div> <div class="widget"><h3>专题</h3><div class="tag-cloud"><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">模拟器</a><a class="tag" href="/tags/jumpserver/">JumpServer</a><a class="tag" href="/tags/cowrie/">Cowrie</a><a class="tag" href="/tags/security/">安全</a><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag" href="/tags/dns/">DNS</a><a class="tag" href="/tags/uptime-kuma/">Uptime Kuma</a><a class="tag" href="/tags/vaultwarden/">Vaultwarden</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/monitoring/">监控</a><a class="tag" href="/tags/password-manager/">密码管理</a><a class="tag" href="/tags/free-vps/">免费 VPS</a><a class="tag" href="/tags/vps-review/">VPS 实测</a><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/neoheberg/">NeoHeberg</a><a class="tag" href="/tags/ipv6/">IPv6</a><a class="tag" href="/tags/honeypot/">蜜罐</a><a class="tag" href="/tags/ssh/">SSH</a><a class="tag" href="/tags/ddns/">动态域名解析</a><a class="tag" href="/tags/status-page/">状态页</a><a class="tag" href="/tags/bitwarden/">Bitwarden</a><a class="tag" href="/tags/2fa/">双重验证</a><a class="tag" href="/tags/no-credit-card/">免绑卡</a><a class="tag" href="/tags/linux/">Linux</a><a class="tag" href="/tags/alipay/">支付宝</a><a class="tag" href="/tags/cn2/">CN2</a><a class="tag" href="/tags/debian/">Debian</a><a class="tag" href="/tags/wireguard/">WireGuard</a><a class="tag" href="/tags/mesh-vpn/">组网 VPN</a></div></div> </aside> </div>
+</div></main>
+<footer class="site"><div class="container">
+<div>© 2026 CYLater<span class="sep">·</span><a href="/privacy/" data-i18n="privacy">隐私政策</a><span class="sep">·</span><a href="/contact/" data-i18n="contact">联系</a><span class="sep">·</span><a href="/feed.xml">RSS</a><span class="sep">·</span><span id="run-time">已运行 1 天</span></div>
+<div><span id="visitor-ip" data-i18n="ip_loading">你的 IP：获取中…</span><span class="sep">·</span><span data-i18n="views">总访问量</span> <span id="busuanzi_value_site_pv">--</span> <span data-i18n="views_unit">次</span><span class="sep">·</span><span data-i18n="visitors">访客</span> <span id="busuanzi_value_site_uv">--</span> <span data-i18n="visitors_unit">人</span></div>
+</div></footer>
+<nav class="mobile-tabbar" aria-label="Mobile"><a href="/" data-tab="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span data-i18n="home">首页</span></a><a href="/posts/acck-los-angeles-review/" data-tab="/posts/acck-los-angeles-review/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>VPS</span></a><a href="/github-trending/" data-tab="/github-trending/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span data-i18n="trending">GitHub 热榜</span></a><a href="/tags/" data-tab="/tags/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9z"/><path d="M8 8h.01"/></svg><span data-i18n="tags">专题</span></a><a href="/archive/" data-tab="/archive/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9"/><path d="M10 13h4"/></svg><span data-i18n="archive">归档</span></a><a href="/about/" data-tab="/about/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="about">关于</span></a><svg class="grass-tuft-tab" viewBox="0 0 36 24" aria-hidden="true"><path d="M9 24C7 17 4 11 0 7c5 2 9 9 11.5 17Z" fill="#95d5a2"/><path d="M13.5 24C12.5 16 10.5 8.5 7 2.5c5 4.5 8 12 9.5 21.5Z" fill="#7bc47f"/><path d="M18 24c-.3-8.5-.3-16-1.8-23C19.5 6 21 15 21.2 24Z" fill="#8fd19a"/><path d="M22.5 24c.8-8 3-15 6.5-20.5-.8 7-1.8 13.8-3 20.5Z" fill="#7bc47f"/><path d="M27 24c2-6.5 5-11.5 9-15-2.2 5-4 10-5.5 15Z" fill="#95d5a2"/><path d="M15.5 24c-1-5.5-3-10-6-13.5 3.8 3 6.5 7.5 8.2 13.5Z" fill="#a8e0b0"/><path d="M24.5 24c1.2-5 3.5-9 7-12-1.8 4-3.2 8-4.2 12Z" fill="#a8e0b0"/></svg><span class="sheep-wrap sheep-wrap-tab" aria-hidden="true"><img class="sheep-tab" src="/assets/img/lanyangyang-nav.webp" alt="" width="880" height="835" decoding="async"><span class="sheep-zzz"><i>z</i><i>Z</i><i>Z</i></span></span></nav>
+<script>(function(){var p=location.pathname;document.querySelectorAll('.mobile-tabbar a').forEach(function(a){var t=a.getAttribute('data-tab');if(p===t||(t!=='/'&&p.indexOf(t)===0))a.classList.add('active');});})();</script>
+<script>window.__I18N__={"titles":{"en":"TinyDroid: Open Android Apps on Your Computer, No Emulator | CYLater","ko":"TinyDroid: 에뮬레이터 없이 컴퓨터에서 안드로이드 앱 열기 | CYLater","ja":"TinyDroid：エミュレータなしでパソコンからAndroidアプリを開く | CYLater","ru":"TinyDroid: Android-приложения на компьютере без эмулятора | CYLater"},"bodies":{},"ui":{"zh":{"home":"首页","network":"组网","trending":"GitHub 热榜","tags":"专题","archive":"归档","about":"关于","archive_sub":"按年月归档的全部文章。","year_suffix":"年","month_suffix":"月","read_more":"阅读全文 →","categories":"分类","recent":"最近文章","hero":"运维 · 服务器 · 自建服务。折腾完顺手记一笔，省得下次再踩同一个坑。","tag_prefix":"标签：","cat_prefix":"分类：","total_posts":"共 {n} 篇文章","tags_sub":"按专题找文章，一共 {n} 个专题。","views":"总访问量","views_unit":"次","visitors":"访客","visitors_unit":"人","run":"已运行","day":"天","ip":"你的 IP：","loading":"你的 IP：获取中…","theme":"切换深色模式","privacy":"隐私政策","contact":"联系","pinned":"置顶","related":"相关文章","prev_slide":"上一张","next_slide":"下一张"},"en":{"home":"Home","network":"Network","trending":"GitHub Trending","tags":"Topics","archive":"Archive","about":"About","archive_sub":"All posts, grouped by year and month.","year_suffix":"","month_suffix":"","read_more":"Read more →","categories":"Categories","recent":"Recent posts","hero":"Ops · Servers · Self-hosting. Notes from tinkering, so I don't fall into the same pit twice.","tag_prefix":"Tag: ","cat_prefix":"Category: ","total_posts":"{n} posts","tags_sub":"Browse by tag — {n} tags in total.","views":"Page views","views_unit":"","visitors":"Visitors","visitors_unit":"","run":"Running for","day":"days","ip":"Your IP: ","loading":"Your IP: loading…","theme":"Toggle dark mode","privacy":"Privacy Policy","contact":"Contact","pinned":"Pinned","related":"Related posts","prev_slide":"Previous slide","next_slide":"Next slide"},"ko":{"home":"홈","network":"네트워킹","trending":"GitHub 트렌딩","tags":"주제","archive":"아카이브","about":"소개","archive_sub":"연월별로 정리한 전체 글입니다.","year_suffix":"년","month_suffix":"월","read_more":"전체 읽기 →","categories":"카테고리","recent":"최근 글","hero":"운영 · 서버 · 셀프호스팅. 삽질 기록을 남겨 같은 함정에 두 번 빠지지 않기 위해.","tag_prefix":"태그: ","cat_prefix":"카테고리: ","total_posts":"총 {n}개 글","tags_sub":"태그로 글 찾기 — 총 {n}개 태그.","views":"총 조회수","views_unit":"회","visitors":"방문자","visitors_unit":"명","run":"운영","day":"일째","ip":"내 IP: ","loading":"내 IP: 불러오는 중…","theme":"다크 모드 전환","privacy":"개인정보 처리방침","contact":"연락처","pinned":"고정","related":"관련 글","prev_slide":"이전 슬라이드","next_slide":"다음 슬라이드"},"ja":{"home":"ホーム","network":"ネットワーク","trending":"GitHubトレンド","tags":"特集","archive":"アーカイブ","about":"概要","archive_sub":"年月ごとにまとめた全記事です。","year_suffix":"年","month_suffix":"月","read_more":"続きを読む →","categories":"カテゴリ","recent":"最近の記事","hero":"運用 · サーバー · セルフホスト。同じ落とし穴に二度落ちないための作業メモ。","tag_prefix":"タグ：","cat_prefix":"カテゴリ：","total_posts":"全 {n} 記事","tags_sub":"タグで記事を探す — 全 {n} タグ。","views":"総アクセス数","views_unit":"回","visitors":"訪問者","visitors_unit":"人","run":"稼働","day":"日目","ip":"あなたのIP：","loading":"あなたのIP：取得中…","theme":"ダークモード切替","privacy":"プライバシーポリシー","contact":"連絡先","pinned":"固定","related":"関連記事","prev_slide":"前のスライド","next_slide":"次のスライド"},"ru":{"home":"Главная","network":"Сеть","trending":"GitHub тренды","tags":"Темы","archive":"Архив","about":"О блоге","archive_sub":"Все статьи по годам и месяцам.","year_suffix":"","month_suffix":"","read_more":"Читать далее →","categories":"Категории","recent":"Недавние статьи","hero":"Эксплуатация · Серверы · Self-hosted. Заметки о возне с серверами, чтобы не наступать на те же грабли.","tag_prefix":"Тег: ","cat_prefix":"Категория: ","total_posts":"Статей: {n}","tags_sub":"Статьи по тегам — всего тегов: {n}.","views":"Просмотров","views_unit":"","visitors":"Посетителей","visitors_unit":"","run":"Работает","day":"дн.","ip":"Ваш IP: ","loading":"Ваш IP: загрузка…","theme":"Переключить тёмную тему","privacy":"Конфиденциальность","contact":"Контакты","pinned":"Закреплено","related":"Похожие статьи","prev_slide":"Предыдущий слайд","next_slide":"Следующий слайд"}},"descs":{"en":"TinyDroid doesn't emulate a phone — one process runs Android apps on your computer. I tried Coolapk, Weibo, Xiaohongshu and Douyin for real: current versions crash or go black; after downgrading, Weibo scrolls fine and Xiaohongshu stalls on its splash screen.","ko":"TinyDroid는 휴대폰을 에뮬레이션하지 않고 프로세스 하나로 컴퓨터에서 안드로이드 앱을 돌립니다. 쿨안, 웨이보, 샤오홍슈, 더우인을 직접 써봤는데 최신 버전은 죽거나 검은 화면이었고, 구버전으로 내리니 웨이보는 잘 돌아가고 샤오홍슈는 시작 화면에서 멈췄습니다.","ja":"TinyDroidはスマホをエミュレートせず、1つのプロセスでパソコン上にAndroidアプリを動かします。酷安、微博、小紅書、抖音を実際に試すと、最新版は落ちるか真っ黒で、旧版に下げると微博は読めて、小紅書は起動画面で止まりました。","ru":"TinyDroid не эмулирует телефон — один процесс запускает Android-приложения на компьютере. Я честно проверил Coolapk, Weibo, Xiaohongshu и Douyin: свежие версии падают или показывают чёрный экран, после отката Weibo листается, а Xiaohongshu зависает на заставке."}};</script><template data-lang-body="en"><div class="layout narrow"><div><article class="card"> <span class="cat-chip">Self-hosted</span> <h1>TinyDroid: Open Android Apps on Your Computer, No Emulator</h1> <p class="meta"><time datetime="2027-01-02">2027-01-02</time><span>·</span><span class="cat">Self-hosted</span><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">Emulator</a></p> <div class="article-body"> <p>When I occasionally need an Android app on my computer, I used to have to start an emulator. It eats several GB just opening, and closes slowly too. TinyDroid takes a different route: no phone emulation, it runs Android apps directly on the computer, a bit like Wine running Windows programs. Drag an APK in and it opens; when you're done, delete the folder and it's gone, clean.</p> <p>First, what it's not for. One app at a time, no background — forget keeping WeChat open for messages. No camera, location, or Google services either. Inside a VM, Docker, or WSL it refuses to start at all; it only works on a real computer.</p> <figure><img src="/assets/img/tinydroid-cover.jpg" alt="A phone floating over a computer desk" loading="lazy" width="1600" height="900" decoding="async"></figure> <h2>I tried Coolapk: it crashed on open</h2> <p>After starting it, the browser shows an Android home screen using just 3MB of memory. That part really is light.</p> <p>The latest Coolapk installed fine, icon right there on the home screen:</p> <figure><img src="/assets/img/tinydroid-coolapk.jpg" alt="Home screen after installing Coolapk in TinyDroid" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>Coolapk installed</figcaption></figure> <p>Tap it and it crashes. Coolapk is packed with a hardening shell and TinyDroid can't get through it. Installing is useless if it won't run.</p> <h2>Current Weibo: black screen</h2> <p>The latest Weibo didn't crash, but opened to solid black. It showed 14MB used; I waited a good while and it stayed black, nothing to see.</p> <figure><img src="/assets/img/tinydroid-weibo.jpg" alt="Weibo opening to a black screen in TinyDroid" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>Weibo opens black</figcaption></figure> <h2>Older versions: Weibo scrolls</h2> <p>Current versions were no good, so I grabbed older ones from APKPure and tried them one by one.</p> <table><thead><tr><th>App</th> <th>Old version</th> <th>Result</th></tr></thead><tbody> <tr><td>Coolapk</td> <td>15.0.3</td> <td>Crashes on open</td></tr> <tr><td>Weibo</td> <td>15.11.1</td> <td>Scrolls, 32MB</td></tr> <tr><td>Xiaohongshu</td> <td>8.33.0</td> <td>Stuck on splash screen, then quit on its own</td></tr> <tr><td>Douyin</td> <td>20.3.0</td> <td>Crashes on open</td></tr> </tbody></table> <p>Old Weibo genuinely works. Tap through the agreement and you're in the feed; it scrolls without logging in, images all fine.</p> <figure><img src="/assets/img/tinydroid-weibo-agreed.jpg" alt="Old Weibo scrolling its feed in TinyDroid" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>Old Weibo scrolling</figcaption></figure> <p>Xiaohongshu came close. The agreement tap worked, the splash screen showed, but it never got in — after a while it dropped back to the home screen by itself.</p> <figure><img src="/assets/img/tinydroid-xhs-agreed.jpg" alt="Old Xiaohongshu stuck on its splash screen in TinyDroid" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>Xiaohongshu stuck on splash</figcaption></figure> <p>Old versions have another problem: one day they may force an upgrade. If you're using one long-term, don't log in with your main account.</p> <p>Four apps tried, only old Weibo works properly. Big Chinese apps are basically a lost cause here; it suits small apps without hardening.</p> <p>One more thing: the 50MB it shows isn't a hard cap. Go over and it works something out, giving more if really needed. Web pages embedded in apps are separate — those rely on Chrome on your computer, at 200-plus MB.</p> <h2>Apps not worth trying</h2> <p>These kinds are hopeless before you even install; don't waste time downloading:</p> <ul> <li>32-bit only. Anything with native libraries needs an arm64 build.</li> <li>Anything relying on Google services. No Google sign-in, push, or maps.</li> <li>Anything relying on background running. Closed is closed; it won't quietly collect messages.</li> <li>Anything relying on hardware. Camera, location, Bluetooth, NFC — none of it.</li> </ul> <p>The project itself tried 368 open-source apps from F-Droid and 150-plus ran fine. If open-source apps fare like that, Chinese commercial apps will only be harder — which is why I tried them one by one.</p> <h2>If you want to try it</h2> <p>Download from the GitHub Releases page, nowhere else. The Windows build will warn about an unknown publisher, and antivirus may flag it — that's the lack of code signing. The download page has checksum files; check them if you're uneasy, and delete it unused if they don't match. As long as your computer isn't ancient — Windows 10 or later, or a Linux from the last few years — you're fine.</p> <p>By default it reports usage once a day. If that bothers you, start it with <code>--no-stats</code> to turn it off:</p><pre><code>./tinydroid --serve 8080 --net --no-stats</code></pre><p>Then open localhost:8080 in your browser. The Windows build is simpler: run it and drag the APK into the window.</p> <p>Don't just check whether it opens. Try logging in, see if images and video show, close and reopen to check your data is still there. Data lives in the program folder; delete the folder and it's all gone. To share files with the computer, add <code>--share</code> followed by a folder path.</p> <p>Android developers can also connect over adb for debugging. I didn't try that; the project says it works, just without breakpoints. Fine for checking UI changes; real debugging still needs an emulator.</p> <h2>When it won't open</h2> <p>Refused at startup usually means you're in a VM, or one is already running. Use a real computer and close the old one.</p> <p>If the app quits by itself, try <code>--no-jit</code> or <code>--no-pack</code>, note which one helped, and mention it when filing an issue.</p> <p>No network in the web version — check you didn't miss <code>--net</code>. Web pages inside apps not opening means Chrome isn't installed on the computer. Logs sit in the storage folder; look them over before sending them to anyone, they contain app names and URLs.</p> <h2>Last words</h2> <p>I'll keep it. Keeping a several-GB emulator around just to open one small app really isn't necessary; a few MB versus a few GB is too stark a difference.</p> <p>But it's only days old — the project started at the end of 2026 and is at v0.11.5 now. Compatibility is try-it-and-see, current versions of big Chinese apps basically all failed, and downgrading only got Weibo scrolling.</p> <p>Spend ten minutes trying the app you actually want. If it works, keep it; if not, delete the folder and walk away. Free for personal use, paid for companies. And the project says it has nothing to do with any token — anyone issuing coins under its name is a scammer.</p> <p>Project: <a href="https://github.com/zhinea/tinydroid" rel="nofollow">github.com/zhinea/tinydroid</a></p> </div> </article> <section class="related"><h2>Related posts</h2><div class="related-grid"> <a class="related-card" href="/posts/jumpserver-guide/"> <img src="/assets/img/jumpserver-cover.jpg" alt="Illustration of server racks behind a single controlled gateway" loading="lazy" width="1600" height="900" decoding="async"> <span><h3>JumpServer After a Year: All 9 of My Machines Log In Through It</h3><p>2026-12-31 · Security</p></span> </a> <a class="related-card" href="/posts/neoheberg-free-vps-review/"> <img src="/assets/img/neoheberg-cover.webp" alt="Paris and the Eiffel Tower at dusk" loading="lazy" width="1200" height="675" decoding="async"> <span><h3>NeoHeberg Free VPS in France, Hands-On: $0, IPv6-Only, and I Use It for Monitoring</h3><p>2026-12-30 · Servers & VPS</p></span> </a> <a class="related-card" href="/posts/acck-los-angeles-review/"> <img src="/assets/img/acck-la-cover.webp" alt="Los Angeles skyline with server racks linked by red-gold network arcs" loading="lazy" width="1400" height="788" decoding="async"> <span><h3>A US Server You Can Pay for with Alipay: ACCK Los Angeles from 19.99 yuan/month, 135 Days Without a Reboot</h3><p>2026-12-27 · Servers & VPS</p></span> </a></div></section></div> <aside class="sidebar"> <div class="widget"><h3>Categories</h3><ul class="cat-list"><li><a href="/categories/self-hosting/">Self-hosted<em>1</em></a></li><li><a href="/categories/servers-vps/">Servers & VPS<em>3</em></a></li><li><a href="/categories/monitoring-ops/">Monitoring & Ops<em>1</em></a></li><li><a href="/categories/security/">Security<em>3</em></a></li><li><a href="/categories/network-dns/">Network & DNS<em>2</em></a></li></ul></div> <div class="widget"><h3>Recent posts</h3><ul class="recent-list"><li><a href="/posts/jumpserver-guide/">JumpServer After a Year: All 9 of My Machines Log In Through It</a><time>2026-12-31</time></li><li><a href="/posts/neoheberg-free-vps-review/">NeoHeberg Free VPS in France, Hands-On: $0, IPv6-Only, and I Use It for Monitoring</a><time>2026-12-30</time></li><li><a href="/posts/acck-los-angeles-review/">A US Server You Can Pay for with Alipay: ACCK Los Angeles from 19.99 yuan/month, 135 Days Without a Reboot</a><time>2026-12-27</time></li><li><a href="/posts/free-vps-2026/">Truly Free VPS in 2026: Which Providers You Can Actually Use Without a Card</a><time>2026-12-23</time></li><li><a href="/posts/uptime-kuma-guide/">Uptime Kuma Guide: Self-Hosted Service Monitoring in Docker That Alerts You the Moment Something Breaks</a><time>2026-12-20</time></li></ul></div> <div class="widget"><h3>Topics</h3><div class="tag-cloud"><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">Emulator</a><a class="tag" href="/tags/jumpserver/">JumpServer</a><a class="tag" href="/tags/cowrie/">Cowrie</a><a class="tag" href="/tags/security/">Security</a><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag" href="/tags/dns/">DNS</a><a class="tag" href="/tags/uptime-kuma/">Uptime Kuma</a><a class="tag" href="/tags/vaultwarden/">Vaultwarden</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/monitoring/">Monitoring</a><a class="tag" href="/tags/password-manager/">Password Management</a><a class="tag" href="/tags/free-vps/">Free VPS</a><a class="tag" href="/tags/vps-review/">VPS Review</a><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/neoheberg/">NeoHeberg</a><a class="tag" href="/tags/ipv6/">IPv6</a><a class="tag" href="/tags/honeypot/">Honeypot</a><a class="tag" href="/tags/ssh/">SSH</a><a class="tag" href="/tags/ddns/">DDNS</a><a class="tag" href="/tags/status-page/">Status Page</a><a class="tag" href="/tags/bitwarden/">Bitwarden</a><a class="tag" href="/tags/2fa/">2FA</a><a class="tag" href="/tags/no-credit-card/">No Credit Card</a><a class="tag" href="/tags/linux/">Linux</a><a class="tag" href="/tags/alipay/">Alipay</a><a class="tag" href="/tags/cn2/">CN2</a><a class="tag" href="/tags/debian/">Debian</a><a class="tag" href="/tags/wireguard/">WireGuard</a><a class="tag" href="/tags/mesh-vpn/">Mesh VPN</a></div></div> </aside> </div></template><template data-lang-body="ko"><div class="layout narrow"><div><article class="card"> <span class="cat-chip">셀프호스팅</span> <h1>TinyDroid: 에뮬레이터 없이 컴퓨터에서 안드로이드 앱 열기</h1> <p class="meta"><time datetime="2027-01-02">2027-01-02</time><span>·</span><span class="cat">셀프호스팅</span><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">에뮬레이터</a></p> <div class="article-body"> <p>컴퓨터에서 잠깐 안드로이드 앱을 열어야 할 때, 예전에는 에뮬레이터를 켜는 수밖에 없었습니다. 켜기만 해도 몇 GB가 날아가고, 끄는 것도 느리죠. TinyDroid는 다른 길입니다. 휴대폰을 에뮬레이션하지 않고 컴퓨터에서 안드로이드 앱을 직접 돌립니다. Wine이 윈도우 프로그램을 돌리는 것과 비슷합니다. APK를 끌어다 넣으면 열리고, 안 쓰면 폴더를 지우면 깨끗이 사라집니다.</p> <p>먼저 안 되는 것부터. 한 번에 앱 하나만, 백그라운드 없음 — 위챗을 띄워놓고 메시지 받는 건 기대하지 마세요. 카메라, 위치, 구글 서비스도 없습니다. 가상머신, Docker, WSL 안에서는 아예 시작을 거부합니다. 진짜 컴퓨터에서만 됩니다.</p> <figure><img src="/assets/img/tinydroid-cover.jpg" alt="컴퓨터 책상 위에 떠 있는 휴대폰" loading="lazy" width="1600" height="900" decoding="async"></figure> <h2>쿨안(酷安)을 써봤더니 열자마자 죽었습니다</h2> <p>시작하면 브라우저에 안드로이드 홈 화면이 뜨는데, 메모리 사용량이 3MB라고 나옵니다. 이건 확실히 가볍습니다.</p> <p>쿨안 최신 버전은 설치는 됐고 아이콘도 홈 화면에 있었습니다:</p> <figure><img src="/assets/img/tinydroid-coolapk.jpg" alt="TinyDroid에 쿨안을 설치한 뒤의 홈 화면" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>쿨안 설치 완료</figcaption></figure> <p>누르자마자 죽습니다. 쿨안은 하드닝 셸이 씌워져 있어 TinyDroid가 뚫지 못합니다. 설치만 되고 안 돌아가면 소용없죠.</p> <h2>웨이보 최신 버전은 검은 화면</h2> <p>웨이보 최신 버전은 죽지는 않았지만 열면 온통 검은 화면이었습니다. 14MB를 쓴다고 나오는데 한참 기다려도 그대로 검었고, 아무것도 볼 수 없었습니다.</p> <figure><img src="/assets/img/tinydroid-weibo.jpg" alt="TinyDroid에서 웨이보를 열면 검은 화면" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>웨이보 검은 화면</figcaption></figure> <h2>구버전으로 내리니 웨이보는 돌아갑니다</h2> <p>최신 버전이 안 돼서 APKPure에서 구버전을 몇 개 받아 하나씩 써봤습니다.</p> <table><thead><tr><th>앱</th> <th>구버전</th> <th>결과</th></tr></thead><tbody> <tr><td>쿨안</td> <td>15.0.3</td> <td>열자마자 죽음</td></tr> <tr><td>웨이보</td> <td>15.11.1</td> <td>스크롤 가능, 32MB</td></tr> <tr><td>샤오홍슈</td> <td>8.33.0</td> <td>시작 화면에서 멈추더니 스스로 종료</td></tr> <tr><td>더우인</td> <td>20.3.0</td> <td>열자마자 죽음</td></tr> </tbody></table> <p>웨이보 구버전은 진짜 됩니다. 동의 버튼을 누르면 추천 피드로 들어가고, 로그인 없이도 스크롤되고 이미지도 정상입니다.</p> <figure><img src="/assets/img/tinydroid-weibo-agreed.jpg" alt="TinyDroid에서 웨이보 구버전 피드 스크롤" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>웨이보 구버전 스크롤 중</figcaption></figure> <p>샤오홍슈는 아쉬웠습니다. 동의는 눌리고 시작 화면도 나왔는데 안으로 들어가질 못하고, 조금 기다리니 스스로 홈 화면으로 돌아갔습니다.</p> <figure><img src="/assets/img/tinydroid-xhs-agreed.jpg" alt="TinyDroid에서 샤오홍슈 구버전이 시작 화면에 멈춤" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>샤오홍슈 시작 화면에서 멈춤</figcaption></figure> <p>구버전은 또 다른 문제가 있습니다. 언젠가 강제 업그레이드가 걸릴 수 있죠. 오래 쓸 거면 본계정으로 로그인하지 마세요.</p> <p>네 개를 써보니 웨이보 구버전만 제대로 됐습니다. 중국 대형 앱은 사실상 기대하기 어렵고, 하드닝 없는 작은 앱에 맞는 도구입니다.</p> <p>한 가지 더, 표시되는 50MB는 딱딱한 상한이 아닙니다. 넘으면 알아서 방법을 찾고, 정말 필요하면 더 줍니다. 앱 안에 박힌 웹페이지는 별개로, 컴퓨터의 Chrome에 기대어 200MB 넘게 씁니다.</p> <h2>시도할 가치 없는 앱</h2> <p>아래 종류는 설치 전부터 답이 없습니다. 다운로드하며 시간 낭비하지 마세요:</p> <ul> <li>32비트 전용. 네이티브 라이브러리가 있으면 arm64 빌드가 있어야 합니다.</li> <li>구글 서비스에 기대는 앱. 구글 로그인, 푸시, 지도가 없습니다.</li> <li>백그라운드에 기대는 앱. 끄면 끝, 몰래 메시지를 받아주지 않습니다.</li> <li>하드웨어에 기대는 앱. 카메라, 위치, 블루투스, NFC 전부 없습니다.</li> </ul> <p>프로젝트 쪽에서 F-Droid 오픈소스 앱 368개를 직접 써봤는데 150개 넘게 정상 동작했다고 합니다. 오픈소스가 이 정도면 중국 상용 앱은 더 어렵겠죠. 그래서 제가 하나씩 써본 겁니다.</p> <h2>써보고 싶다면</h2> <p>GitHub Releases 페이지에서 받으세요, 다른 곳 말고요. 윈도우 버전은 게시자 미상 경고가 뜨고 백신도 잡을 수 있는데, 코드 서명이 없어서 그렇습니다. 다운로드 페이지에 체크섬 파일이 있으니 불안하면 맞춰보고, 안 맞으면 쓰지 말고 지우세요. 컴퓨터가 너무 오래되지 않았으면 됩니다. Windows 10 이상, 아니면 최근 몇 년 리눅스면 됩니다.</p> <p>기본으로 하루 한 번 사용 현황을 보고합니다. 신경 쓰이면 시작할 때 <code>--no-stats</code>를 붙여 끄세요:</p><pre><code>./tinydroid --serve 8080 --net --no-stats</code></pre><p>시작 후 브라우저에서 localhost:8080을 열면 됩니다. 윈도우 버전은 더 간단해서, 실행하고 APK를 창에 끌어다 넣으면 됩니다.</p> <p>설치하고 열리는지만 보지 마세요. 로그인도 해보고, 이미지와 영상이 나오는지, 껐다 켜도 데이터가 남아 있는지 확인하세요. 데이터는 프로그램 폴더 안에 있고, 폴더를 지우면 전부 지워집니다. 컴퓨터와 파일을 주고받으려면 <code>--share</code> 뒤에 폴더 경로를 붙이세요.</p> <p>안드로이드 개발자는 adb로 붙어 디버깅도 할 수 있습니다. 저는 안 해봤고, 프로젝트 말로는 되지만 중단점은 못 건다고 합니다. 화면 수정 확인용으로는 괜찮고, 진짜 디버깅은 에뮬레이터가 필요합니다.</p> <h2>안 열릴 때</h2> <p>시작부터 거부당하면 대개 가상머신 안이거나 이미 하나가 떠 있는 겁니다. 진짜 컴퓨터로 바꾸고 기존 것을 끄세요.</p> <p>앱이 스스로 종료되면 <code>--no-jit</code>나 <code>--no-pack</code>을 시도해보고, 어느 쪽이 먹혔는지 적어두었다가 이슈를 올릴 때 말해주세요.</p> <p>웹 버전에서 네트워크가 안 되면 <code>--net</code>을 빠뜨렸는지 보세요. 앱 속 웹페이지가 안 열리면 컴퓨터에 Chrome이 없는 겁니다. 로그는 storage 폴더에 있으니, 남에게 보내기 전에 직접 한 번 보세요. 앱 이름과 URL이 들어 있습니다.</p> <h2>마지막으로</h2> <p>저는 남겨둘 겁니다. 작은 앱 하나 열자고 몇 GB짜리 에뮬레이터를 키우는 건 확실히 과합니다. 몇 MB와 몇 GB의 차이는 너무 크죠.</p> <p>다만 나온 지 며칠 안 됐습니다. 2026년 말에 시작한 프로젝트로 지금 v0.11.5입니다. 호환성은 하나씩 써봐야 알고, 중국 대형 앱 최신 버전은 사실상 전멸, 구버전으로 내려도 웨이보만 스크롤됐습니다.</p> <p>10분만 내서 실제로 쓰고 싶은 앱으로 시험해보세요. 되면 남기고, 안 되면 폴더 지우고 떠나면 됩니다. 개인 사용은 무료, 회사 사용은 유료입니다. 그리고 프로젝트 쪽 말로는 어떤 토큰과도 관계없으니, 이 이름으로 코인을 발행하는 건 전부 사기입니다.</p> <p>프로젝트 주소: <a href="https://github.com/zhinea/tinydroid" rel="nofollow">github.com/zhinea/tinydroid</a></p> </div> </article> <section class="related"><h2>관련 글</h2><div class="related-grid"> <a class="related-card" href="/posts/jumpserver-guide/"> <img src="/assets/img/jumpserver-cover.jpg" alt="하나의 통제된 게이트웨이 뒤 서버 랙 일러스트" loading="lazy" width="1600" height="900" decoding="async"> <span><h3>JumpServer 1년 넘게 써보니: 기계 9대 전부 여기서 로그인한다</h3><p>2026-12-31 · 보안</p></span> </a> <a class="related-card" href="/posts/neoheberg-free-vps-review/"> <img src="/assets/img/neoheberg-cover.webp" alt="황혼의 파리와 에펠탑" loading="lazy" width="1200" height="675" decoding="async"> <span><h3>프랑스 무료 VPS NeoHeberg 실측: 0원, 순수 IPv6, 나는 여기에 모니터링을 돌린다</h3><p>2026-12-30 · 서버와 VPS</p></span> </a> <a class="related-card" href="/posts/acck-los-angeles-review/"> <img src="/assets/img/acck-la-cover.webp" alt="서버 랙과 붉은 금빛 네트워크 호로 연결된 로스앤젤레스 스카이라인" loading="lazy" width="1400" height="788" decoding="async"> <span><h3>알리페이로 결제되는 미국 서버: ACCK 로스앤젤레스 월 19.99위안부터, 135일 무재부팅 실사용</h3><p>2026-12-27 · 서버와 VPS</p></span> </a></div></section></div> <aside class="sidebar"> <div class="widget"><h3>카테고리</h3><ul class="cat-list"><li><a href="/categories/self-hosting/">셀프호스팅<em>1</em></a></li><li><a href="/categories/servers-vps/">서버와 VPS<em>3</em></a></li><li><a href="/categories/monitoring-ops/">모니터링·운영<em>1</em></a></li><li><a href="/categories/security/">보안<em>3</em></a></li><li><a href="/categories/network-dns/">네트워크·DNS<em>2</em></a></li></ul></div> <div class="widget"><h3>최근 글</h3><ul class="recent-list"><li><a href="/posts/jumpserver-guide/">JumpServer 1년 넘게 써보니: 기계 9대 전부 여기서 로그인한다</a><time>2026-12-31</time></li><li><a href="/posts/neoheberg-free-vps-review/">프랑스 무료 VPS NeoHeberg 실측: 0원, 순수 IPv6, 나는 여기에 모니터링을 돌린다</a><time>2026-12-30</time></li><li><a href="/posts/acck-los-angeles-review/">알리페이로 결제되는 미국 서버: ACCK 로스앤젤레스 월 19.99위안부터, 135일 무재부팅 실사용</a><time>2026-12-27</time></li><li><a href="/posts/free-vps-2026/">2026년 진짜 무료 VPS 총정리: 카드 등록 없이 쓸 수 있는 곳은 어디인가</a><time>2026-12-23</time></li><li><a href="/posts/uptime-kuma-guide/">Uptime Kuma 가이드: Docker 셀프 호스팅 서비스 모니터링, 죽으면 바로 알려줍니다</a><time>2026-12-20</time></li></ul></div> <div class="widget"><h3>주제</h3><div class="tag-cloud"><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">에뮬레이터</a><a class="tag" href="/tags/jumpserver/">JumpServer</a><a class="tag" href="/tags/cowrie/">Cowrie</a><a class="tag" href="/tags/security/">보안</a><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag" href="/tags/dns/">DNS</a><a class="tag" href="/tags/uptime-kuma/">Uptime Kuma</a><a class="tag" href="/tags/vaultwarden/">Vaultwarden</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/monitoring/">모니터링</a><a class="tag" href="/tags/password-manager/">비밀번호 관리</a><a class="tag" href="/tags/free-vps/">무료 VPS</a><a class="tag" href="/tags/vps-review/">VPS 실사용 리뷰</a><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/neoheberg/">NeoHeberg</a><a class="tag" href="/tags/ipv6/">IPv6</a><a class="tag" href="/tags/honeypot/">허니팟</a><a class="tag" href="/tags/ssh/">SSH</a><a class="tag" href="/tags/ddns/">DDNS</a><a class="tag" href="/tags/status-page/">상태 페이지</a><a class="tag" href="/tags/bitwarden/">Bitwarden</a><a class="tag" href="/tags/2fa/">2FA</a><a class="tag" href="/tags/no-credit-card/">카드 불필요</a><a class="tag" href="/tags/linux/">Linux</a><a class="tag" href="/tags/alipay/">알리페이</a><a class="tag" href="/tags/cn2/">CN2</a><a class="tag" href="/tags/debian/">Debian</a><a class="tag" href="/tags/wireguard/">WireGuard</a><a class="tag" href="/tags/mesh-vpn/">메시 VPN</a></div></div> </aside> </div></template><template data-lang-body="ja"><div class="layout narrow"><div><article class="card"> <span class="cat-chip">セルフホスト</span> <h1>TinyDroid：エミュレータなしでパソコンからAndroidアプリを開く</h1> <p class="meta"><time datetime="2027-01-02">2027-01-02</time><span>·</span><span class="cat">セルフホスト</span><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">エミュレータ</a></p> <div class="article-body"> <p>パソコンでちょっとAndroidアプリを開きたいとき、今まではエミュレータを起動するしかありませんでした。起動だけで数GB消え、終了も遅い。TinyDroidは別のやり方です。スマホをエミュレートせず、パソコン上でAndroidアプリを直接動かします。WineでWindowsプログラムを動かすのに少し似ています。APKをドラッグすれば開き、使わなくなったらフォルダを消せばきれいに終わります。</p> <p>先に、向いていないことから。一度に1アプリだけ、バックグラウンドなし。WeChatを常駐させてメッセージを受ける、みたいな使い方は無理です。カメラ、位置情報、Googleサービスもありません。仮想マシン、Docker、WSLの中では起動自体を拒否されます。本物のパソコンでしか使えません。</p> <figure><img src="/assets/img/tinydroid-cover.jpg" alt="パソコンのデスク上に浮かぶスマホ" loading="lazy" width="1600" height="900" decoding="async"></figure> <h2>酷安を試したら、開いた瞬間に落ちた</h2> <p>起動するとブラウザにAndroidのホーム画面が出て、メモリ使用量は3MBと表示されます。ここは本当に軽い。</p> <p>酷安の最新版はインストールできて、アイコンもホーム画面にありました：</p> <figure><img src="/assets/img/tinydroid-coolapk.jpg" alt="TinyDroidに酷安を入れた後のホーム画面" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>酷安インストール完了</figcaption></figure> <p>タップした瞬間に落ちます。酷安には堅牢化シェルがかかっていて、TinyDroidでは突破できません。入っても動かなければ意味がありません。</p> <h2>微博の最新版は真っ黒</h2> <p>微博の最新版は落ちませんでしたが、開くと真っ黒でした。14MB使用と出たまま、しばらく待っても黒いままで、何も見えません。</p> <figure><img src="/assets/img/tinydroid-weibo.jpg" alt="TinyDroidで微博を開くと真っ黒" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>微博は開くと真っ黒</figcaption></figure> <h2>旧版に下げたら、微博は読めた</h2> <p>最新版がダメなので、APKPureから旧版をいくつか落として順に試しました。</p> <table><thead><tr><th>アプリ</th> <th>旧版</th> <th>結果</th></tr></thead><tbody> <tr><td>酷安</td> <td>15.0.3</td> <td>開いた瞬間に落ちる</td></tr> <tr><td>微博</td> <td>15.11.1</td> <td>読める、32MB</td></tr> <tr><td>小紅書</td> <td>8.33.0</td> <td>起動画面で止まり、やがて自分で終了</td></tr> <tr><td>抖音</td> <td>20.3.0</td> <td>開いた瞬間に落ちる</td></tr> </tbody></table> <p>微博の旧版は本当に使えます。同意をタップすればおすすめフィードに入り、ログインしなくても読めて、画像も正常です。</p> <figure><img src="/assets/img/tinydroid-weibo-agreed.jpg" alt="TinyDroidで微博旧版のフィードを読む" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>微博旧版が読めている</figcaption></figure> <p>小紅書はあと一歩でした。同意はタップできて起動画面も出ましたが、中に入れず、しばらくすると自分でホーム画面に戻りました。</p> <figure><img src="/assets/img/tinydroid-xhs-agreed.jpg" alt="TinyDroidで小紅書旧版が起動画面で止まる" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>小紅書は起動画面で停止</figcaption></figure> <p>旧版にはもう一つ問題があって、いつか強制アップグレードが来るかもしれません。長く使うなら本アカウントでログインしない方がいいです。</p> <p>4つ試して、まともに使えたのは微博の旧版だけ。中国の大手アプリは基本的に期待できず、堅牢化のない小さなアプリ向きです。</p> <p>もう一つ、表示される50MBは硬い上限ではありません。超えたら自分で何とかして、本当に必要なら増やします。アプリ内に埋め込まれたWebページは別で、パソコン側のChromeに頼って200MB超使います。</p> <h2>試すだけ無駄なアプリ</h2> <p>以下の種類は入れる前から無理なので、ダウンロードで時間を浪費しないでください：</p> <ul> <li>32ビット版しかないもの。ネイティブライブラリがあるならarm64ビルドが必要です。</li> <li>Googleサービス頼みのもの。Googleログイン、プッシュ、マップはありません。</li> <li>バックグラウンド頼みのもの。閉じたら終わりで、こっそりメッセージは受けません。</li> <li>ハードウェア頼みのもの。カメラ、位置情報、Bluetooth、NFC、どれもありません。</li> </ul> <p>公式自身がF-Droidのオープンソースアプリ368個を試して、150個以上が正常に動いたそうです。オープンソースでそれなら、中国の商用アプリはもっと厳しい。だから私も一つずつ試したわけです。</p> <h2>試したい人へ</h2> <p>GitHubのReleasesページからダウンロードしてください、他所ではダメです。Windows版は発行元不明の警告が出て、ウイルス対策ソフトに引っかかることもありますが、コード署名をしていないためです。ダウンロードページにチェックサムファイルがあるので、不安なら照合して、合わなければ使わずに消してください。パソコンが古すぎなければ大丈夫で、Windows 10以上か、ここ数年のLinuxで動きます。</p> <p>デフォルトで1日1回、使用状況を報告します。気になるなら起動時に <code>--no-stats</code> を付けて止めてください：</p><pre><code>./tinydroid --serve 8080 --net --no-stats</code></pre><p>起動後、ブラウザでlocalhost:8080を開けば使えます。Windows版はもっと簡単で、実行してAPKをウィンドウにドラッグするだけです。</p> <p>入れて、開くかどうかだけ見ないでください。ログインを試し、画像や動画が出るか、閉じて開き直してもデータが残っているか。データはプログラムフォルダの中にあり、フォルダを消せば全部消えます。パソコンとファイルを受け渡すには <code>--share</code> の後にフォルダパスを付けます。</p> <p>Android開発者ならadbでつないでデバッグもできます。私は試していませんが、公式によると可能で、ただしブレークポイントは張れないそうです。画面の見た目確認には使えて、本格的なデバッグはエミュレータが必要です。</p> <h2>開けないとき</h2> <p>起動を拒否されるのは、だいたい仮想マシンの中か、すでに1つ起動している場合です。本物のパソコンに替えて、古い方を閉じてください。</p> <p>アプリが自分で終了するなら、<code>--no-jit</code> か <code>--no-pack</code> を試して、どちらが効いたか覚えておき、issueを出すときに伝えてください。</p> <p>Web版でネットにつながらないなら、<code>--net</code> を付け忘れていないか確認を。アプリ内のWebページが開けないのは、パソコンにChromeが入っていないためです。ログはstorageフォルダにあります。人に送る前に自分で一度見てください、アプリ名やURLが入っています。</p> <h2>最後に</h2> <p>私は残しておきます。小さなアプリ1つ開くために数GBのエミュレータを飼うのは、確かに無駄です。数MBと数GBの差は大きすぎます。</p> <p>ただ、出たばかりです。2026年末に始まったプロジェクトで、今はv0.11.5。互換性は一つずつ試すしかなく、中国の大手アプリ最新版はほぼ全滅、旧版に下げても読めたのは微博だけでした。</p> <p>10分使って、実際に使いたいアプリで試してみてください。動けば残し、ダメならフォルダを消して終わり。個人利用は無料、会社利用は有料です。あと公式によると、どんなトークンとも関係ないそうで、この名前でコインを発行しているのは全部詐欺です。</p> <p>プロジェクト：<a href="https://github.com/zhinea/tinydroid" rel="nofollow">github.com/zhinea/tinydroid</a></p> </div> </article> <section class="related"><h2>関連記事</h2><div class="related-grid"> <a class="related-card" href="/posts/jumpserver-guide/"> <img src="/assets/img/jumpserver-cover.jpg" alt="単一の管理ゲートウェイの奥にあるサーバーラックのイラスト" loading="lazy" width="1600" height="900" decoding="async"> <span><h3>JumpServerを1年以上使って：9台すべてここからログイン</h3><p>2026-12-31 · セキュリティ</p></span> </a> <a class="related-card" href="/posts/neoheberg-free-vps-review/"> <img src="/assets/img/neoheberg-cover.webp" alt="夕暮れのパリとエッフェル塔" loading="lazy" width="1200" height="675" decoding="async"> <span><h3>フランスの無料VPS NeoHeberg実測：0円・IPv6のみ、監視用途で運用中</h3><p>2026-12-30 · サーバーとVPS</p></span> </a> <a class="related-card" href="/posts/acck-los-angeles-review/"> <img src="/assets/img/acck-la-cover.webp" alt="サーバーラックと赤金のネットワーク弧で結ばれたロサンゼルスの夜景" loading="lazy" width="1400" height="788" decoding="async"> <span><h3>Alipay で払えるアメリカのサーバー：ACCK ロサンゼルス 月19.99元から、135日無再起動の実測</h3><p>2026-12-27 · サーバーとVPS</p></span> </a></div></section></div> <aside class="sidebar"> <div class="widget"><h3>カテゴリ</h3><ul class="cat-list"><li><a href="/categories/self-hosting/">セルフホスト<em>1</em></a></li><li><a href="/categories/servers-vps/">サーバーとVPS<em>3</em></a></li><li><a href="/categories/monitoring-ops/">監視と運用<em>1</em></a></li><li><a href="/categories/security/">セキュリティ<em>3</em></a></li><li><a href="/categories/network-dns/">ネットワークとDNS<em>2</em></a></li></ul></div> <div class="widget"><h3>最近の記事</h3><ul class="recent-list"><li><a href="/posts/jumpserver-guide/">JumpServerを1年以上使って：9台すべてここからログイン</a><time>2026-12-31</time></li><li><a href="/posts/neoheberg-free-vps-review/">フランスの無料VPS NeoHeberg実測：0円・IPv6のみ、監視用途で運用中</a><time>2026-12-30</time></li><li><a href="/posts/acck-los-angeles-review/">Alipay で払えるアメリカのサーバー：ACCK ロサンゼルス 月19.99元から、135日無再起動の実測</a><time>2026-12-27</time></li><li><a href="/posts/free-vps-2026/">2026年の本当に無料な VPS まとめ：カード登録なしで使えるのはどこか</a><time>2026-12-23</time></li><li><a href="/posts/uptime-kuma-guide/">Uptime Kuma ガイド：Docker でセルフホスト監視、落ちたら即座に通知</a><time>2026-12-20</time></li></ul></div> <div class="widget"><h3>特集</h3><div class="tag-cloud"><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">エミュレータ</a><a class="tag" href="/tags/jumpserver/">JumpServer</a><a class="tag" href="/tags/cowrie/">Cowrie</a><a class="tag" href="/tags/security/">セキュリティ</a><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag" href="/tags/dns/">DNS</a><a class="tag" href="/tags/uptime-kuma/">Uptime Kuma</a><a class="tag" href="/tags/vaultwarden/">Vaultwarden</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/monitoring/">監視</a><a class="tag" href="/tags/password-manager/">パスワード管理</a><a class="tag" href="/tags/free-vps/">無料VPS</a><a class="tag" href="/tags/vps-review/">VPS レビュー</a><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/neoheberg/">NeoHeberg</a><a class="tag" href="/tags/ipv6/">IPv6</a><a class="tag" href="/tags/honeypot/">ハニーポット</a><a class="tag" href="/tags/ssh/">SSH</a><a class="tag" href="/tags/ddns/">DDNS</a><a class="tag" href="/tags/status-page/">ステータスページ</a><a class="tag" href="/tags/bitwarden/">Bitwarden</a><a class="tag" href="/tags/2fa/">2FA</a><a class="tag" href="/tags/no-credit-card/">カード不要</a><a class="tag" href="/tags/linux/">Linux</a><a class="tag" href="/tags/alipay/">Alipay</a><a class="tag" href="/tags/cn2/">CN2</a><a class="tag" href="/tags/debian/">Debian</a><a class="tag" href="/tags/wireguard/">WireGuard</a><a class="tag" href="/tags/mesh-vpn/">メッシュVPN</a></div></div> </aside> </div></template><template data-lang-body="ru"><div class="layout narrow"><div><article class="card"> <span class="cat-chip">Self-hosted</span> <h1>TinyDroid: Android-приложения на компьютере без эмулятора</h1> <p class="meta"><time datetime="2027-01-02">2027-01-02</time><span>·</span><span class="cat">Self-hosted</span><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">Эмулятор</a></p> <div class="article-body"> <p>Когда на компьютере срочно нужно Android-приложение, раньше приходилось запускать эмулятор. Он съедает несколько ГБ уже при открытии, да и закрывается медленно. TinyDroid идёт другим путём: телефон не эмулирует, а запускает Android-приложения прямо на компьютере, чем-то похоже на Wine с Windows-программами. Перетащил APK — открылось; не нужно — удалил папку, и чисто.</p> <p>Сначала о том, для чего он не годится. Одно приложение за раз, никакого фона — держать WeChat открытым ради сообщений не выйдет. Камеры, геолокации и сервисов Google тоже нет. В виртуальной машине, Docker или WSL он вообще отказывается стартовать; работает только на настоящем компьютере.</p> <figure><img src="/assets/img/tinydroid-cover.jpg" alt="Телефон, парящий над компьютерным столом" loading="lazy" width="1600" height="900" decoding="async"></figure> <h2>Проверил Coolapk: падает при открытии</h2> <p>После запуска в браузере появляется домашний экран Android, и расход памяти — всего 3 МБ. Это правда легко.</p> <p>Свежий Coolapk установился, значок на домашнем экране был:</p> <figure><img src="/assets/img/tinydroid-coolapk.jpg" alt="Домашний экран после установки Coolapk в TinyDroid" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>Coolapk установился</figcaption></figure> <p>Нажимаешь — падает. У Coolapk оболочка защиты от взлома, TinyDroid её не проходит. Толку от установки, если не запускается.</p> <h2>Свежий Weibo: чёрный экран</h2> <p>Свежий Weibo не упал, но открылся сплошной чернотой. Показывало 14 МБ, я подождал прилично — всё та же чернота, смотреть нечего.</p> <figure><img src="/assets/img/tinydroid-weibo.jpg" alt="Weibo открывается чёрным экраном в TinyDroid" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>Weibo открывается чёрным</figcaption></figure> <h2>Старые версии: Weibo листается</h2> <p>Свежие версии не пошли, я скачал с APKPure несколько старых и проверил по очереди.</p> <table><thead><tr><th>Приложение</th> <th>Старая версия</th> <th>Итог</th></tr></thead><tbody> <tr><td>Coolapk</td> <td>15.0.3</td> <td>Падает при открытии</td></tr> <tr><td>Weibo</td> <td>15.11.1</td> <td>Листается, 32 МБ</td></tr> <tr><td>Xiaohongshu</td> <td>8.33.0</td> <td>Завис на заставке и сам вышел</td></tr> <tr><td>Douyin</td> <td>20.3.0</td> <td>Падает при открытии</td></tr> </tbody></table> <p>Старый Weibo правда работает. Нажал согласие — и ты в ленте рекомендаций; листается без входа в аккаунт, картинки в порядке.</p> <figure><img src="/assets/img/tinydroid-weibo-agreed.jpg" alt="Старый Weibo листает ленту в TinyDroid" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>Старый Weibo листается</figcaption></figure> <p>Xiaohongshu был близок. Согласие нажималось, заставка появлялась, но внутрь не пускало — через некоторое время сам возвращался на домашний экран.</p> <figure><img src="/assets/img/tinydroid-xhs-agreed.jpg" alt="Старый Xiaohongshu завис на заставке в TinyDroid" loading="lazy" style="max-width:360px" width="720" height="1280" decoding="async"><figcaption>Xiaohongshu завис на заставке</figcaption></figure> <p>У старых версий есть ещё проблема: однажды могут принудительно обновить. Если пользуетесь долго, не входите в основной аккаунт.</p> <p>Из четырёх нормально заработал только старый Weibo. На крупные китайские приложения тут рассчитывать не приходится; это инструмент для маленьких приложений без защиты.</p> <p>И ещё: показанные 50 МБ — не жёсткий потолок. Превысишь — он что-нибудь придумает и при реальной нужде даст больше. Веб-страницы внутри приложений считаются отдельно: они опираются на Chrome на компьютере, а это двести с лишним МБ.</p> <h2>Приложения, которые пробовать не стоит</h2> <p>Эти виды безнадёжны ещё до установки, не тратьте время на скачивание:</p> <ul> <li>Только 32-битные. С нативными библиотеками нужна сборка arm64.</li> <li>Зависящие от сервисов Google. Входа через Google, пушей и карт нет.</li> <li>Зависящие от фона. Закрыл — значит закрыл, сообщения тихо собирать не будет.</li> <li>Зависящие от железа. Камеры, геолокации, Bluetooth, NFC — ничего этого нет.</li> </ul> <p>Сам проект проверил 368 открытых приложений с F-Droid, и 150 с лишним заработали нормально. Если с открытыми так, с китайскими коммерческими будет только труднее — поэтому я и проверял по одному.</p> <h2>Если хотите попробовать</h2> <p>Скачивайте со страницы Releases на GitHub, нигде больше. Windows-версия предупредит о неизвестном издателе, антивирус может ругнуться — это из-за отсутствия подписи кода. На странице загрузки есть файлы контрольных сумм; если неспокойно, сверьте, а не сойдётся — удалите, не пользуясь. Компьютер не должен быть древним: Windows 10 и выше или Linux последних лет.</p> <p>По умолчанию он раз в день отправляет статистику использования. Если это беспокоит, запускайте с <code>--no-stats</code>, чтобы отключить:</p><pre><code>./tinydroid --serve 8080 --net --no-stats</code></pre><p>После запуска откройте в браузере localhost:8080. Windows-версия проще: запустил и перетащил APK в окно.</p> <p>Не ограничивайтесь проверкой «открывается ли». Попробуйте войти, посмотрите, показываются ли картинки и видео, закройте и откройте снова — на месте ли данные. Данные лежат в папке программы; удалил папку — удалил всё. Для обмена файлами с компьютером добавьте <code>--share</code> и путь к папке.</p> <p>Android-разработчики могут ещё подключаться по adb для отладки. Я не пробовал; проект говорит, что работает, только без точек останова. Посмотреть изменения интерфейса годится, для настоящей отладки нужен эмулятор.</p> <h2>Когда не открывается</h2> <p>Отказ при старте обычно значит, что вы в виртуальной машине или один экземпляр уже запущен. Перейдите на настоящий компьютер и закройте старый.</p> <p>Если приложение само выходит, попробуйте <code>--no-jit</code> или <code>--no-pack</code>, запомните, что помогло, и упомяните при создании issue.</p> <p>Нет сети в веб-версии — проверьте, не забыли ли <code>--net</code>. Веб-страницы внутри приложений не открываются, когда на компьютере нет Chrome. Логи лежат в папке storage; перед отправкой кому-либо загляните сами, там имена приложений и адреса.</p> <h2>Напоследок</h2> <p>Я его оставлю. Держать эмулятор на несколько ГБ ради одного маленького приложения правда ни к чему; несколько МБ против нескольких ГБ — разница слишком заметная.</p> <p>Но ему всего несколько дней: проект начался в конце 2026 года, сейчас v0.11.5. Совместимость проверяется только опытом, свежие версии крупных китайских приложений почти все провалились, а откат помог только Weibo.</p> <p>Потратьте десять минут на то приложение, которое вам правда нужно. Работает — оставляйте, нет — удалите папку и уходите. Для личного использования бесплатно, для компаний платно. И проект говорит, что ни к каким токенам отношения не имеет: кто выпускает монеты под его именем — мошенники.</p> <p>Проект: <a href="https://github.com/zhinea/tinydroid" rel="nofollow">github.com/zhinea/tinydroid</a></p> </div> </article> <section class="related"><h2>Похожие статьи</h2><div class="related-grid"> <a class="related-card" href="/posts/jumpserver-guide/"> <img src="/assets/img/jumpserver-cover.jpg" alt="Иллюстрация серверных стоек за одним контролируемым шлюзом" loading="lazy" width="1600" height="900" decoding="async"> <span><h3>JumpServer спустя год с лишним: все 9 машин — через один вход</h3><p>2026-12-31 · Безопасность</p></span> </a> <a class="related-card" href="/posts/neoheberg-free-vps-review/"> <img src="/assets/img/neoheberg-cover.webp" alt="Париж и Эйфелева башня в сумерках" loading="lazy" width="1200" height="675" decoding="async"> <span><h3>Французский бесплатный VPS NeoHeberg на практике: 0 евро, только IPv6, я использую его для мониторинга</h3><p>2026-12-30 · Серверы и VPS</p></span> </a> <a class="related-card" href="/posts/acck-los-angeles-review/"> <img src="/assets/img/acck-la-cover.webp" alt="Ночной Лос-Анджелес с серверными стойками и красно-золотыми сетевыми дугами" loading="lazy" width="1400" height="788" decoding="async"> <span><h3>Американский сервер с оплатой через Alipay: ACCK Лос-Анджелес от 19,99 юаня в месяц, 135 дней без перезагрузки</h3><p>2026-12-27 · Серверы и VPS</p></span> </a></div></section></div> <aside class="sidebar"> <div class="widget"><h3>Категории</h3><ul class="cat-list"><li><a href="/categories/self-hosting/">Self-hosted<em>1</em></a></li><li><a href="/categories/servers-vps/">Серверы и VPS<em>3</em></a></li><li><a href="/categories/monitoring-ops/">Мониторинг и эксплуатация<em>1</em></a></li><li><a href="/categories/security/">Безопасность<em>3</em></a></li><li><a href="/categories/network-dns/">Сети и DNS<em>2</em></a></li></ul></div> <div class="widget"><h3>Недавние статьи</h3><ul class="recent-list"><li><a href="/posts/jumpserver-guide/">JumpServer спустя год с лишним: все 9 машин — через один вход</a><time>2026-12-31</time></li><li><a href="/posts/neoheberg-free-vps-review/">Французский бесплатный VPS NeoHeberg на практике: 0 евро, только IPv6, я использую его для мониторинга</a><time>2026-12-30</time></li><li><a href="/posts/acck-los-angeles-review/">Американский сервер с оплатой через Alipay: ACCK Лос-Анджелес от 19,99 юаня в месяц, 135 дней без перезагрузки</a><time>2026-12-27</time></li><li><a href="/posts/free-vps-2026/">По-настоящему бесплатные VPS в 2026 году: где реально можно обойтись без карты</a><time>2026-12-23</time></li><li><a href="/posts/uptime-kuma-guide/">Гайд по Uptime Kuma: свой мониторинг сервисов в Docker, который сразу сообщит о падении</a><time>2026-12-20</time></li></ul></div> <div class="widget"><h3>Темы</h3><div class="tag-cloud"><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">Эмулятор</a><a class="tag" href="/tags/jumpserver/">JumpServer</a><a class="tag" href="/tags/cowrie/">Cowrie</a><a class="tag" href="/tags/security/">Безопасность</a><a class="tag" href="/tags/ddns-go/">ddns-go</a><a class="tag" href="/tags/dns/">DNS</a><a class="tag" href="/tags/uptime-kuma/">Uptime Kuma</a><a class="tag" href="/tags/vaultwarden/">Vaultwarden</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/monitoring/">Мониторинг</a><a class="tag" href="/tags/password-manager/">Управление паролями</a><a class="tag" href="/tags/free-vps/">Бесплатные VPS</a><a class="tag" href="/tags/vps-review/">Обзор VPS</a><a class="tag" href="/tags/tailscale/">Tailscale</a><a class="tag" href="/tags/neoheberg/">NeoHeberg</a><a class="tag" href="/tags/ipv6/">IPv6</a><a class="tag" href="/tags/honeypot/">Ханипот</a><a class="tag" href="/tags/ssh/">SSH</a><a class="tag" href="/tags/ddns/">DDNS</a><a class="tag" href="/tags/status-page/">Статус-страница</a><a class="tag" href="/tags/bitwarden/">Bitwarden</a><a class="tag" href="/tags/2fa/">2FA</a><a class="tag" href="/tags/no-credit-card/">Без карты</a><a class="tag" href="/tags/linux/">Linux</a><a class="tag" href="/tags/alipay/">Alipay</a><a class="tag" href="/tags/cn2/">CN2</a><a class="tag" href="/tags/debian/">Debian</a><a class="tag" href="/tags/wireguard/">WireGuard</a><a class="tag" href="/tags/mesh-vpn/">Mesh VPN</a></div></div> </aside> </div></template>
+<script>
+(function(){
+var LANGS=['zh','en','ko','ja','ru'];
+var HTML_LANG={zh:'zh-CN',en:'en',ko:'ko',ja:'ja',ru:'ru'};
+var payload=window.__I18N__||{titles:{},bodies:{},ui:{},descs:{}};
+var zhTitle=document.title, zhBody=null, zhDesc=null;
+function mapLang(tag){if(!tag)return null;tag=String(tag).toLowerCase();
+  if(tag.indexOf('zh')===0)return 'zh';if(tag.indexOf('en')===0)return 'en';
+  if(tag.indexOf('ko')===0)return 'ko';if(tag.indexOf('ja')===0)return 'ja';
+  if(tag.indexOf('ru')===0)return 'ru';return null;}
+function tzLang(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+  if(tz==='Asia/Tokyo')return 'ja';
+  if(tz==='Asia/Seoul')return 'ko';
+  if(/^(Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Taipei|Hong_Kong|Macau))$/.test(tz))return 'zh';
+  if(/^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Astrakhan|Kirov|Ulyanovsk)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/.test(tz))return 'ru';
+  if(/^(America\/|Europe\/(London|Dublin)|Australia\/|Pacific\/Auckland)/.test(tz))return 'en';
+ }catch(e){}return null;}
+function countryLang(cc){if(!cc)return null;cc=String(cc).toUpperCase();
+  if(cc==='JP')return 'ja';if(cc==='KR')return 'ko';
+  if(['RU','BY','KZ','KG','TJ','UZ'].indexOf(cc)>=0)return 'ru';
+  if(['CN','TW','HK','MO','SG','MY'].indexOf(cc)>=0)return 'zh';
+  if(['US','GB','CA','AU','NZ','IE'].indexOf(cc)>=0)return 'en';
+  return null;}
+var scores={zh:0,en:0,ko:0,ja:0,ru:0};
+var navLangs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];
+navLangs.forEach(function(tag,i){var l=mapLang(tag);if(l)scores[l]+=i===0?3:1;});
+var tz=tzLang();if(tz)scores[tz]+=2;
+function winner(){var best=null,bestScore=0,tie=false;
+  LANGS.forEach(function(l){if(scores[l]>bestScore){best=l;bestScore=scores[l];tie=false;}
+    else if(scores[l]===bestScore&&bestScore>0){tie=true;}});
+  return (best&&bestScore>=2&&!tie)?best:null;}
+window.__ui=function(){return (payload.ui||{})[window.__lang]||(payload.ui||{}).zh||{};};
+function apply(lang){
+  if(LANGS.indexOf(lang)<0)lang='zh';
+  window.__lang=lang;
+  document.documentElement.setAttribute('lang',HTML_LANG[lang]);
+  var bodyEl=document.getElementById('page-body');
+  if(bodyEl){if(zhBody===null)zhBody=bodyEl.innerHTML;
+    var tpl=document.querySelector('template[data-lang-body="'+lang+'"]');
+    bodyEl.innerHTML=lang==='zh'?zhBody:(tpl?tpl.innerHTML:(payload.bodies[lang]||zhBody));}
+  document.title=lang==='zh'?zhTitle:(payload.titles[lang]||zhTitle);
+  var md=document.querySelector('meta[name="description"]');
+  if(md){if(zhDesc===null)zhDesc=md.getAttribute('content');
+    md.setAttribute('content',lang==='zh'?zhDesc:((payload.descs||{})[lang]||zhDesc));}
+  var ogt=document.querySelector('meta[property="og:title"]');
+  if(ogt)ogt.setAttribute('content',document.title);
+  var ogd=document.querySelector('meta[property="og:description"]');
+  if(ogd&&md)ogd.setAttribute('content',md.getAttribute('content'));
+  /* Each ?lang= variant self-canonicalises once its language is applied;
+     the no-param main URL canonicalises to itself (Chinese default). */
+  var canon=document.querySelector('link[rel="canonical"]');
+  if(canon)canon.setAttribute('href',location.origin+location.pathname+
+    (lang==='zh'?'':'?lang='+lang));
+  var ogu=document.querySelector('meta[property="og:url"]');
+  if(ogu&&canon)ogu.setAttribute('content',canon.getAttribute('href'));
+  var ui=window.__ui();
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');if(ui[k]!==undefined)el.textContent=ui[k];});
+  var tt=document.getElementById('theme-toggle');
+  if(tt&&ui.theme)tt.setAttribute('aria-label',ui.theme);
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.classList.toggle('active',b.getAttribute('data-lang')===lang);});
+  /* Keep internal navigation on the stable ?lang= entry for non-default
+     languages, so shared/indexed URLs carry the language explicitly. */
+  document.querySelectorAll('a[href^="/"]').forEach(function(a){
+    var href=a.getAttribute('href');
+    if(!href||href.indexOf('//')===0)return;
+    if(/[.](xml|txt|jpg|jpeg|png|webp|svg|ico)([?#]|$)/.test(href))return;
+    var base=href.split('?')[0].split('#')[0];
+    a.setAttribute('href',lang==='zh'?base:base+'?lang='+lang);});
+  document.dispatchEvent(new CustomEvent('langchange',{detail:{lang:lang}}));
+  initAdsAfterLanguage(lang);
+}
+/* Ad code must only initialise AFTER the final language version is applied
+   (so reviewers, crawlers and readers see the same version) and, for
+   EEA/UK/Switzerland visitors, only after CMP consent incl. Google
+   Purpose 1. No publisher ID yet: this is a deliberate no-op placeholder.
+   When AdSense is approved, load the ad script + Google CMP here, gated
+   on the consent state; never inject ads before this point. */
+var __adsLang=null;
+function initAdsAfterLanguage(lang){
+  if(__adsLang===lang)return;__adsLang=lang;
+  /* TODO(AdSense): if consent granted, initialise ads for `lang` here. */
+}
+window.__setLang=function(lang){
+  if(LANGS.indexOf(lang)<0)lang='zh';
+  try{localStorage.setItem('cylater-lang',lang);}catch(e){}
+  try{var u=new URL(location.href);
+    if(lang==='zh')u.searchParams.delete('lang');else u.searchParams.set('lang',lang);
+    history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  apply(lang);
+  try{if(window.umami&&umami.track)umami.track('language-switch',{lang:lang});}catch(e){}};
+/* Priority: explicit ?lang= (stable, indexable entry; hreflang alternates
+   point here) > saved manual choice > navigator.language (+timezone)
+   > IP geolocation as fallback only, cached in localStorage. */
+var queryLang=null;
+try{queryLang=new URLSearchParams(location.search).get('lang');}catch(e){}
+if(queryLang&&LANGS.indexOf(queryLang)>=0){
+  try{localStorage.setItem('cylater-lang',queryLang);}catch(e){}
+  apply(queryLang);return;}
+var manual=null;try{manual=localStorage.getItem('cylater-lang');}catch(e){}
+if(manual&&LANGS.indexOf(manual)>=0){apply(manual);return;}
+var navWinner=winner();
+apply(navWinner||'zh');
+if(navWinner)return; /* navigator.language decided: no IP lookup needed */
+/* IP geolocation fallback only; result cached so it runs at most once. */
+function ipCheck(cc){var l=countryLang(cc);if(!l)return;scores[l]+=2;
+  var w=winner();if(w&&w!==window.__lang){
+    try{localStorage.setItem('cylater-lang',w);}catch(e){}apply(w);}}
+try{var cached=localStorage.getItem('cylater-cc');
+  if(cached){ipCheck(cached);}
+  else{
+    var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},4000);
+    fetch('https://api.ip.sb/geoip',{signal:ctrl.signal})
+    .then(function(r){clearTimeout(timer);if(!r.ok)throw 0;return r.json();})
+    .then(function(d){var cc=d.country_code||'';try{localStorage.setItem('cylater-cc',cc);}catch(e){}ipCheck(cc);})
+    .catch(function(){return fetch('https://ipapi.co/json/').then(function(r){return r.json();})
+      .then(function(d){var cc=d.country_code||'';try{localStorage.setItem('cylater-cc',cc);}catch(e){}ipCheck(cc);});})
+    .catch(function(){});
+  }}catch(e){}
+})();
+</script>
+
+<script>(function(){function load(){var s=document.createElement('script');s.async=true;s.src='https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';document.head.appendChild(s);}if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:4000});}else{setTimeout(load,2500);}})();</script>
+<script>
+(function(){
+  var start=new Date('2026-12-30T00:00:00+08:00').getTime();
+  var el=document.getElementById('run-time');
+  var ipData=null;
+  function ui(){return window.__ui?window.__ui():{};}
+  function tick(){var d=Math.max(0,Date.now()-start);var days=Math.floor(d/864e5)+1;
+    var h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;
+    function p(n){return (n<10?'0':'')+n;}
+    var u=ui();
+    el.textContent=(u.run||'已运行')+' '+days+' '+(u.day||'天')+' '+p(h)+':'+p(m)+':'+p(sec);}
+  tick();setInterval(tick,1000);
+  var ipEl=document.getElementById('visitor-ip');
+  function renderIp(){if(!ipData)return;var u=ui();
+    ipEl.textContent=(u.ip||'你的 IP：')+ipData.ip+(ipData.loc?'（'+ipData.loc+'）':'');}
+  function show(ip,loc){ipData={ip:ip,loc:loc};renderIp();}
+  document.addEventListener('langchange',function(){tick();renderIp();});
+  function get(url){var c=new AbortController();var t=setTimeout(function(){c.abort();},4000);
+    return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
+  function locOf(d){var parts=[d.country_name||d.country,d.region,d.city].filter(Boolean);
+    return parts.filter(function(v,i){return parts.indexOf(v)===i;}).join(' ');}
+  get('https://api.ip.sb/geoip').then(function(d){show(d.ip,locOf(d));})
+  .catch(function(){return get('https://ipapi.co/json/').then(function(d){show(d.ip,locOf(d));});})
+  .catch(function(){return get('https://api.ipify.org?format=json').then(function(d){show(d.ip,'');});})
+  .catch(function(){ipEl.style.display='none';});
+})();
+</script>
+
+<script>
+(function(){
+  var m=location.pathname.match(/^\/posts\/([^\/]+)\/?$/);
+  if(!m)return;
+  var slug=decodeURIComponent(m[1]);
+  var engagedMs=0, visibleSince=document.visibilityState==='visible'?Date.now():null;
+  var maxScroll=0, sentFinal=false, sent60=false;
+  function engagedSeconds(){
+    var ms=engagedMs+(visibleSince?Date.now()-visibleSince:0);
+    return Math.round(ms/1000);
+  }
+  function scrollDepth(){
+    var doc=document.documentElement;
+    var h=Math.max(doc.scrollHeight,document.body?document.body.scrollHeight:0);
+    if(!h)return 100;
+    var pct=Math.round((window.scrollY+window.innerHeight)/h*100);
+    return Math.max(0,Math.min(100,pct));
+  }
+  function noteScroll(){var p=scrollDepth();if(p>maxScroll)maxScroll=p;}
+  noteScroll();
+  window.addEventListener('scroll',noteScroll,{passive:true});
+  window.addEventListener('resize',noteScroll,{passive:true});
+  function track(name,extra){
+    try{
+      if(!window.umami||!umami.track)return false;
+      var data={slug:slug,seconds:engagedSeconds(),
+                scroll_depth_percent:maxScroll,lang:window.__lang||'zh'};
+      if(extra)for(var k in extra)data[k]=extra[k];
+      umami.track(name,data);
+      return true;
+    }catch(e){return false;}
+  }
+  var timer=setInterval(function(){
+    if(!sent60&&engagedSeconds()>=60){sent60=true;track('article-read-60s');}
+  },5000);
+  function sendFinal(reason){
+    if(sentFinal)return;
+    if(engagedSeconds()<3)return; /* ignore accidental opens */
+    if(track('article-read',{reason:reason})){sentFinal=true;clearInterval(timer);}
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden'){
+      if(visibleSince){engagedMs+=Date.now()-visibleSince;visibleSince=null;}
+      noteScroll();sendFinal('hidden');
+    }else if(!visibleSince){visibleSince=Date.now();}
+  });
+  window.addEventListener('pagehide',function(){noteScroll();sendFinal('pagehide');});
+})();
+</script>
+
+</body>
+</html>

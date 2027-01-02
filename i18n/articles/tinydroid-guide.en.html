@@ -1,0 +1,58 @@
+<article class="card">
+<span class="cat-chip">Self-hosted</span>
+<h1>TinyDroid: Open Android Apps on Your Computer, No Emulator</h1>
+<p class="meta"><time datetime="2027-01-02">2027-01-02</time><span>·</span><span class="cat">Self-hosted</span><a class="tag" href="/tags/tinydroid/">TinyDroid</a><a class="tag" href="/tags/android/">Android</a><a class="tag" href="/tags/emulator/">Emulator</a></p>
+<div class="article-body">
+<p>When I occasionally need an Android app on my computer, I used to have to start an emulator. It eats several GB just opening, and closes slowly too. TinyDroid takes a different route: no phone emulation, it runs Android apps directly on the computer, a bit like Wine running Windows programs. Drag an APK in and it opens; when you're done, delete the folder and it's gone, clean.</p>
+<p>First, what it's not for. One app at a time, no background — forget keeping WeChat open for messages. No camera, location, or Google services either. Inside a VM, Docker, or WSL it refuses to start at all; it only works on a real computer.</p>
+<figure><img src="/assets/img/tinydroid-cover.jpg" alt="A phone floating over a computer desk" loading="lazy"></figure>
+<h2>I tried Coolapk: it crashed on open</h2>
+<p>After starting it, the browser shows an Android home screen using just 3MB of memory. That part really is light.</p>
+<p>The latest Coolapk installed fine, icon right there on the home screen:</p>
+<figure><img src="/assets/img/tinydroid-coolapk.jpg" alt="Home screen after installing Coolapk in TinyDroid" loading="lazy" style="max-width:360px"><figcaption>Coolapk installed</figcaption></figure>
+<p>Tap it and it crashes. Coolapk is packed with a hardening shell and TinyDroid can't get through it. Installing is useless if it won't run.</p>
+<h2>Current Weibo: black screen</h2>
+<p>The latest Weibo didn't crash, but opened to solid black. It showed 14MB used; I waited a good while and it stayed black, nothing to see.</p>
+<figure><img src="/assets/img/tinydroid-weibo.jpg" alt="Weibo opening to a black screen in TinyDroid" loading="lazy" style="max-width:360px"><figcaption>Weibo opens black</figcaption></figure>
+<h2>Older versions: Weibo scrolls</h2>
+<p>Current versions were no good, so I grabbed older ones from APKPure and tried them one by one.</p>
+<table><thead><tr><th>App</th><th>Old version</th><th>Result</th></tr></thead><tbody>
+<tr><td>Coolapk</td><td>15.0.3</td><td>Crashes on open</td></tr>
+<tr><td>Weibo</td><td>15.11.1</td><td>Scrolls, 32MB</td></tr>
+<tr><td>Xiaohongshu</td><td>8.33.0</td><td>Stuck on splash screen, then quit on its own</td></tr>
+<tr><td>Douyin</td><td>20.3.0</td><td>Crashes on open</td></tr>
+</tbody></table>
+<p>Old Weibo genuinely works. Tap through the agreement and you're in the feed; it scrolls without logging in, images all fine.</p>
+<figure><img src="/assets/img/tinydroid-weibo-agreed.jpg" alt="Old Weibo scrolling its feed in TinyDroid" loading="lazy" style="max-width:360px"><figcaption>Old Weibo scrolling</figcaption></figure>
+<p>Xiaohongshu came close. The agreement tap worked, the splash screen showed, but it never got in — after a while it dropped back to the home screen by itself.</p>
+<figure><img src="/assets/img/tinydroid-xhs-agreed.jpg" alt="Old Xiaohongshu stuck on its splash screen in TinyDroid" loading="lazy" style="max-width:360px"><figcaption>Xiaohongshu stuck on splash</figcaption></figure>
+<p>Old versions have another problem: one day they may force an upgrade. If you're using one long-term, don't log in with your main account.</p>
+<p>Four apps tried, only old Weibo works properly. Big Chinese apps are basically a lost cause here; it suits small apps without hardening.</p>
+<p>One more thing: the 50MB it shows isn't a hard cap. Go over and it works something out, giving more if really needed. Web pages embedded in apps are separate — those rely on Chrome on your computer, at 200-plus MB.</p>
+<h2>Apps not worth trying</h2>
+<p>These kinds are hopeless before you even install; don't waste time downloading:</p>
+<ul>
+<li>32-bit only. Anything with native libraries needs an arm64 build.</li>
+<li>Anything relying on Google services. No Google sign-in, push, or maps.</li>
+<li>Anything relying on background running. Closed is closed; it won't quietly collect messages.</li>
+<li>Anything relying on hardware. Camera, location, Bluetooth, NFC — none of it.</li>
+</ul>
+<p>The project itself tried 368 open-source apps from F-Droid and 150-plus ran fine. If open-source apps fare like that, Chinese commercial apps will only be harder — which is why I tried them one by one.</p>
+<h2>If you want to try it</h2>
+<p>Download from the GitHub Releases page, nowhere else. The Windows build will warn about an unknown publisher, and antivirus may flag it — that's the lack of code signing. The download page has checksum files; check them if you're uneasy, and delete it unused if they don't match. As long as your computer isn't ancient — Windows 10 or later, or a Linux from the last few years — you're fine.</p>
+<p>By default it reports usage once a day. If that bothers you, start it with <code>--no-stats</code> to turn it off:</p>
+<pre><code>./tinydroid --serve 8080 --net --no-stats</code></pre>
+<p>Then open localhost:8080 in your browser. The Windows build is simpler: run it and drag the APK into the window.</p>
+<p>Don't just check whether it opens. Try logging in, see if images and video show, close and reopen to check your data is still there. Data lives in the program folder; delete the folder and it's all gone. To share files with the computer, add <code>--share</code> followed by a folder path.</p>
+<p>Android developers can also connect over adb for debugging. I didn't try that; the project says it works, just without breakpoints. Fine for checking UI changes; real debugging still needs an emulator.</p>
+<h2>When it won't open</h2>
+<p>Refused at startup usually means you're in a VM, or one is already running. Use a real computer and close the old one.</p>
+<p>If the app quits by itself, try <code>--no-jit</code> or <code>--no-pack</code>, note which one helped, and mention it when filing an issue.</p>
+<p>No network in the web version — check you didn't miss <code>--net</code>. Web pages inside apps not opening means Chrome isn't installed on the computer. Logs sit in the storage folder; look them over before sending them to anyone, they contain app names and URLs.</p>
+<h2>Last words</h2>
+<p>I'll keep it. Keeping a several-GB emulator around just to open one small app really isn't necessary; a few MB versus a few GB is too stark a difference.</p>
+<p>But it's only days old — the project started at the end of 2026 and is at v0.11.5 now. Compatibility is try-it-and-see, current versions of big Chinese apps basically all failed, and downgrading only got Weibo scrolling.</p>
+<p>Spend ten minutes trying the app you actually want. If it works, keep it; if not, delete the folder and walk away. Free for personal use, paid for companies. And the project says it has nothing to do with any token — anyone issuing coins under its name is a scammer.</p>
+<p>Project: <a href="https://github.com/zhinea/tinydroid" rel="nofollow">github.com/zhinea/tinydroid</a></p>
+</div>
+</article>

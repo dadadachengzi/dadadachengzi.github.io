@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://cylater.cn/feed-en.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>TinyDroid: Open Android Apps on Your Computer, No Emulator</title>
+    <link>https://cylater.cn/posts/tinydroid-guide/?lang=en</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/tinydroid-guide/?lang=en</guid>
+    <description>TinyDroid doesn't emulate a phone — one process runs Android apps on your computer. I tried Coolapk, Weibo, Xiaohongshu and Douyin for real: current versions crash or go black; after downgrading, Weibo scrolls fine and Xiaohongshu stalls on its splash screen.</description>
+    <category>Self-hosted</category>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>JumpServer After a Year: All 9 of My Machines Log In Through It</title>
     <link>https://cylater.cn/posts/jumpserver-guide/?lang=en</link>
     <guid isPermaLink="true">https://cylater.cn/posts/jumpserver-guide/?lang=en</guid>

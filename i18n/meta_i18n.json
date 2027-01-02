@@ -201,6 +201,28 @@
     "summary": "Тест бесплатного VPS NeoHeberg: 0 евро без карты, Париж, 0.25 ядра/512 МБ/250 ГБ в месяц, подводные камни чистого IPv6 и решение через Tailscale, официальный MCP и ручное продление каждый месяц.",
     "alt": "Париж и Эйфелева башня в сумерках"
    }
+  },
+  "jumpserver-guide": {
+   "en": {
+    "title": "JumpServer After a Year: All 9 of My Machines Log In Through It",
+    "summary": "JumpServer running for over a year on a small home server: three Docker containers managing 9 assets, how much memory it takes, how assets, accounts and authorizations fit together, logging in via the web terminal and Koko, plus the DOMAINS, exposed-port and SECRET_KEY traps.",
+    "alt": "Illustration of server racks behind a single controlled gateway"
+   },
+   "ko": {
+    "title": "JumpServer 1년 넘게 써보니: 기계 9대 전부 여기서 로그인한다",
+    "summary": "집의 작은 서버에서 1년 넘게 돌린 JumpServer: Docker 컨테이너 세 개로 자산 9대 관리, 메모리 사용량, 자산·계정·권한의 구분, 웹 터미널과 Koko 로그인, 그리고 DOMAINS·포트 노출·SECRET_KEY 함정까지.",
+    "alt": "하나의 통제된 게이트웨이 뒤 서버 랙 일러스트"
+   },
+   "ja": {
+    "title": "JumpServerを1年以上使って：9台すべてここからログイン",
+    "summary": "自宅の小さなサーバーで1年以上動かしているJumpServer：Dockerコンテナ3つで資産9台を管理、メモリ使用量、資産・アカウント・認可の分け方、WebターミナルとKokoでのログイン、DOMAINSやポート公開、SECRET_KEYの落とし穴まで。",
+    "alt": "単一の管理ゲートウェイの奥にあるサーバーラックのイラスト"
+   },
+   "ru": {
+    "title": "JumpServer спустя год с лишним: все 9 машин — через один вход",
+    "summary": "JumpServer, который больше года работает на маленьком домашнем сервере: три Docker-контейнера управляют 9 активами, сколько памяти он занимает, как устроены активы, аккаунты и авторизации, вход через веб-терминал и Koko, а также ловушки DOMAINS, открытых портов и SECRET_KEY.",
+    "alt": "Иллюстрация серверных стоек за одним контролируемым шлюзом"
+   }
   }
  },
  "tags": {
@@ -365,6 +387,12 @@
    "ko": "메시 VPN",
    "ja": "メッシュVPN",
    "ru": "Mesh VPN"
+  },
+  "jumpserver": {
+   "en": "JumpServer",
+   "ko": "JumpServer",
+   "ja": "JumpServer",
+   "ru": "JumpServer"
   }
  }
 }

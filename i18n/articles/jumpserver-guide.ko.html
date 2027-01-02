@@ -1,0 +1,38 @@
+<article class="card">
+<span class="cat-chip">셀프호스팅</span>
+<h1>JumpServer 1년 넘게 써보니: 기계 9대 전부 여기서 로그인한다</h1>
+<p class="meta"><time datetime="2026-12-31">2026-12-31</time><span>·</span><span class="cat">보안</span><a class="tag" href="/tags/jumpserver/">JumpServer</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/security/">보안</a><a class="tag" href="/tags/ssh/">SSH</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/jumpserver-cover.jpg" alt="하나의 통제된 게이트웨이 뒤 서버 랙 일러스트"><figcaption>표지 삽화</figcaption></figure>
+<p>먼저 JumpServer가 뭔지부터: 배스천 호스트, 쉽게 말하면 모든 기계에 현관을 하나만 다는 것이다. 설치 전에는 기계마다 주소·포트·키를 외워야 했고, Windows 두 대는 원격 데스크톱을 따로 열어야 했다. 지금은 JumpServer 하나에만 로그인해 원하는 기계를 클릭하면 되고, 기계의 실제 비밀번호는 나조차 외울 필요가 없다.</p>
+<p>집에 있는 이건 1년 넘게 돌리며 자산 9대(Linux 7대, Windows 2대)를 관리한다. 계정은 두 개지만 평소 쓰는 건 사실상 나 혼자다. 커뮤니티 에디션, 무료. 결론부터: 혼자 기계 서너 대를 관리한다면 SSH 키와 Tailscale 네트워킹으로 충분하니 굳이 깔 필요 없다. 기계가 열 대 안팎이거나 Linux와 Windows가 섞여 있고, 나중에 어느 기계에 로그인해 뭘 입력했는지 확인하고 싶다면 깔 만하다. 내 9대는 딱 그 경계에 있다. 아래 스크린샷과 숫자는 전부 내 기계에서 가져온 것이다.</p>
+<figure><img src="/assets/img/jumpserver-dashboard.jpg" alt="JumpServer 콘솔 대시보드 스크린샷, 자산 총 9대"><figcaption>콘솔 대시보드</figcaption></figure>
+<h2>핵심 사용법은 세 단계</h2>
+<p>설명서를 먼저 파지 않아도 된다. 평소 실제로 쓰는 건 세 가지뿐이고, 내가 설정한 순서대로 적는다.</p>
+<ul>
+<li><strong>기계를 추가한다.</strong> 기계 하나가 JumpServer에서 「자산」 하나다. 이름·주소·플랫폼(Linux인지 Windows인지)을 채우면 연결성을 자동으로 테스트한다. 내 9대는 현재 전부 연결 성공이고, Windows 두 대와 Linux 일곱 대가 같은 목록에 있어 연결 방법을 따로 외울 필요가 없다.</li>
+<li><strong>기계에 로그인 계정을 묶는다.</strong> 자산 로그인에 쓰는 계정·비밀번호·키는 JumpServer 안에 따로 저장된다. 로그인할 때 키 파일을 뒤질 필요도, 기계의 실제 비밀번호를 머릿속에 넣어둘 필요도 없다.</li>
+<li><strong>자산을 자신에게 인가한다.</strong> 어떤 계정으로 어느 기계에 로그인할 수 있는지, 유효기간까지 정한다. 내 건 인가 하나가 9대 전부를 커버한다. 어느 기계를 여기서 빼고 싶으면 그 인가를 지우면 되지, 기계마다 authorized_keys를 고칠 필요가 없다.</li>
+</ul>
+<figure><img src="/assets/img/jumpserver-assets.jpg" alt="JumpServer 자산 목록 스크린샷, 자산 9대 전부 연결 성공, IP 주소만 마스킹"><figcaption>자산 목록</figcaption></figure>
+<figure><img src="/assets/img/jumpserver-auth.jpg" alt="JumpServer 자산 인가 목록 스크린샷, 인가 하나가 자산 9대를 커버"><figcaption>자산 인가</figcaption></figure>
+<h2>평소 로그인하는 법</h2>
+<p>설정이 끝나면 일상 로그인은 두 갈래다. 하나는 브라우저 속 웹 터미널: 콘솔에 로그인해 기계를 고르면 웹페이지에서 바로 SSH나 원격 데스크톱이 열린다. 클라이언트 설치가 필요 없어 밖에서 빌린 컴퓨터로도 처리할 수 있다. 다른 하나는 평소 쓰는 터미널에서 <code>ssh -p 2222 사용자명@배스천주소</code>를 치는 것. 로그인하면 기계 선택 메뉴가 나오고 고르면 넘어가며, 로컬 터미널의 단축키와 색상을 그대로 쓸 수 있어 나는 평소 이쪽을 쓴다.</p>
+<figure><img src="/assets/img/jumpserver-webterminal.jpg" alt="JumpServer 웹 터미널 스크린샷, 왼쪽 자산 트리에 자산 9대"><figcaption>웹 터미널</figcaption></figure>
+<p>두 경로의 세션 모두 기록된다. 몇 시에 어느 기계에 로그인해 어떤 명령을 쳤는지 조회하고 재생할 수 있다. 일반 점프 호스트는 전달만 할 뿐, 한참 뒤 그 기계에서 뭘 바꿨는지 잊으면 아무것도 답해주지 못한다. 내가 JumpServer를 올린 이유 절반은 이 감사 기록 때문이다.</p>
+<figure><img src="/assets/img/jumpserver-audit.jpg" alt="JumpServer 감사 콘솔 세션 기록 스크린샷"><figcaption>감사 콘솔</figcaption></figure>
+<h2>대가: 가볍지 않고, 단일 장애점이다</h2>
+<p>내 건 Docker로 띄운 컨테이너 세 개(메인 + MySQL, Redis)이고, 4코어·메모리 3.7GB짜리 집의 작은 서버에서 Zabbix, Grafana, Prometheus, Home Assistant 등과 함께 비좁게 돌고 있다. 이 글을 쓰며 본 docker stats: 메인 컨테이너 메모리 약 1.1GB, 세 개 합쳐 약 1.25GB, 기계의 swap 2GB는 이미 가득 찼고 콘솔을 열면 몇 초 기다려야 한다. 공식 문서의 최소 사양은 2코어·메모리 4GB·하드디스크 50GB인데, 내 기계 체감은 딱 그 하한 수준이다. 돌아는 가지만 쾌적하길 기대하면 안 된다. 설치 전에 자기 기계에 메모리가 얼마나 남았는지 보라. Uptime Kuma 같은 100MB대 서비스와는 완전히 다른 물건이다.</p>
+<figure><img src="/assets/img/jumpserver-terminal.jpg" alt="터미널 데이터 그림(데이터는 실측, 레이아웃은 다시 그린 도식): JumpServer 컨테이너 세 개의 리소스 사용량"><figcaption>컨테이너 세 개의 리소스 사용량</figcaption></figure>
+<p>하나 더 생각해야 할 교환: JumpServer 자체가 가장 중요한 기계가 된다. 얘가 죽으면 우회해서 옛날 방식으로 기계마다 로그인해야 하고, 뚫리면 자산 9대를 통째로 넘기는 셈이다. 이 교환을 받아들였지만, 설치하고 잊어버릴 물건은 아니다.</p>
+<h2>설치할 때 피해야 할 함정 몇 가지</h2>
+<ul>
+<li><strong>로그인이 안 되면 DOMAINS부터 확인하라.</strong> 접속 도메인·포트를 바꾸거나 리버스 프록시를 거치면 JumpServer는 어느 도메인에서 접속했는지 검증한다. 허용 목록에 없으면 바로 거부하며 「설정 파일에 문제가 있어 로그인할 수 없다」고 표시한다. 나는 터널로 접속하다 걸렸다. 처음엔 비밀번호 탓으로 생각하기 쉽지만 실제로는 이 설정이 따라오지 못한 것이다.</li>
+<li><strong>포트를 함부로 노출하지 마라.</strong> 내 건 편의를 위해 host 네트워크를 써서 MySQL 3306, Redis 6379가 호스트에 직접 리스닝 중이다. 집 내부망이라 일단 참는 중이다. 기계에 공인 노출이 조금이라도 있으면 이 포트들은 방화벽으로 막고 웹 콘솔과 2222만 열어야 한다.</li>
+<li><strong>SECRET_KEY는 데이터베이스와 함께 백업하라.</strong> 자산 자격증명은 데이터베이스에 암호화되어 저장되고 SECRET_KEY로 복호화한다. 데이터베이스만 백업하면 복원해도 자격증명을 풀 수 없어 헛백업이 되고, 업그레이드·이전 때도 일치해야 한다.</li>
+<li><strong>관리자 비밀번호를 바꾸고, MFA를 켜고, latest로 굴리지 마라.</strong> 배스천은 모든 자산의 열쇠고리다. 그 비밀번호가 약한 만큼 전체 시스템이 약하다. 내 건 아직 latest 태그라 업그레이드 때 어떤 버전이 올지 운에 맡긴 상태인데 아직 고치지 못했다. 제대로 쓰려면 버전 번호를 고정하라.</li>
+</ul>
+<h2>마지막으로</h2>
+<p>자산 9대에 평소 나 혼자 쓰는 내 환경은 딱 「깔 만하다」의 경계에 있다. 하나의 입구로 모든 기계에 로그인하고, 키와 원격 데스크톱 주소를 잔뜩 외울 필요 없고, 세션을 재생할 수 있는 편리함은 진짜고, 메모리 1.25GB와 일상 유지보수도 진짜다. 커뮤니티 에디션은 무료다. 나처럼 기계가 많고 Linux와 Windows가 섞여 있다면 한번 써보길 권한다. 자기 기계 서너 대뿐이라면 키 직접 로그인이면 충분하니 괜히 일을 만들지 마라.</p>
+</div>
+</article>

@@ -7,6 +7,14 @@
   <language>zh-CN</language>
   <atom:link href="https://cylater.cn/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>JumpServer 用了一年多：9 台机器都从这里登录</title>
+    <link>https://cylater.cn/posts/jumpserver-guide/</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/jumpserver-guide/</guid>
+    <description>家里一台小服务器上跑了一年多的 JumpServer：Docker 三个容器管 9 台资产，占多少内存，资产、账号、授权怎么分，Web 终端和 Koko 怎么登录，还有 DOMAINS、端口暴露、SECRET_KEY 这些坑。</description>
+    <category>安全防护</category>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>法国免费 VPS NeoHeberg 实测：0 元、纯 IPv6，我拿它跑监控</title>
     <link>https://cylater.cn/posts/neoheberg-free-vps-review/</link>
     <guid isPermaLink="true">https://cylater.cn/posts/neoheberg-free-vps-review/</guid>

@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://cylater.cn/feed-en.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>JumpServer After a Year: All 9 of My Machines Log In Through It</title>
+    <link>https://cylater.cn/posts/jumpserver-guide/?lang=en</link>
+    <guid isPermaLink="true">https://cylater.cn/posts/jumpserver-guide/?lang=en</guid>
+    <description>JumpServer running for over a year on a small home server: three Docker containers managing 9 assets, how much memory it takes, how assets, accounts and authorizations fit together, logging in via the web terminal and Koko, plus the DOMAINS, exposed-port and SECRET_KEY traps.</description>
+    <category>Security</category>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>NeoHeberg Free VPS in France, Hands-On: $0, IPv6-Only, and I Use It for Monitoring</title>
     <link>https://cylater.cn/posts/neoheberg-free-vps-review/?lang=en</link>
     <guid isPermaLink="true">https://cylater.cn/posts/neoheberg-free-vps-review/?lang=en</guid>

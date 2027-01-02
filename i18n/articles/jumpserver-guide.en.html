@@ -1,0 +1,38 @@
+<article class="card">
+<span class="cat-chip">Self-hosted</span>
+<h1>JumpServer After a Year: All 9 of My Machines Log In Through It</h1>
+<p class="meta"><time datetime="2026-12-31">2026-12-31</time><span>·</span><span class="cat">Security</span><a class="tag" href="/tags/jumpserver/">JumpServer</a><a class="tag" href="/tags/docker/">Docker</a><a class="tag" href="/tags/security/">Security</a><a class="tag" href="/tags/ssh/">SSH</a></p>
+<div class="article-body">
+<figure class="cover-hero"><img src="/assets/img/jumpserver-cover.jpg" alt="Illustration of server racks behind a single controlled gateway"><figcaption>Cover illustration</figcaption></figure>
+<p>First, what JumpServer is: a bastion host — in plain terms, one front door for all your machines. Before it, logging into a machine meant remembering that machine's address, port and key, and the two Windows boxes needed Remote Desktop on top. Now I log into JumpServer alone, click the machine I want, and I don't even need to remember the machines' real passwords.</p>
+<p>Mine has been running at home for over a year, managing 9 assets: 7 Linux, 2 Windows. There are two accounts, but day to day it's really just me. Community edition, free. The conclusion up front: if you manage three to five machines on your own, SSH keys plus a Tailscale network are enough — don't bother. Once you're near ten machines, or mixing Linux and Windows, and you want to check later which machine you logged into and what you typed, it's worth installing. My 9 sit right on that line. The screenshots and numbers below are all from my own instance.</p>
+<figure><img src="/assets/img/jumpserver-dashboard.jpg" alt="JumpServer console dashboard screenshot, 9 assets in total"><figcaption>Console dashboard</figcaption></figure>
+<h2>The core workflow is three steps</h2>
+<p>No manual-diving needed; day to day it's really three things, in the order I set them up:</p>
+<ul>
+<li><strong>Add the machines.</strong> Each machine is an "asset" in JumpServer: fill in a name, address and platform (Linux or Windows) and it tests connectivity automatically. All 9 of mine currently show as connected, with the two Windows boxes and seven Linux boxes in the same list — no more remembering how to reach each one.</li>
+<li><strong>Bind login accounts to machines.</strong> The usernames, passwords or keys used to log into assets live inside JumpServer. When I log in I no longer dig through key files, and the machines' real passwords don't need to live in my head either.</li>
+<li><strong>Authorize assets to yourself.</strong> Decide which account you may use on which machine, with an expiry if you want. Mine has a single authorization covering all 9. If I ever want a machine out of here, I delete that authorization instead of editing authorized_keys machine by machine.</li>
+</ul>
+<figure><img src="/assets/img/jumpserver-assets.jpg" alt="JumpServer asset list screenshot, all 9 assets connected, only IP addresses masked"><figcaption>Asset list</figcaption></figure>
+<figure><img src="/assets/img/jumpserver-auth.jpg" alt="JumpServer asset authorization list screenshot, one authorization covering 9 assets"><figcaption>Asset authorization</figcaption></figure>
+<h2>How I log in day to day</h2>
+<p>Once configured, there are two ways in. One is the web terminal in the browser: log into the console, pick a machine, and open SSH or Remote Desktop right in the page — no client to install, and it works from a borrowed computer. The other is typing <code>ssh -p 2222 username@bastion-address</code> in my usual terminal; it presents a machine picker, then jumps through, keeping my local shortcuts and color scheme. That's the one I use daily.</p>
+<figure><img src="/assets/img/jumpserver-webterminal.jpg" alt="JumpServer web terminal screenshot, asset tree with 9 assets on the left"><figcaption>Web terminal</figcaption></figure>
+<p>Sessions from both paths are recorded: when I logged into which machine and what commands I ran can be searched and replayed. A plain jump host only forwards traffic; when you've forgotten what you changed on a machine weeks later, it has nothing to tell you. Half my reason for running JumpServer is exactly this audit trail.</p>
+<figure><img src="/assets/img/jumpserver-audit.jpg" alt="JumpServer audit console session records screenshot"><figcaption>Audit console</figcaption></figure>
+<h2>The cost: it isn't light, and it's a single point</h2>
+<p>Mine runs in Docker, three containers: the main one plus MySQL and Redis, on a small home server with 4 cores and 3.7GB of RAM that also squeezes in Zabbix, Grafana, Prometheus, Home Assistant and more. From docker stats while writing this: the main container uses about 1.1GB, the three together about 1.25GB, the machine's 2GB of swap is fully used, and the console takes a few seconds to open. The official docs list a minimum of 2 cores, 4GB RAM and 50GB disk; my box feels about like that floor — it runs, don't expect snappy. Check how much memory your machine has left before installing; this is nothing like a 100-some-MB service such as Uptime Kuma.</p>
+<figure><img src="/assets/img/jumpserver-terminal.jpg" alt="Terminal data graphic (measured data, redrawn layout): resource usage of the three JumpServer containers"><figcaption>Resource usage of the three containers</figcaption></figure>
+<p>There's one more trade-off to think through: JumpServer itself becomes the most important machine. If it goes down, I have to bypass it and log into machines the old way, one by one; if it's compromised, all 9 assets go with it. I accept that trade, but it isn't install-and-forget.</p>
+<h2>A few traps to walk around</h2>
+<ul>
+<li><strong>Can't log in? Check DOMAINS first.</strong> After changing the access domain, port, or putting it behind a reverse proxy, JumpServer validates which domain you're coming from; anything not on the allowlist is refused outright, with a page saying the config file has a problem and login is impossible. I hit this using a tunnel to reach it; the first time, it's easy to blame the password when it's really this setting lagging behind.</li>
+<li><strong>Don't expose ports carelessly.</strong> Out of laziness mine uses host networking, so MySQL's 3306 and Redis's 6379 listen directly on the host — tolerable on my home LAN for now. The moment the machine has any public exposure, those ports must be firewalled off, leaving only the web console and 2222.</li>
+<li><strong>Back up SECRET_KEY together with the database.</strong> Asset credentials are stored encrypted in the database, decrypted with SECRET_KEY. Back up only the database and the restored credentials won't decrypt — a wasted backup; it must also stay consistent across upgrades and migrations.</li>
+<li><strong>Change the admin password, enable MFA, don't run latest.</strong> The bastion is the keyring for every asset; the whole system is only as strong as its password. Mine still uses the latest tag, so upgrades pull whatever version luck provides — I haven't fixed that yet, but for real use, pin a version number.</li>
+</ul>
+<h2>Closing thoughts</h2>
+<p>With 9 assets and just me using it, mine sits right on the "worth it" line: one entrance to every machine, no pile of keys and Remote Desktop addresses to remember, replayable sessions — those conveniences are real, and so are the 1.25GB of RAM and the upkeep. The community edition is free — if, like me, you have many machines and a mix of Linux and Windows, I recommend trying it; with three to five machines of your own, direct key login is fine, don't make work for yourself.</p>
+</div>
+</article>
